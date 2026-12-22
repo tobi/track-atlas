@@ -10,30 +10,33 @@ on:
       - 'quality.json'
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
+        with:
+          use-gha-cache: true
+          use-flakehub: false
+      - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
+        with:
+          name: tobi-cache
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          useDaemon: false
 
       - name: Build release archive
         run: |
-          mkdir -p dist/geojson
-          cp README.md tracks.jsonl quality.json dist/
-          cp schema/track.schema.json dist/
-          find tracks -path '*/raw/layers/*.geojson' | while read -r f; do
-            slug=$(echo "$f" | cut -d/ -f2)
-            layout=$(basename "$f" .geojson)
-            cp "$f" "dist/geojson/${slug}_${layout}.geojson"
-          done
-          cd dist && zip -r ../track-atlas.zip . && cd ..
+          nix build --accept-flake-config .#release-archive
+          cp -L result/track-atlas.zip .
 
       - name: Generate tag
         id: tag
         run: echo "tag=build-$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_OUTPUT"
 
       - name: Create release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: ${{ steps.tag.outputs.tag }}
           name: Track Atlas ${{ steps.tag.outputs.tag }}

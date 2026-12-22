@@ -53,6 +53,21 @@
                 ;
             };
             site = pkgs.callPackage ./nix/site.nix { inherit nodeModules root; };
+            releaseArchive = pkgs.callPackage ./nix/release-archive.nix { inherit root; };
+
+            # Playwright's own Chromium build, for the browser tests (Linux only).
+            playwrightChromium =
+              let
+                browsers = pkgs.playwright-driver.browsers.override {
+                  withFirefox = false;
+                  withWebkit = false;
+                  withFfmpeg = false;
+                  withChromiumHeadlessShell = false;
+                };
+                revision = pkgs.playwright-driver.browsersJSON.chromium.revision;
+                dir = if pkgs.stdenv.hostPlatform.isAarch64 then "chrome-linux-arm64" else "chrome-linux64";
+              in
+              "${browsers}/chromium-${revision}/${dir}/chrome";
           in
           f {
             inherit
@@ -61,33 +76,37 @@
               nodeModules
               pythonEnv
               site
+              releaseArchive
+              playwrightChromium
               ;
           }
         );
     in
     {
       packages = perSystem (
-        { site, ... }:
+        {
+          site,
+          pythonEnv,
+          releaseArchive,
+          ...
+        }:
         {
           inherit site;
           default = site;
+          python-env = pythonEnv;
+          release-archive = releaseArchive;
         }
       );
 
       checks = perSystem (args: import ./nix/checks.nix (args // { inherit lib; }));
 
       devShells = perSystem (
-        { pkgs, pythonEnv, ... }:
-        let
-          # Playwright's own Chromium build, for `just test` (Linux only).
-          browsers = pkgs.playwright-driver.browsers.override {
-            withFirefox = false;
-            withWebkit = false;
-            withFfmpeg = false;
-          };
-          chromiumRevision = pkgs.playwright-driver.browsersJSON.chromium.revision;
-          chromiumDir = if pkgs.stdenv.hostPlatform.isAarch64 then "chrome-linux-arm64" else "chrome-linux64";
-        in
+        {
+          pkgs,
+          pythonEnv,
+          playwrightChromium,
+          ...
+        }:
         {
           default = pkgs.mkShellNoCC (
             {
@@ -125,7 +144,7 @@
               '';
             }
             // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-              PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = "${browsers}/chromium-${chromiumRevision}/${chromiumDir}/chrome";
+              PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = playwrightChromium;
               PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
             }
           );

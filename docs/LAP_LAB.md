@@ -23,8 +23,8 @@ Python data generation is unchanged; the simulator/build/calibration code is
 TypeScript. No service, telemetry upload, WebAssembly or server computation
 is required. Fonts are optional external assets with local fallbacks.
 
-The Pages workflow runs `just verify`, then `just build` assembles the atlas and
-the bundles. The atlas navigation links to `sim/`.
+CI runs every check in Nix, then deploys the site `just build` assembles (atlas
+and bundles) from `main`. The atlas navigation links to `sim/`.
 
 ## Models and units
 

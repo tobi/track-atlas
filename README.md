@@ -26,6 +26,10 @@ world.
 | `just ci` | `nix flake check` + `verify` + `build`, what CI runs |
 | `just format` / `just lock` | format the Nix sources / refresh `uv.lock` and `bun.lock` |
 
+CI (`.github/workflows/ci.yml`) runs `nix flake check`, which holds every gate
+of `check` and `test` as a cached derivation (`nix/checks.nix`), and deploys the
+site from `main`.
+
 None of these fetch source data or regenerate track data. CI may push builds to
 the public `tobi-cache` Cachix cache; its token (`secretspec.toml`) is optional.
 On macOS (`aarch64-darwin`) the browser tests need `bunx playwright install
@@ -48,7 +52,7 @@ bun run check:sim
 bun run test:sim
 ```
 
-The Pages workflow builds the simulator at `sim/`. Recorded laps are loaded
+The deployed site has the simulator at `sim/`. Recorded laps are loaded
 from the browser's file picker; no private reference telemetry is deployed.
 
 ## ⬇ The dataset is [`tracks.jsonl`](tracks.jsonl)
@@ -117,7 +121,7 @@ Browse it: **https://pages.tobi.lutke.com/track-atlas/** — every circuit ranke
 by measured accuracy, the edges drawn over the very orthophoto they were measured
 on, each corner's turn-in, apex and exit, and the error budget behind every
 figure. The site is built from `tracks.jsonl` and links straight to it. (Deployed
-from `site/` by `.github/workflows/pages.yml`; `site/` is served as the domain root.)
+from `site/` by `.github/workflows/ci.yml`; `site/` is served as the domain root.)
 
 - **Map viewer** (`#/map`, `site/viewer.js`): a world map of every circuit,
   coloured by accuracy tier. Pick one to load its outline, corners and (where

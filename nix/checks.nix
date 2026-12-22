@@ -1,5 +1,5 @@
-# Hermetic checks for `nix flake check`. The browser tests are not here: they
-# run in `just test`, with the dev shell's Chromium.
+# Every gate of `just check` and `just test`, hermetically: CI runs only
+# `nix flake check`, so add a new gate here as well as to the justfile.
 {
   lib,
   pkgs,
@@ -7,6 +7,8 @@
   nodeModules,
   pythonEnv,
   site,
+  releaseArchive,
+  playwrightChromium,
 }:
 let
   check =
@@ -41,6 +43,33 @@ let
 in
 {
   inherit site;
+  release-archive = releaseArchive;
+
+  # Both lock files still match their manifest.
+  uv-lock =
+    check "uv-lock"
+      [
+        (root + "/pyproject.toml")
+        (root + "/uv.lock")
+      ]
+      [ pkgs.uv pythonEnv ]
+      ''
+        UV_CACHE_DIR="$TMPDIR/uv" UV_PYTHON=${pythonEnv}/bin/python UV_PYTHON_DOWNLOADS=never \
+          uv lock --check --offline
+      '';
+
+  bun-lock =
+    check "bun-lock"
+      [
+        (root + "/package.json")
+        (root + "/bun.lock")
+      ]
+      [ pkgs.bun ]
+      ''
+        cp -r ${nodeModules}/node_modules node_modules
+        chmod -R u+w node_modules
+        bun install --frozen-lockfile
+      '';
 
   nixfmt =
     check "nixfmt"
@@ -76,5 +105,27 @@ in
       [ pythonEnv ]
       ''
         python scripts/verify.py
+      '';
+}
+// lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+  browser-tests =
+    check "browser-tests"
+      (
+        simSources
+        ++ [
+          (root + "/playwright.config.ts")
+          (root + "/tracks/road-atlanta")
+        ]
+      )
+      [
+        pkgs.bun
+        pkgs.nodejs
+      ]
+      ''
+        cp -r ${nodeModules}/node_modules node_modules
+        export CI=1
+        export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=${playwrightChromium}
+        export FONTCONFIG_FILE=${pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; }}
+        node node_modules/@playwright/test/cli.js test
       '';
 }
