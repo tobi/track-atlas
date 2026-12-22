@@ -21,19 +21,36 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-      # Keeps what a run builds in the GitHub Actions cache (needs no secret).
-      - uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
-        with:
-          use-gha-cache: true
-          use-flakehub: false
       # Reads tobi-cache; pushes too when CACHIX_AUTH_TOKEN is set.
       - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
           name: tobi-cache
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           useDaemon: false
+      # The outputs of earlier checks (a few MB, no secret needed): a check whose
+      # inputs did not change is copied from here instead of run again.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: results
+        with:
+          path: /tmp/nix-results
+          key: nix-results-${{ runner.os }}-${{ github.sha }}
+          restore-keys: nix-results-${{ runner.os }}-
       - name: Check, test and build
-        run: nix flake check -L --accept-flake-config
+        run: >-
+          nix flake check -L --accept-flake-config
+          --option extra-substituters 'file:///tmp/nix-results?trusted=1'
+      - name: Collect the check results
+        if: steps.results.outputs.cache-hit != 'true'
+        run: |
+          results=$(nix build --accept-flake-config --no-link --print-out-paths .#ci-results)
+          rm -rf /tmp/nix-results
+          nix copy --option narinfo-cache-positive-ttl 0 --to file:///tmp/nix-results "$results"
+          du -sh /tmp/nix-results
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.results.outputs.cache-hit != 'true'
+        with:
+          path: /tmp/nix-results
+          key: ${{ steps.results.outputs.cache-primary-key }}
       - name: Collect the site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |

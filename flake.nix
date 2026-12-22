@@ -88,6 +88,7 @@
           site,
           pythonEnv,
           releaseArchive,
+          pkgs,
           ...
         }:
         {
@@ -95,6 +96,8 @@
           default = site;
           python-env = pythonEnv;
           release-archive = releaseArchive;
+          # One path over every check's output, for CI to cache (it is small).
+          ci-results = pkgs.linkFarm "track-atlas-ci-results" self.checks.${pkgs.stdenv.hostPlatform.system};
         }
       );
 
