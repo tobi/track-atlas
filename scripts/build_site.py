@@ -12,9 +12,11 @@ Writes (all gitignored, rebuilt on every deploy):
 
 Usage:
     uv run --no-project python scripts/build_site.py
+    ... --no-write-ledger    leave the committed quality.json untouched
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import shutil
@@ -72,10 +74,14 @@ def _layout_summary(lo: dict, ql: dict | None = None) -> dict:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-write-ledger", action="store_true", help="do not rewrite quality.json")
+    args = ap.parse_args()
     (SITE / "geojson").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "tracks.jsonl", SITE / "tracks.jsonl")
     ledger = quality.compute(ROOT)
-    (ROOT / "quality.json").write_text(json.dumps(ledger, ensure_ascii=False, separators=(",", ":")) + "\n")
+    if not args.no_write_ledger:
+        (ROOT / "quality.json").write_text(json.dumps(ledger, ensure_ascii=False, separators=(",", ":")) + "\n")
     qby_slug = {t["slug"]: t for t in ledger["tracks"]}
     atlas = []
     for line in (ROOT / "tracks.jsonl").read_text().splitlines():
