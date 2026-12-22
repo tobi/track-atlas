@@ -23,12 +23,13 @@ world.
 | `just check` | static checks: Nix formatting, workflows, `uv.lock`, TypeScript types |
 | `just test` | simulator tests, `verify.py` on every track, browser tests |
 | `just verify` | `check` + `test`; run before pushing |
-| `just ci` | `nix flake check` + `verify` + `build`, what CI runs |
+| `just ci` | `nix flake check --keep-going` + `build`, what CI runs |
 | `just format` / `just lock` | format the Nix sources / refresh `uv.lock` and `bun.lock` |
 
 CI (`.github/workflows/ci.yml`) runs `nix flake check`, which holds every gate
-of `check` and `test` as a cached derivation (`nix/checks.nix`), and deploys the
-site from `main`.
+of `check` and `test` as a cached derivation (`nix/checks.nix`; the browser
+tests on Linux only), and deploys the site from `main`. A new gate goes in the
+`justfile` and in `nix/checks.nix`, or CI never runs it.
 
 None of these fetch source data or regenerate track data. CI may push builds to
 the public `tobi-cache` Cachix cache; its token (`secretspec.toml`) is optional.

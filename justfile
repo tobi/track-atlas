@@ -30,11 +30,12 @@ test: deps
 # Everything to run before pushing.
 verify: check test
 
-# Full CI gate.
-ci:
-    nix flake check
-    just verify
-    just build
+# What GitHub Actions runs. Every gate in check and test must also be a flake
+# check (nix/checks.nix), so verify is not repeated here.
+ci: nix-check build
+
+nix-check:
+    nix flake check --keep-going
 
 # Format the Nix sources (the repo has no Python or TypeScript formatter).
 format:

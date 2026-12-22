@@ -44,7 +44,7 @@ jobs:
           # For this step and the ones after it.
           export NIX_CONFIG='extra-substituters = file:///tmp/nix-substituter?trusted=1'
           echo "NIX_CONFIG=$NIX_CONFIG" >> "$GITHUB_ENV"
-          nix flake check -L --accept-flake-config
+          nix flake check -L --keep-going --accept-flake-config
       - name: Collect the check results
         if: steps.results.outputs.cache-hit != 'true'
         run: |
