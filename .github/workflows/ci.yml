@@ -35,10 +35,14 @@ jobs:
           path: /tmp/nix-results
           key: nix-results-${{ runner.os }}-${{ github.sha }}
           restore-keys: nix-results-${{ runner.os }}-
+      # The daemon reads a copy: it writes to the stores it reads, as root, and
+      # /tmp/nix-results has to stay ours to write the next cache into.
       - name: Check, test and build
-        run: >-
-          nix flake check -L --accept-flake-config
-          --option extra-substituters 'file:///tmp/nix-results?trusted=1'
+        run: |
+          mkdir -p /tmp/nix-results
+          cp -r /tmp/nix-results /tmp/nix-substituter
+          nix flake check -L --accept-flake-config \
+            --option extra-substituters 'file:///tmp/nix-substituter?trusted=1'
       - name: Collect the check results
         if: steps.results.outputs.cache-hit != 'true'
         run: |
