@@ -11,6 +11,26 @@ both its official name *and* what drivers actually call it, pinned to a real
 coordinate, with a track outline that matches.** Eventually: every track in the
 world.
 
+## Development
+
+`nix develop` (or direnv) provides the pinned Python, uv, Bun, Node, Chromium
+(Linux) and linters; the Python packages are the ones `uv.lock` pins.
+
+| command | what it does |
+|---|---|
+| `just dev` | build and serve the site and the Lap Lab on port 4173 |
+| `just build` | hermetic Nix build of the Pages site into `result/` |
+| `just check` | static checks: Nix formatting, workflows, `uv.lock`, TypeScript types |
+| `just test` | simulator tests, `verify.py` on every track, browser tests |
+| `just verify` | `check` + `test`; run before pushing |
+| `just ci` | `nix flake check` + `verify` + `build`, what CI runs |
+| `just format` / `just lock` | format the Nix sources / refresh `uv.lock` and `bun.lock` |
+
+None of these fetch source data or regenerate track data. CI may push builds to
+the public `tobi-cache` Cachix cache; its token (`secretspec.toml`) is optional.
+On macOS (`aarch64-darwin`) the browser tests need `bunx playwright install
+chromium` once. After `uv add`, run `just lock` and re-enter the shell.
+
 ## Lap Lab — Road Atlanta / LMP2
 
 The static site's **Lap Lab** compares a grip circle, two axles and four tyres

@@ -8,7 +8,7 @@ of the author's solver.
 
 ## Run and ship
 
-Use Bun 1.3.14 (also pinned in CI):
+Use the Bun of the Nix dev shell (`nix develop`, also used in CI):
 
 ```sh
 bun install --frozen-lockfile
@@ -23,8 +23,8 @@ Python data generation is unchanged; the simulator/build/calibration code is
 TypeScript. No service, telemetry upload, WebAssembly or server computation
 is required. Fonts are optional external assets with local fallbacks.
 
-The existing Pages workflow assembles the atlas, runs the simulator checks and
-builds the bundles. The atlas navigation links to `sim/`.
+The Pages workflow runs `just verify`, then `just build` assembles the atlas and
+the bundles. The atlas navigation links to `sim/`.
 
 ## Models and units
 
@@ -155,9 +155,11 @@ omitting its reference argument.
 ```sh
 bun run check:sim
 bun run test:sim
-bunx playwright install chromium
+bunx playwright install chromium   # not needed in the Linux dev shell
 bun run test:browser
 ```
+
+`just verify` runs all of these and verifies the track data.
 
 Physics checks cover analytical constant-radius grip, force conservation,
 load transfer, symmetric axle/wheel limits, load sensitivity, closed-lap
