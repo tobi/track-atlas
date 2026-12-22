@@ -21,7 +21,7 @@ jobs:
           mkdir -p dist/geojson
           cp README.md tracks.jsonl quality.json dist/
           cp schema/track.schema.json dist/
-          find tracks -path '*/raw/layers/*.geojson' | while read f; do
+          find tracks -path '*/raw/layers/*.geojson' | while read -r f; do
             slug=$(echo "$f" | cut -d/ -f2)
             layout=$(basename "$f" .geojson)
             cp "$f" "dist/geojson/${slug}_${layout}.geojson"
