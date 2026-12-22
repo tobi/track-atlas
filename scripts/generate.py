@@ -342,6 +342,11 @@ def generate_track(slug: str) -> dict:
         if isinstance(layout.get("pit"), dict):
             pit = layout["pit"]
         if centerline and len(centerline) >= 8:
+            # The relation's member order carries no race direction (and can run
+            # against the declared one, e.g. Baku/Monaco). Orient it first, just
+            # like the stitched fallback, so marker alignment has the right sign
+            # even with zero or one anchor.
+            centerline = orient_loop(centerline, layout.get("direction"))
             centerline = densify(centerline)
             matched_pts = [(c["marker"], c["location"]) for c in corners
                            if "location" in c and "marker" in c]

@@ -18,8 +18,17 @@ t = Track(
 )
 
 # -- gp --------------------------------------------------------------------
-lap = t.layout("gp", "Grand Prix Circuit", length_m=5278, direction="clockwise", lovely="gp")
-lap.summary(None)
+lap = t.layout(
+    "gp",
+    "Grand Prix Circuit",
+    length_m=5278,
+    direction="clockwise",
+    lovely="gp",
+    start_finish=dict(marker=0.0, location=[144.968984, -37.850056]),
+)
+lap.summary(
+    "OSM relation lap started away from the timing line, so the lap origin is pinned to the relation's start node (start/finish line); corners now land on their curvature apexes. Albert Park corners are officially numbered only; T9 keeps its 'Lakeside' driver nickname.",
+)
 lap.corner(1, driver="Turn 1", official="Turn 1", direction="right", scale=2)
 lap.corner(2, driver="Turn 2", official="Turn 2", direction="left", scale=3)
 lap.corner(3, driver="Turn 3", official="Turn 3", direction="right", scale=2)

@@ -1848,7 +1848,8 @@
         "display": "La Source",
         "labels": {
           "numbered": "Turn 1",
-          "driver": "La Source"
+          "driver": "La Source",
+          "official": "La Source"
         },
         "direction": "right",
         "scale": 1,
@@ -1917,10 +1918,11 @@
         "id": "t4",
         "number": 4,
         "code": "4",
-        "display": "Eau Rouge-Raidillon",
+        "display": "Raidillon",
         "labels": {
           "numbered": "Turn 4",
-          "driver": "Eau Rouge-Raidillon"
+          "official": "Raidillon",
+          "driver": "Raidillon"
         },
         "direction": "right",
         "scale": 5,
@@ -2067,7 +2069,8 @@
         "display": "Bruxelles",
         "labels": {
           "numbered": "Turn 10",
-          "driver": "Bruxelles"
+          "driver": "Bruxelles",
+          "official": "Bruxelles"
         },
         "direction": "right",
         "scale": 1,
@@ -2116,7 +2119,8 @@
         "display": "Pouhon",
         "labels": {
           "numbered": "Turn 12",
-          "driver": "Pouhon"
+          "driver": "Pouhon",
+          "official": "Double Gauche"
         },
         "direction": "left",
         "scale": 4,
@@ -2144,7 +2148,7 @@
           "driver": "Les Fagnes"
         },
         "direction": "right",
-        "scale": 5,
+        "scale": 3,
         "marker": 0.63
       },
       "geometry": {
@@ -2162,14 +2166,14 @@
         "id": "t14",
         "number": 14,
         "code": "14",
-        "display": "Stavelot",
+        "display": "Les Fagnes",
         "labels": {
           "numbered": "Turn 14",
-          "official": "Stavelot",
-          "driver": "Stavelot"
+          "official": "Les Fagnes",
+          "driver": "Les Fagnes"
         },
         "direction": "left",
-        "scale": 5,
+        "scale": 3,
         "marker": 0.65
       },
       "geometry": {
@@ -2187,11 +2191,11 @@
         "id": "t15",
         "number": 15,
         "code": "15",
-        "display": "Paul Frère",
+        "display": "Campus",
         "labels": {
           "numbered": "Turn 15",
-          "driver": "Paul Frère",
-          "official": "Paul Frère"
+          "driver": "Campus",
+          "official": "Campus"
         },
         "direction": "right",
         "scale": 3,
@@ -2212,13 +2216,13 @@
         "id": "t16",
         "number": 16,
         "code": "16",
-        "display": "Campus",
+        "display": "Stavelot",
         "labels": {
           "numbered": "Turn 16",
-          "driver": "Campus",
-          "official": "Campus"
+          "driver": "Stavelot",
+          "official": "Courbe Paul Frère"
         },
-        "direction": "left",
+        "direction": "right",
         "scale": 3,
         "marker": 0.72
       },
@@ -2237,14 +2241,14 @@
         "id": "t17",
         "number": 17,
         "code": "17",
-        "display": "Stavelot",
+        "display": "Blanchimont",
         "labels": {
           "numbered": "Turn 17",
-          "official": "Stavelot",
-          "driver": "Stavelot"
+          "official": "Blanchimont",
+          "driver": "Blanchimont"
         },
         "direction": "left",
-        "scale": 1,
+        "scale": 5,
         "marker": 0.82
       },
       "geometry": {
@@ -2265,7 +2269,8 @@
         "display": "Blanchimont",
         "labels": {
           "numbered": "Turn 18",
-          "driver": "Blanchimont"
+          "driver": "Blanchimont",
+          "official": "Blanchimont"
         },
         "direction": "left",
         "scale": 5,

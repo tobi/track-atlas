@@ -46,7 +46,7 @@ lap = t.layout(
     lovely="24h",
 )
 lap.summary(
-    "Directions all verified correct against geometry; main issues: T1 coordinate duplicated from T2, T20 coordinate/marker duplicated from T19, chicane partner corners (T3, T5, T19, T21) were previously left unnamed and outside their complexes, the two Mulsanne chicanes must remain separate despite both being on the Hunaudières/Mulsanne straight, and Mulsanne Corner severity was overrated at 2 instead of 1.",
+    "Directions all verified correct against geometry; main issues: T1 coordinate duplicated from T2, T20 coordinate/marker duplicated from T19, chicane partner corners (T3, T5, T19, T21) were previously left unnamed and outside their complexes, the two Mulsanne chicanes must remain separate despite both being on the Hunaudières/Mulsanne straight, and Mulsanne Corner severity was overrated at 2 instead of 1. All 21 corners are now placed on the measured midline curvature (IGN BD ORTHO 2022 on LiDAR HD, 1.44 m CE95) with names across official/driver/complex layers; Lovely's 0.01-lap rounding is pinned by marker= on T3-T5, T7, T8, T14, T15 and T18-T21, the other markers are the model's racing-line apexes. T13 is the flat-out left kink (R174, 267 km/h) between Arnage and the Porsche Curves: LMU numbers it but Lovely, OSM and the ACO name nothing there, so it stays numbered; its marker 0.8157 is the racing-line apex of that kink, whose curvature peak (~0.820) is too gentle for the check_apexes 70 m smoothed detector, hence the verify warning 'T13 273m from Apex 30' (a false positive - the nearest detector apex is the right of the Porsche Curves). The other verify warning 'adjacent repeated named corners not merged in corner_complexes' (Esses de la Forêt T4-T5, Indianapolis T10-T11, Porsche Curves T14-T15) is also a false positive on a measured layout: the model-derived Corner Complexes layer drops kink/high_speed corners by design, and T5, T10, T14 and T15 are flat-out in the modelled GT3 lap; complex= is curated on every member. T20/T21 are 28 m apart on the measured peaks (the second Ford chicane is a left-right flick), not a duplicate.",
 )
 # Corners in lap order. Lovely's LMU markers are rounded to 0.01 lap (about
 # 136 m), so the apex of every corner that shares a hundredth with a
@@ -247,6 +247,9 @@ lap.unnamed(0.4391, "right", "part_of_corner", "T8 Second Chicane (Michelin): th
 lap.unnamed(0.5624, "left", "part_of_corner", "T9 Mulsanne: the exit swing past the roundabout, R78")
 lap.unnamed(0.7135, "left", "part_of_corner", "T11 Indianapolis: first lobe of the banked left (R35), 40 m before the second")
 lap.unnamed(0.9873, "left", "part_of_corner", "T21: the kink out of the second Ford chicane onto the pit straight, R78")
+# T13: the flat-out left kink (R174) between Arnage and the Porsche Curves. No
+# source names it (Lovely gives only the number); keep left / scale 6 explicit.
+lap.corner(13, direction="left", scale=6)
 lap.layer(
     "wec_lm24_slow_zones_2026",
     "hhtiming_cha_microsectors",

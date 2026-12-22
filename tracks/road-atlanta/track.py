@@ -61,3 +61,23 @@ lap.corner(
 )
 lap.corner(13, code="11", official=None, driver=None, direction="right", marker=0.8985, scale=3)
 lap.corner(14, code="12", official=None, driver=None, direction="right", marker=0.9574, scale=3)
+lap.unnamed(
+    0.3045,
+    "right",
+    "part_of_corner",
+    "second right of The Esses: inside OSM 'The Esses' way 0.2478-0.3378, after the R76 right of T5 (0.2637) and the L84 left between them; left edge bridged 0.296-0.316",
+)
+lap.unnamed(
+    0.7044,
+    "left",
+    "artefact",
+    "edge wiggle on the back straight where the left edge is bridged (0.693-0.706); pairs with the R78 lobe at 0.6995; the OSM/seed centerline is straight (R>5000 m) here",
+)
+lap.summary(
+    "Lovely (iRacing) 14 corners; measured placement puts every corner on its curvature peak except Turn 8 (item 9) and Turn 9 (item 10). "
+    "Both are flat back-straight kinks (R334 and R178), so the curvature apex check finds no peak near them and warns about their markers. "
+    "Turn 9's measured placement lands on an R78 edge-wobble at 0.6989 (offset -88 m from its 0.7213 marker) rather than the real R178 kink at 0.7208: "
+    "the matcher prefers the tighter peak and the left edge there is bridged; the marker is right, the measured entry/apex/exit are not trustworthy. "
+    "The code 'Esses' makes the numbered layer 'Turn Esses': Lovely gives that corner no number and the next left is Turn 5. "
+    "Remaining warnings are the low edge visibility (75% left, 78% right) and the lidar reference accuracy, intrinsic to the NAIP/GA lidar sources."
+)

@@ -110,3 +110,16 @@ lap.unnamed(
     "unnumbered_bend",
     "R76, -18 deg where the South Chicane branch rejoins the Climbing Turn line (both OSM ways end at 0.5889); centerline R76 too",
 )
+lap.summary(
+    "Lovely had five corners: it folded Big Bend's two apexes into one, left out the Righthander, and put "
+    "three markers 74-88 m off their peaks. Replaced with the seven OSM-numbered turns (ref 1-7 on the "
+    "raceway ways: Big Bend 1 and 2, The Lefthander, The Righthander, Climbing Turn / 'The Uphill', West "
+    "Bend, Diving Turn / 'The Downhill'), each marker on its measured peak (ct-2023 imagery, 0.33 m CE95, "
+    "raw/surface-gp.json). 'West Chicane' and 'South Chicane' in OSM are the alternate-layout ways, not "
+    "corner names; the three unnamed curvature peaks are the South Chicane branch the relation centerline "
+    "takes between 0.4937 and 0.5883 (lap.unnamed in track.py). The remaining verify warning (outline "
+    "2,366 m vs declared 2,462 m, 3.9 %) is the same branch: the declared length is the official 1.53 mi "
+    "lap, the relation centerline measures the South Chicane variant, and neither the Climbing Turn line "
+    "(about 2,371 m unmeasured) nor the stitched candidate (2,411 m, takes the West Chicane) matches it -- "
+    "fixing it needs a centerline built from the Climbing Turn way and the surface re-measured on it."
+)

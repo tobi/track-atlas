@@ -19,9 +19,29 @@ t = Track(
 )
 
 # -- gp --------------------------------------------------------------------
-lap = t.layout("gp", "Grand Prix Circuit", length_m=5412, direction="clockwise", lovely="gp")
+lap = t.layout(
+    "gp",
+    "Grand Prix Circuit",
+    length_m=5412,
+    direction="clockwise",
+    lovely="gp",
+    # The OSM relation in the bbox is the Endurance layout (6.3 km), so the lap
+    # is stitched from the "Grand Prix Circuit" ways; that stitch starts at the
+    # east end of the back straight, ~0.23 lap away from the timing line, not on
+    # it. Lovely's lap fractions are measured from the real timing line, so pin
+    # start/finish to the point on the main straight the separately mapped OSM
+    # Pit Lane flanks (way 187123422, old output fraction 0.2345). Every Lovely
+    # corner marker then lands within ~55 m of its curvature apex.
+    start_finish=dict(marker=0.0, location=[50.5104, 26.030349]),
+)
 lap.summary(
-    "Turn 7 direction is wrong (should be left, not right); T6/T7/T8 corner coordinates appear shifted ~50-90m past their actual apexes; minor severity-scale adjustments on T1, T2, T11, T14",
+    "Lap origin was the stitched OSM way start (east end of the back straight), ~0.235 lap ahead of the "
+    "timing line, so every Lovely marker sat far from its real corner (T4/T5 landed on straights, T14 on the "
+    "sweeping left); pinned start/finish onto the main straight where the OSM Pit Lane flanks it (old fraction "
+    "0.2345) and all 15 markers now sit within 55 m of their curvature apexes, directions matching curvature. "
+    "Curated from Lovely: T7 direction left (Lovely had right), scales T1=2, T2=3, T8=2, T11=3, T14=2. "
+    "Only Turn 1 has a published official name (Michael Schumacher Corner); the other turns carry no circuit "
+    "names, so they stay numbered.",
 )
 lap.corner(
     1,
@@ -29,48 +49,49 @@ lap.corner(
     official="Michael Schumacher Corner",
     direction="right",
     scale=2,
-    error="scale 1 slightly overstated — T1 is a heavy-braking ~90° right, not a true hairpin; 2 is more accurate",
+    error="Lovely scale 1 treats it as a hairpin; it is a ~90 deg heavy-braking right (curvature ~130 deg over 125 m), scale 2 fits",
 )
 lap.corner(
     2,
     number=2,
     direction="left",
     scale=3,
-    error="scale 4 too fast — T2 is a medium-speed left taken in sequence with T1/T3; 3 fits better",
+    error="Lovely scale 4 too fast - T2 is a medium-speed left taken in sequence with T1/T3; 3 fits better",
 )
-lap.corner(
-    6,
-    number=6,
-    direction="right",
-    scale=5,
-    error="corner coordinate appears ~60m late — the rightward bend apexes nearer [50.5159, 26.0330]; marker 0.36 likely closer to 0.35",
-)
+lap.corner(3, number=3, direction="right", scale=6)
+lap.corner(4, number=4, direction="right", scale=2)
+lap.corner(5, number=5, direction="left", scale=6)
+lap.corner(6, number=6, direction="right", scale=5)
 lap.corner(
     7,
     number=7,
     direction="left",
     scale=5,
-    error="corner 7 direction should be left not right — centerline bearing swings counterclockwise (~278° to ~220°) through this section; coordinate also looks ~60m past the actual bend",
+    error="Lovely direction was right; the centerline turns left (~57 deg) here",
 )
 lap.corner(
     8,
     number=8,
     direction="right",
     scale=2,
-    error="corner point [50.51309, 26.032017] sits ~50m north of the actual apex (~26.0315), on the corner exit; also scale 1 is slightly harsh — it's a tight right but not a full hairpin",
+    error="Lovely scale 1 says hairpin; it is a tight right (~150 deg over 220 m) but not a full hairpin, scale 2",
 )
+lap.corner(9, number=9, direction="left", scale=4)
 lap.corner(10, number=10, direction="left", scale=1)
 lap.corner(
     11,
     number=11,
     direction="left",
     scale=3,
-    error="scale 4 a touch fast — T11 is a long medium-speed left where the car is loaded for a long time; 3 fits better",
+    error="Lovely scale 4 a touch fast - long loaded medium-speed left, 3 fits better",
 )
+lap.corner(12, number=12, direction="right", scale=5)
+lap.corner(13, number=13, direction="right", scale=3)
 lap.corner(
     14,
     number=14,
     direction="right",
     scale=2,
-    error="scale 3 too fast — T14 is a slow heavy-braking right onto the run to the final kink; 2 is more accurate",
+    error="Lovely scale 3 too fast - T14 is a slow ~90 deg right before the final kink, scale 2",
 )
+lap.corner(15, number=15, direction="right", scale=6)

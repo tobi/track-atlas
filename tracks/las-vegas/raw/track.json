@@ -47,8 +47,8 @@
               "label": "Start / Finish",
               "marker": 0.0,
               "location": [
-                -115.161882,
-                36.109284
+                -115.16256,
+                36.108665
               ]
             },
             {
@@ -56,8 +56,8 @@
               "label": "Pit Entry",
               "marker": 0.9287,
               "location": [
-                -115.16618,
-                36.107952
+                -115.167203,
+                36.107954
               ]
             },
             {
@@ -65,8 +65,8 @@
               "label": "Pit Exit",
               "marker": 0.055,
               "location": [
-                -115.161448,
-                36.1111
+                -115.16048,
+                36.111032
               ]
             }
           ]
@@ -87,8 +87,8 @@
               },
               "marker": 0.0499,
               "location": [
-                -115.16111,
-                36.111171
+                -115.160343,
+                36.110784
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -105,8 +105,8 @@
               },
               "marker": 0.0685,
               "location": [
-                -115.16218,
-                36.11064
+                -115.161366,
+                36.11113
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -121,10 +121,10 @@
                 "numbered": "Turn 3",
                 "driver": "T3"
               },
-              "marker": 0.9007,
+              "marker": 0.0908,
               "location": [
-                -115.168115,
-                36.107953
+                -115.162632,
+                36.110455
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -141,8 +141,8 @@
               },
               "marker": 0.1078,
               "location": [
-                -115.163935,
-                36.111567
+                -115.163668,
+                36.110799
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -159,8 +159,8 @@
               },
               "marker": 0.2546,
               "location": [
-                -115.163306,
-                36.119206
+                -115.163994,
+                36.118938
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -177,8 +177,8 @@
               },
               "marker": 0.3045,
               "location": [
-                -115.160304,
-                36.119952
+                -115.160934,
+                36.119312
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -195,8 +195,8 @@
               },
               "marker": 0.3317,
               "location": [
-                -115.160744,
-                36.121128
+                -115.160112,
+                36.120621
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -213,8 +213,8 @@
               },
               "marker": 0.3393,
               "location": [
-                -115.160604,
-                36.121531
+                -115.160479,
+                36.120813
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -231,8 +231,8 @@
               },
               "marker": 0.3624,
               "location": [
-                -115.161088,
-                36.122247
+                -115.160415,
+                36.121961
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -249,8 +249,8 @@
               },
               "marker": 0.4482,
               "location": [
-                -115.166294,
-                36.123542
+                -115.165739,
+                36.12286
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -267,8 +267,8 @@
               },
               "marker": 0.4864,
               "location": [
-                -115.16771,
-                36.125255
+                -115.166918,
+                36.124743
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -285,8 +285,8 @@
               },
               "marker": 0.5235,
               "location": [
-                -115.169762,
-                36.124945
+                -115.169208,
+                36.125539
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -303,8 +303,8 @@
               },
               "marker": 0.656,
               "location": [
-                -115.172943,
-                36.118086
+                -115.172831,
+                36.118908
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -321,8 +321,8 @@
               },
               "marker": 0.8386,
               "location": [
-                -115.172343,
-                36.108165
+                -115.17307,
+                36.108746
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -339,8 +339,8 @@
               },
               "marker": 0.846,
               "location": [
-                -115.171896,
-                36.107985
+                -115.172712,
+                36.108451
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -357,8 +357,8 @@
               },
               "marker": 0.8576,
               "location": [
-                -115.171094,
-                36.107968
+                -115.17211,
+                36.108026
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -375,8 +375,8 @@
               },
               "marker": 0.9831,
               "location": [
-                -115.162656,
-                36.108577
+                -115.163475,
+                36.108103
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -438,7 +438,7 @@
               "id": "t2",
               "label": "T2",
               "start": 0.05957,
-              "end": 0.08463,
+              "end": 0.07864,
               "anchor": "t2",
               "points": [
                 {
@@ -453,15 +453,15 @@
             {
               "id": "t3",
               "label": "T3",
-              "start": 0.88135,
-              "end": 0.91683,
+              "start": 0.07864,
+              "end": 0.09853,
               "anchor": "t3",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.9007,
+                  "marker": 0.0908,
                   "point_ref": "t3"
                 }
               ]
@@ -469,7 +469,7 @@
             {
               "id": "t4",
               "label": "T4",
-              "start": 0.08845,
+              "start": 0.09853,
               "end": 0.12393,
               "anchor": "t4",
               "points": [
@@ -719,7 +719,7 @@
               "id": "t2",
               "label": "T2",
               "start": 0.05957,
-              "end": 0.08463,
+              "end": 0.07864,
               "members": [
                 "t2"
               ],
@@ -736,8 +736,8 @@
             {
               "id": "t3",
               "label": "T3",
-              "start": 0.88135,
-              "end": 0.91683,
+              "start": 0.07864,
+              "end": 0.09853,
               "members": [
                 "t3"
               ],
@@ -746,7 +746,7 @@
                   "id": "t3-apex",
                   "role": "apex",
                   "label": "T3",
-                  "marker": 0.9007,
+                  "marker": 0.0908,
                   "point_ref": "t3"
                 }
               ]
@@ -754,7 +754,7 @@
             {
               "id": "t4",
               "label": "T4",
-              "start": 0.08845,
+              "start": 0.09853,
               "end": 0.12393,
               "members": [
                 "t4"
@@ -930,7 +930,7 @@
     "f1"
   ],
   "provenance": {
-    "generated_at": "2026-06-29T19:38:26.235816+00:00",
+    "generated_at": "2026-12-22T05:07:50.978449+00:00",
     "sources": [
       {
         "name": "Lovely-Sim-Racing/lovely-track-data",

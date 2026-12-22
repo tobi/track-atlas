@@ -99,6 +99,17 @@ on, each corner's turn-in, apex and exit, and the error budget behind every
 figure. The site is built from `tracks.jsonl` and links straight to it. (Deployed
 from `site/` by `.github/workflows/pages.yml`; `site/` is served as the domain root.)
 
+- **Map viewer** (`#/map`, `site/viewer.js`): a world map of every circuit,
+  coloured by accuracy tier. Pick one to load its outline, corners and (where
+  measured) edges from the live GeoJSON, with a quality card (depth score, naming
+  coverage, what is left) and a link into the full track page. Filter by tier,
+  search by name/country/series, sort by quality depth.
+- **Quality ledger** (`quality.json`, `scripts/quality.py`): one scorecard per
+  track/layout — geometry, naming, corner placement, layers + a `gaps` list —
+  for ranking what to fix next. Run `uv run python scripts/quality.py` to rebuild
+  it and print the worst-first report. The same numbers are merged into
+  `site/atlas.json` by `build_site.py` and shown on the cards and the map viewer.
+
 ## Directory structure
 
 This is a [uv](https://docs.astral.sh/uv/) project; run the pipeline with
@@ -107,6 +118,7 @@ This is a [uv](https://docs.astral.sh/uv/) project; run the pipeline with
 ```
 track-atlas/
 ├── tracks.jsonl                 # ⬅ THE DATASET: GENERATED, one track per line
+├── quality.json                 # GENERATED: quality ledger (depth score + gaps per track/layout)
 ├── pyproject.toml               # uv project (pydantic, cairosvg, pillow)
 ├── schema/track.schema.json     # GENERATED from the models by build_schema.py
 ├── scripts/
@@ -117,8 +129,10 @@ track-atlas/
 │   ├── build_index.py / build_jsonl.py  # global: tracks/index.json + tracks.jsonl
 │   ├── verify.py                # validates against the models + geometry/render checks (CI gate)
 │   ├── suggest_phases.py        # global: preview/tune corner phases (phases live in track.json)
+│   ├── quality.py               # global: quality ledger -> quality.json + worst-first gap report
 │   └── lib/                     # models (pydantic SoT), naming, phases, lovely, osm, sources, config
 ├── site/                        # GitHub Pages static browser (lit components; data from build_site.py)
+│   ├── viewer.js                # #/map: world-map viewer over all tracks + quality card
 └── tracks/
     ├── index.json               # GENERATED: the catalog the site reads
     └── <slug>/
@@ -148,6 +162,7 @@ track.py ──import.py──> raw/{osm,lovely}.json ──generate.py──> r
                                        render.py        ──> raw/render/<slug>.{svg,png}
                                        build_index.py   ──> tracks/index.json
                                        build_jsonl.py   ──> tracks.jsonl   (the dataset)
+                                       quality.py       ──> quality.json    (scorecards + gaps)
                                        verify.py        ──> PASS/FAIL
 ```
 

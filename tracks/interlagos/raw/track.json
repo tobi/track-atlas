@@ -84,16 +84,16 @@
               "labels": {
                 "numbered": "Turn 1",
                 "driver": "Senna S",
-                "official": "Descida do S do Senna"
+                "official": "S do Senna"
               },
-              "marker": 0.09,
+              "marker": 0.0799,
               "location": [
-                -46.698896,
-                -23.706137
+                -46.699222,
+                -23.706201
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 2
+              "scale": 1
             },
             {
               "id": "t2",
@@ -102,17 +102,17 @@
               "label": "Senna S",
               "labels": {
                 "numbered": "Turn 2",
-                "official": "Senna S",
+                "official": "S do Senna",
                 "driver": "Senna S"
               },
-              "marker": 0.11,
+              "marker": 0.1021,
               "location": [
-                -46.698219,
-                -23.705902
+                -46.69847,
+                -23.705877
               ],
               "location_source": "centerline",
               "direction": "right",
-              "scale": 3
+              "scale": 1
             },
             {
               "id": "t3",
@@ -131,7 +131,7 @@
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 4
+              "scale": 3
             },
             {
               "id": "t4",
@@ -150,7 +150,7 @@
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 4
+              "scale": 2
             },
             {
               "id": "t5",
@@ -169,7 +169,7 @@
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 5
+              "scale": 3
             },
             {
               "id": "t6",
@@ -198,7 +198,7 @@
               "labels": {
                 "numbered": "Turn 7",
                 "driver": "Laranjinha",
-                "official": "Laranjinha"
+                "official": "Curva do Laranjinha"
               },
               "marker": 0.51,
               "location": [
@@ -206,18 +206,18 @@
                 -23.702085
               ],
               "location_source": "centerline",
-              "direction": "left",
+              "direction": "right",
               "scale": 2
             },
             {
               "id": "t8",
               "number": 8,
               "code": "8",
-              "label": "Pinheirinho",
+              "label": "Esse",
               "labels": {
                 "numbered": "Turn 8",
-                "official": "Pinheirinho",
-                "driver": "Pinheirinho"
+                "official": "Esse",
+                "driver": "Esse"
               },
               "marker": 0.55,
               "location": [
@@ -225,8 +225,8 @@
                 -23.700592
               ],
               "location_source": "centerline",
-              "direction": "left",
-              "scale": 4
+              "direction": "right",
+              "scale": 1
             },
             {
               "id": "t9",
@@ -245,7 +245,7 @@
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 3
+              "scale": 1
             },
             {
               "id": "t10",
@@ -257,14 +257,14 @@
                 "driver": "Bico de Pato",
                 "official": "Bico de Pato"
               },
-              "marker": 0.64,
+              "marker": 0.649,
               "location": [
-                -46.69964,
-                -23.698768
+                -46.699508,
+                -23.69847
               ],
               "location_source": "centerline",
               "direction": "right",
-              "scale": 2
+              "scale": 1
             },
             {
               "id": "t11",
@@ -283,7 +283,7 @@
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 4
+              "scale": 2
             },
             {
               "id": "t12",
@@ -302,17 +302,17 @@
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 2
+              "scale": 1
             },
             {
               "id": "t13",
               "number": 13,
               "code": "13",
-              "label": "Juncao",
+              "label": "Café",
               "labels": {
                 "numbered": "Turn 13",
-                "official": "Junção",
-                "driver": "Juncao"
+                "official": "Café",
+                "driver": "Café"
               },
               "marker": 0.79,
               "location": [
@@ -321,7 +321,7 @@
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 6
+              "scale": 2
             },
             {
               "id": "t14",
@@ -340,7 +340,7 @@
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 6
+              "scale": 3
             },
             {
               "id": "t15",
@@ -358,7 +358,7 @@
                 -23.700949
               ],
               "location_source": "centerline",
-              "direction": "right",
+              "direction": "left",
               "scale": 4
             }
           ]
@@ -400,15 +400,15 @@
             {
               "id": "t1",
               "label": "Senna S",
-              "start": 0.04823,
-              "end": 0.1004,
+              "start": 0.02188,
+              "end": 0.08889,
               "anchor": "t1",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.09,
+                  "marker": 0.0799,
                   "point_ref": "t1"
                 }
               ]
@@ -416,15 +416,15 @@
             {
               "id": "t2",
               "label": "Senna S",
-              "start": 0.1004,
-              "end": 0.13321,
+              "start": 0.08889,
+              "end": 0.13018,
               "anchor": "t2",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.11,
+                  "marker": 0.1021,
                   "point_ref": "t2"
                 }
               ]
@@ -432,8 +432,8 @@
             {
               "id": "t3",
               "label": "Curva do Sol",
-              "start": 0.13375,
-              "end": 0.16625,
+              "start": 0.13018,
+              "end": 0.17321,
               "anchor": "t3",
               "points": [
                 {
@@ -448,8 +448,8 @@
             {
               "id": "t4",
               "label": "Descida do Lago",
-              "start": 0.31375,
-              "end": 0.35667,
+              "start": 0.28823,
+              "end": 0.3508,
               "anchor": "t4",
               "points": [
                 {
@@ -464,8 +464,8 @@
             {
               "id": "t5",
               "label": "Descida do Lago",
-              "start": 0.35667,
-              "end": 0.38044,
+              "start": 0.3508,
+              "end": 0.39321,
               "anchor": "t5",
               "points": [
                 {
@@ -497,7 +497,7 @@
               "id": "t7",
               "label": "Laranjinha",
               "start": 0.49258,
-              "end": 0.536,
+              "end": 0.52368,
               "anchor": "t7",
               "points": [
                 {
@@ -511,9 +511,9 @@
             },
             {
               "id": "t8",
-              "label": "Pinheirinho",
-              "start": 0.536,
-              "end": 0.56105,
+              "label": "Esse",
+              "start": 0.52368,
+              "end": 0.56214,
               "anchor": "t8",
               "points": [
                 {
@@ -528,8 +528,8 @@
             {
               "id": "t9",
               "label": "Pinheirinho",
-              "start": 0.56105,
-              "end": 0.60143,
+              "start": 0.56214,
+              "end": 0.60793,
               "anchor": "t9",
               "points": [
                 {
@@ -544,15 +544,15 @@
             {
               "id": "t10",
               "label": "Bico de Pato",
-              "start": 0.60143,
-              "end": 0.67017,
+              "start": 0.60793,
+              "end": 0.66891,
               "anchor": "t10",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.64,
+                  "marker": 0.649,
                   "point_ref": "t10"
                 }
               ]
@@ -560,8 +560,8 @@
             {
               "id": "t11",
               "label": "Mergulho",
-              "start": 0.67375,
-              "end": 0.70625,
+              "start": 0.66891,
+              "end": 0.71395,
               "anchor": "t11",
               "points": [
                 {
@@ -576,8 +576,8 @@
             {
               "id": "t12",
               "label": "Juncao",
-              "start": 0.71823,
-              "end": 0.79,
+              "start": 0.71395,
+              "end": 0.77457,
               "anchor": "t12",
               "points": [
                 {
@@ -591,9 +591,9 @@
             },
             {
               "id": "t13",
-              "label": "Juncao",
-              "start": 0.78652,
-              "end": 0.79348,
+              "label": "Café",
+              "start": 0.77457,
+              "end": 0.82017,
               "anchor": "t13",
               "points": [
                 {
@@ -608,8 +608,8 @@
             {
               "id": "t14",
               "label": "Subida dos Boxes",
-              "start": 0.85652,
-              "end": 0.86348,
+              "start": 0.83215,
+              "end": 0.88321,
               "anchor": "t14",
               "points": [
                 {
@@ -647,8 +647,8 @@
             {
               "id": "senna",
               "label": "Senna S",
-              "start": 0.04823,
-              "end": 0.13321,
+              "start": 0.02188,
+              "end": 0.13018,
               "members": [
                 "t1",
                 "t2"
@@ -658,14 +658,14 @@
                   "id": "t1-apex",
                   "role": "apex",
                   "label": "Senna S",
-                  "marker": 0.09,
+                  "marker": 0.0799,
                   "point_ref": "t1"
                 },
                 {
                   "id": "t2-apex",
                   "role": "apex",
                   "label": "Senna S",
-                  "marker": 0.11,
+                  "marker": 0.1021,
                   "point_ref": "t2"
                 }
               ]
@@ -673,8 +673,8 @@
             {
               "id": "t3",
               "label": "Curva do Sol",
-              "start": 0.13375,
-              "end": 0.16625,
+              "start": 0.13018,
+              "end": 0.17321,
               "members": [
                 "t3"
               ],
@@ -691,8 +691,8 @@
             {
               "id": "descidadolago",
               "label": "Descida do Lago",
-              "start": 0.31375,
-              "end": 0.38044,
+              "start": 0.28823,
+              "end": 0.39321,
               "members": [
                 "t4",
                 "t5"
@@ -736,7 +736,7 @@
               "id": "t7",
               "label": "Laranjinha",
               "start": 0.49258,
-              "end": 0.536,
+              "end": 0.52368,
               "members": [
                 "t7"
               ],
@@ -751,22 +751,32 @@
               ]
             },
             {
-              "id": "pinheirinho",
-              "label": "Pinheirinho",
-              "start": 0.536,
-              "end": 0.60143,
+              "id": "t8",
+              "label": "Esse",
+              "start": 0.52368,
+              "end": 0.56214,
               "members": [
-                "t8",
-                "t9"
+                "t8"
               ],
               "points": [
                 {
                   "id": "t8-apex",
                   "role": "apex",
-                  "label": "Pinheirinho",
+                  "label": "Esse",
                   "marker": 0.55,
                   "point_ref": "t8"
-                },
+                }
+              ]
+            },
+            {
+              "id": "t9",
+              "label": "Pinheirinho",
+              "start": 0.56214,
+              "end": 0.60793,
+              "members": [
+                "t9"
+              ],
+              "points": [
                 {
                   "id": "t9-apex",
                   "role": "apex",
@@ -779,8 +789,8 @@
             {
               "id": "t10",
               "label": "Bico de Pato",
-              "start": 0.60143,
-              "end": 0.67017,
+              "start": 0.60793,
+              "end": 0.66891,
               "members": [
                 "t10"
               ],
@@ -789,7 +799,7 @@
                   "id": "t10-apex",
                   "role": "apex",
                   "label": "Bico de Pato",
-                  "marker": 0.64,
+                  "marker": 0.649,
                   "point_ref": "t10"
                 }
               ]
@@ -797,8 +807,8 @@
             {
               "id": "t11",
               "label": "Mergulho",
-              "start": 0.67375,
-              "end": 0.70625,
+              "start": 0.66891,
+              "end": 0.71395,
               "members": [
                 "t11"
               ],
@@ -813,13 +823,12 @@
               ]
             },
             {
-              "id": "juncao",
+              "id": "t12",
               "label": "Juncao",
-              "start": 0.71823,
-              "end": 0.79,
+              "start": 0.71395,
+              "end": 0.77457,
               "members": [
-                "t12",
-                "t13"
+                "t12"
               ],
               "points": [
                 {
@@ -828,13 +837,42 @@
                   "label": "Juncao",
                   "marker": 0.76,
                   "point_ref": "t12"
-                },
+                }
+              ]
+            },
+            {
+              "id": "t13",
+              "label": "Café",
+              "start": 0.77457,
+              "end": 0.82017,
+              "members": [
+                "t13"
+              ],
+              "points": [
                 {
                   "id": "t13-apex",
                   "role": "apex",
-                  "label": "Juncao",
+                  "label": "Café",
                   "marker": 0.79,
                   "point_ref": "t13"
+                }
+              ]
+            },
+            {
+              "id": "t14",
+              "label": "Subida dos Boxes",
+              "start": 0.83215,
+              "end": 0.88321,
+              "members": [
+                "t14"
+              ],
+              "points": [
+                {
+                  "id": "t14-apex",
+                  "role": "apex",
+                  "label": "Subida dos Boxes",
+                  "marker": 0.86,
+                  "point_ref": "t14"
                 }
               ]
             },
@@ -871,7 +909,7 @@
     "imsa_data": "sao-paulo"
   },
   "provenance": {
-    "generated_at": "2026-06-29T19:38:26.220675+00:00",
+    "generated_at": "2026-12-22T05:07:44.560985+00:00",
     "sources": [
       {
         "name": "Lovely-Sim-Racing/lovely-track-data",

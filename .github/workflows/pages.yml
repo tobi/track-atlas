@@ -9,6 +9,7 @@ on:
       - 'tracks/**/*.geojson'
       - 'schema/*.json'
       - 'scripts/build_site.py'
+      - 'scripts/quality.py'
       - 'scripts/sim/**'
       - 'package.json'
       - 'bun.lock'

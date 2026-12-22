@@ -3957,17 +3957,14 @@
               }
             },
             {
-              "id": "t4-t5-t6-t7-t8-t9",
-              "label": "Turn 4 – Turn 9",
+              "id": "complex-3",
+              "label": "Esses",
               "start": 0.2134,
-              "end": 0.36945,
+              "end": 0.27721,
               "members": [
                 "t4",
                 "t5",
-                "t6",
-                "t7",
-                "t8",
-                "t9"
+                "t6"
               ],
               "points": [
                 {
@@ -3990,14 +3987,205 @@
                   "label": "Turn 6",
                   "marker": 0.26296,
                   "point_ref": "t6"
-                },
+                }
+              ],
+              "entry": {
+                "marker": 0.22381,
+                "line": [
+                  [
+                    -97.6348894,
+                    30.134176
+                  ],
+                  [
+                    -97.6347628,
+                    30.1341293
+                  ]
+                ],
+                "width_m": 13.25,
+                "quality": {
+                  "source": "txgio-2021-caparea",
+                  "accuracy_m": 0.88,
+                  "relative_accuracy_m": 0.14,
+                  "measured": true,
+                  "date": "2021-01-03"
+                }
+              },
+              "exit": {
+                "marker": 0.27325,
+                "line": [
+                  [
+                    -97.6332522,
+                    30.1360288
+                  ],
+                  [
+                    -97.63317,
+                    30.1359295
+                  ]
+                ],
+                "width_m": 13.56,
+                "quality": {
+                  "source": "txgio-2021-caparea",
+                  "accuracy_m": 0.88,
+                  "relative_accuracy_m": 0.14,
+                  "measured": true,
+                  "date": "2021-01-03"
+                }
+              },
+              "start_line": {
+                "marker": 0.2134,
+                "line": [
+                  [
+                    -97.635125,
+                    30.1337202
+                  ],
+                  [
+                    -97.635012,
+                    30.1336495
+                  ]
+                ],
+                "width_m": 13.41,
+                "quality": {
+                  "source": "txgio-2021-caparea",
+                  "accuracy_m": 0.88,
+                  "relative_accuracy_m": 0.14,
+                  "measured": true,
+                  "date": "2021-01-03"
+                }
+              },
+              "end_line": {
+                "marker": 0.27721,
+                "line": [
+                  [
+                    -97.6330515,
+                    30.13614
+                  ],
+                  [
+                    -97.6329843,
+                    30.1360292
+                  ]
+                ],
+                "width_m": 13.89,
+                "quality": {
+                  "source": "txgio-2021-caparea",
+                  "accuracy_m": 0.88,
+                  "relative_accuracy_m": 0.14,
+                  "measured": true,
+                  "date": "2021-01-03"
+                }
+              }
+            },
+            {
+              "id": "t7",
+              "label": "Turn 7",
+              "start": 0.29649,
+              "end": 0.32328,
+              "members": [
+                "t7"
+              ],
+              "points": [
                 {
                   "id": "t7-apex",
                   "role": "apex",
                   "label": "Turn 7",
                   "marker": 0.31307,
                   "point_ref": "t7"
-                },
+                }
+              ],
+              "entry": {
+                "marker": 0.30961,
+                "line": [
+                  [
+                    -97.631268,
+                    30.1358349
+                  ],
+                  [
+                    -97.631324,
+                    30.1357228
+                  ]
+                ],
+                "width_m": 13.55,
+                "quality": {
+                  "source": "txgio-2021-caparea",
+                  "accuracy_m": 0.88,
+                  "relative_accuracy_m": 0.14,
+                  "measured": true,
+                  "date": "2021-01-03"
+                }
+              },
+              "exit": {
+                "marker": 0.31561,
+                "line": [
+                  [
+                    -97.6310094,
+                    30.1358531
+                  ],
+                  [
+                    -97.630938,
+                    30.1357466
+                  ]
+                ],
+                "width_m": 13.67,
+                "quality": {
+                  "source": "txgio-2021-caparea",
+                  "accuracy_m": 0.88,
+                  "relative_accuracy_m": 0.14,
+                  "measured": true,
+                  "date": "2021-01-03"
+                }
+              },
+              "start_line": {
+                "marker": 0.29649,
+                "line": [
+                  [
+                    -97.6319479,
+                    30.1361024
+                  ],
+                  [
+                    -97.6320036,
+                    30.1359947
+                  ]
+                ],
+                "width_m": 13.1,
+                "quality": {
+                  "source": "txgio-2021-caparea",
+                  "accuracy_m": 0.88,
+                  "relative_accuracy_m": 0.14,
+                  "measured": true,
+                  "date": "2021-01-03"
+                }
+              },
+              "end_line": {
+                "marker": 0.32328,
+                "line": [
+                  [
+                    -97.6306665,
+                    30.1360656
+                  ],
+                  [
+                    -97.6305731,
+                    30.1359743
+                  ]
+                ],
+                "width_m": 13.54,
+                "quality": {
+                  "source": "txgio-2021-caparea",
+                  "accuracy_m": 0.88,
+                  "relative_accuracy_m": 0.14,
+                  "measured": true,
+                  "date": "2021-01-03"
+                }
+              }
+            },
+            {
+              "id": "t8-t9",
+              "label": "Turn 8 – Turn 9",
+              "start": 0.32957,
+              "end": 0.36945,
+              "members": [
+                "t8",
+                "t9"
+              ],
+              "points": [
                 {
                   "id": "t8-apex",
                   "role": "apex",
@@ -4014,18 +4202,18 @@
                 }
               ],
               "entry": {
-                "marker": 0.22381,
+                "marker": 0.3336,
                 "line": [
                   [
-                    -97.6348894,
-                    30.134176
+                    -97.6302914,
+                    30.1364443
                   ],
                   [
-                    -97.6347628,
-                    30.1341293
+                    -97.6301808,
+                    30.1363744
                   ]
                 ],
-                "width_m": 13.25,
+                "width_m": 13.17,
                 "quality": {
                   "source": "txgio-2021-caparea",
                   "accuracy_m": 0.88,
@@ -4056,18 +4244,18 @@
                 }
               },
               "start_line": {
-                "marker": 0.2134,
+                "marker": 0.32957,
                 "line": [
                   [
-                    -97.635125,
-                    30.1337202
+                    -97.6304238,
+                    30.1362869
                   ],
                   [
-                    -97.635012,
-                    30.1336495
+                    -97.6303168,
+                    30.1362109
                   ]
                 ],
-                "width_m": 13.41,
+                "width_m": 13.31,
                 "quality": {
                   "source": "txgio-2021-caparea",
                   "accuracy_m": 0.88,
@@ -5116,7 +5304,7 @@
     "imsa_data": "circuit-of-the-americas"
   },
   "provenance": {
-    "generated_at": "2026-09-26T23:14:32.250023+00:00",
+    "generated_at": "2026-12-22T05:07:06.421591+00:00",
     "sources": [
       {
         "name": "Lovely-Sim-Racing/lovely-track-data",

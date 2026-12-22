@@ -73,6 +73,21 @@ lap.corners([
         direction="right",
         scale=2,
     ),
-    dict(number=13, driver="Bill Mitchell Bend", marker=0.8367, direction="left", scale=4),
+    dict(
+        number=13,
+        official="Bill Mitchell Bend",
+        driver="Bill Mitchell Bend",
+        marker=0.8367,
+        direction="left",
+        scale=4,
+    ),
     dict(number=14, marker=0.8903, direction="right", scale=3),
 ])
+lap.summary(
+    "Lovely/iRacing has 13 corners (misses OSM ref turns 2, 4 and 9, shifts names); replaced by the 14 OSM ref=1..14 turns. "
+    "The curvature apex check still flags T4: it is a flat ~9 deg right bend (R~625 at the marker, ~-9 deg over 0.22-0.27), "
+    "not a curvature apex, so its 0.2459 marker sits 479 m from the nearest detected peak (T3). Expected, not a misplaced marker. "
+    "Moraine Sweep (0.252-0.349), Hurry Downs (0.443-0.497), Kettle Bottoms (0.659-0.783) and Thunder Valley (0.794-0.827) "
+    "are OSM-named straights/sections, not corners. Outline 6,438 m vs declared 6,514 m (-1.2 %), within tolerance. "
+    "No measured surface (NAIP not run for this track)."
+)

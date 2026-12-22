@@ -12,104 +12,39 @@ t = Track(
 )
 
 # -- gp --------------------------------------------------------------------
-lap = t.layout("gp", "Grand Prix Circuit", length_m=6003, direction="anticlockwise", lovely="gp")
+lap = t.layout(
+    "gp",
+    "Grand Prix Circuit",
+    length_m=6003,
+    direction="anticlockwise",
+    lovely="gp",
+    start_finish=dict(marker=0.0, location=[49.8518716, 40.372245]),
+)
 lap.summary(
-    "Multiple direction errors in corners 1, 2, 3, 7, 15, 16, 18, 20 - appears anticlockwise direction interpretation was inverted in several places",
+    "OSM relation centerline is now oriented to the declared anticlockwise race direction (generate.py), "
+    "and start/finish is pinned to the real timing line [49.8518716, 40.372245] beside the Pit Lane, so "
+    "all 20 corners sit on their curvature apexes (<=70 m, most <20 m). Directions/scales are the true "
+    "racing data from Lovely + curvature; earlier direction overrides derived from the reversed outline "
+    "are reverted. Turns 8-11 (Castle Section) are the only named corners drivers use; everything else "
+    "is officially numbered, and Lovely's T-number labels were placeholders and are cleared.",
 )
-lap.corner(
-    1,
-    driver="Turn 1",
-    official="Turn 1",
-    direction="right",
-    scale=2,
-    error="corner 1 direction should be right not left - track turns right after start/finish straight",
-)
-lap.corner(
-    2,
-    driver="Turn 2",
-    official="Turn 2",
-    direction="right",
-    scale=3,
-    error="corner 2 direction should be right not left - continues right-hand sweep; scale should be 3 (medium-speed)",
-)
-lap.corner(
-    3,
-    driver="Turn 3",
-    official="Turn 3",
-    direction="right",
-    scale=4,
-    error="corner 3 direction should be right not left - still part of uphill right sequence; scale should be 4 (fast corner)",
-)
-lap.corner(
-    7,
-    driver="Turn 7",
-    official="Turn 7",
-    direction="left",
-    scale=2,
-    error="corner 7 direction should be left not right - this is the left-hander before the castle section",
-)
-lap.corner(
-    8,
-    driver="Castle",
-    official="Turn 8",
-    complex="Castle Section",
-    direction="left",
-    scale=1,
-)
-lap.corner(
-    9,
-    driver="Castle",
-    official="Turn 9",
-    complex="Castle Section",
-    direction="right",
-    scale=2,
-)
-lap.corner(
-    10,
-    driver="Castle",
-    official="Turn 10",
-    complex="Castle Section",
-    direction="left",
-    scale=3,
-)
-lap.corner(
-    11,
-    driver="Castle",
-    official="Turn 11",
-    complex="Castle Section",
-    direction="right",
-    scale=3,
-)
-lap.corner(12, driver="Turn 12", official="Turn 12", direction="left", scale=2)
-lap.corner(
-    15,
-    driver="Turn 15",
-    official="Turn 15",
-    direction="right",
-    scale=3,
-    error="corner 15 direction should be right not left - this is the right-hander after the long straight",
-)
-lap.corner(
-    16,
-    driver="Turn 16",
-    official="Turn 16",
-    direction="right",
-    scale=1,
-    error="corner 16 direction should be right not left; scale should be 1 (tight 90-degree right-hander)",
-)
-lap.corner(
-    18,
-    driver="Turn 18",
-    official="Turn 18",
-    direction="right",
-    scale=5,
-    error="corner 18 direction should be right not left - this is the fast right kink on back straight",
-)
-lap.corner(
-    20,
-    driver="Turn 20",
-    official="Turn 20",
-    direction="left",
-    scale=4,
-    error="corner 20 direction should be left not right; scale should be 4 (fast final corner onto main straight)",
-)
+lap.corner(1, driver=None, official=None, direction="left", scale=2)
+lap.corner(2, driver=None, official=None, direction="left", scale=2)
+lap.corner(3, driver=None, official=None, direction="left", scale=2)
+lap.corner(4, driver=None, official=None, direction="right", scale=2)
+lap.corner(5, driver=None, official=None, direction="left", scale=2)
+lap.corner(6, driver=None, official=None, direction="right", scale=2)
+lap.corner(7, driver=None, official=None, direction="right", scale=2)
+lap.corner(8, driver="Castle", official=None, complex="Castle Section", direction="left", scale=1)
+lap.corner(9, driver="Castle", official=None, complex="Castle Section", direction="right", scale=2)
+lap.corner(10, driver="Castle", official=None, complex="Castle Section", direction="left", scale=3)
+lap.corner(11, driver="Castle", official=None, complex="Castle Section", direction="right", scale=3)
+lap.corner(12, driver=None, official=None, direction="left", scale=2)
+lap.corner(13, driver=None, official=None, direction="left", scale=3)
+lap.corner(14, driver=None, official=None, direction="left", scale=5)
+lap.corner(15, driver=None, official=None, direction="left", scale=3)
+lap.corner(16, driver=None, official=None, direction="left", scale=2)
+lap.corner(17, driver=None, official=None, direction="right", scale=6)
+lap.corner(18, driver=None, official=None, direction="left", scale=5)
+lap.corner(19, driver=None, official=None, direction="right", scale=4)
+lap.corner(20, driver=None, official=None, direction="right", scale=5)

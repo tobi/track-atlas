@@ -29,7 +29,11 @@ lap = t.layout(
     centerline="relation",
 )
 lap.summary(
-    "iRacing/Lovely source collapses the Esses into one turn; this replacement expands Watkins Glen to the driver/common 11-turn full-course numbering.",
+    "iRacing/Lovely source collapses the Esses into one turn; this replacement expands Watkins Glen to the driver/common 11-turn full-course numbering. "
+    "T2 and T3 are both The Esses (common 11-turn numbering) but the measured model tags both character kink (fast), and corner_complexes omits fast corners by design, so verify's adjacent-repeated-name warning cannot be cleared without renaming one honestly-named member; complex='Esses' is set on both. "
+    "T3's marker (0.2132, R130 right peak inside OSM 'The Esses' way 0.1987-0.2536) is flagged 221 m from the nearest curvature-apex candidate only because that tool collapses the Esses into one peak at 0.1729; a false positive. "
+    "T9/T10 names added from the OSM raceway ways 'The Boot' (0.7852-0.8080) and 'The Fast Lefthander' (0.8600-0.8849). "
+    "Remaining warnings are edge visibility (55% left, 59% right: tree shadow and the Esses/Boot run-off) and the lidar reference accuracy, intrinsic to the NAIP/NY lidar sources."
 )
 lap.corners([
     dict(
@@ -100,11 +104,18 @@ lap.corners([
         direction="right",
         scale=3,
     ),
-    dict(number=9, driver="Turn 9", official="Turn 9", marker=0.8005, direction="left", scale=2),
+    dict(
+        number=9,
+        driver="The Boot",
+        official="The Boot",
+        marker=0.8005,
+        direction="left",
+        scale=2,
+    ),
     dict(
         number=10,
-        driver="Turn 10",
-        official="Turn 10",
+        driver="The Fast Lefthander",
+        official="The Fast Lefthander",
         marker=0.8695,
         direction="left",
         scale=2,
@@ -119,10 +130,22 @@ lap.corners([
     ),
 ])
 lap.unnamed(
+    0.1123,
+    "left",
+    "artefact",
+    "R72 lobe where the right edge is bridged (0.1123-0.1157) and the OSM centerline is a gentle right (R545); it pairs with the R42 artefact at 0.1165",
+)
+lap.unnamed(
     0.1177,
     "right",
     "artefact",
     "38 m lobe in a stretch where both edges are bridged (seen 0.3/0.2); OSM centerline R204 here",
+)
+lap.unnamed(
+    0.462,
+    "left",
+    "artefact",
+    "R70 lobe just past the Outer Loop where the right edge is bridged (0.4616-0.4647) and the OSM centerline is a gentle right (R1088); pairs with the R81 lobe at 0.466 (left edge bridged 0.4654-0.4751)",
 )
 lap.unnamed(
     0.3603,

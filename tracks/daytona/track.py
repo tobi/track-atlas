@@ -31,9 +31,14 @@ lap = t.layout(
         location=[-81.072622, 29.1879],
         note="Pinned where the Lovely corner markers line up with the measured curvature peaks (T1, T2, International Horseshoe, the Kink, West Horseshoe, Bus Stop, NASCAR 3-4 within ~40 m); the OSM-derived origin was on the back straight. Not a surveyed timing line.",
     ),
+    pit=dict(
+        entry=0.94685,
+        exit=0.1543,
+        note="Pit entry/exit projected from the endpoints of the OSM pit-lane ways (352067003 'Pit Lane' along the frontstretch and 198465570 'Road Course Pit Lane', which rejoins before the International Horseshoe).",
+    ),
 )
 lap.summary(
-    "Metadata says 'clockwise' but the Daytona road course runs counter-clockwise (NASCAR oval direction); the GeoJSON outline also appears mirrored north-south versus the real circuit (infield turns plotted north of the oval), which would make a CCW track render as clockwise — directions given here are real-world. T7 coordinate looks misplaced in the infield instead of on the NASCAR 2 banking.",
+    "Daytona road course runs anticlockwise on the measured midline; all 12 corners are placed on measured curvature peaks (T5 West Horseshoe right, T6/T7/T12 left). T6 is a slow R24 left, so its scale was lowered from 5 to 1 to match the geometry. T8-T11 carry the official Le Mans Chicane name from the OSM 'Le Mans Chicane' way (the Bus Stop complex). Pit entry/exit are projected from the OSM Road Course Pit Lane / Pit Lane way endpoints (entry 0.947, exit 0.155). T12 represents the NASCAR 3-4 banking as one long kink (range 0.80-0.87). Unnamed measured peaks are reviewed in lap.unnamed().",
 )
 lap.corner(1, driver="Turn 1", official="Turn 1", direction="left", scale=2)
 lap.corner(2, driver="Turn 2", official="Turn 2", direction="left", scale=3)
@@ -46,19 +51,12 @@ lap.corner(
 )
 lap.corner(4, driver="The Kink", official="Turn 4 (Kink)", direction="left", scale=5)
 lap.corner(5, driver="West Horseshoe", official="West Horseshoe", direction="right", scale=2)
-lap.corner(6, driver="NASCAR 1", official="Turn 6 (NASCAR Turn 1)", direction="left", scale=5)
-lap.corner(
-    7,
-    driver="NASCAR 2",
-    official="Turn 7 (NASCAR Turn 2)",
-    direction="left",
-    scale=5,
-    error="marker 0.451 then long gap to T8 at 0.67 is expected (backstretch), but T7's coordinate sits in the infield region near the West Horseshoe exit rather than on the oval banking — looks misplaced",
-)
+lap.corner(6, driver="NASCAR 1", official="Turn 6 (NASCAR Turn 1)", direction="left", scale=1)
+lap.corner(7, driver="NASCAR 2", official="Turn 7 (NASCAR Turn 2)", direction="left", scale=5)
 lap.corner(
     8,
     driver="Bus Stop entry",
-    official="Turn 8",
+    official="Le Mans Chicane",
     complex="Bus Stop (Le Mans Chicane)",
     direction="left",
     scale=4,
@@ -66,7 +64,7 @@ lap.corner(
 lap.corner(
     9,
     driver="Bus Stop",
-    official="Turn 9",
+    official="Le Mans Chicane",
     complex="Bus Stop (Le Mans Chicane)",
     direction="right",
     scale=3,
@@ -74,7 +72,7 @@ lap.corner(
 lap.corner(
     10,
     driver="Bus Stop",
-    official="Turn 10",
+    official="Le Mans Chicane",
     complex="Bus Stop (Le Mans Chicane)",
     direction="right",
     scale=3,
@@ -82,7 +80,7 @@ lap.corner(
 lap.corner(
     11,
     driver="Bus Stop exit",
-    official="Turn 11",
+    official="Le Mans Chicane",
     complex="Bus Stop (Le Mans Chicane)",
     direction="left",
     scale=4,
@@ -93,55 +91,35 @@ lap.corner(
     official="Turn 12 (NASCAR Turns 3-4)",
     direction="left",
     scale=5,
-    error="Turn 12 covers both NASCAR 3 and NASCAR 4 banking — a single marker at 0.81 under-represents roughly a quarter mile of continuous banked cornering; consider a second point for NASCAR 4 around 0.87",
 )
 lap.unnamed(
-    0.0517,
+    0.0521,
     "left",
     "artefact",
-    "L/R +-20 deg pair where the pit lane splits off the front stretch (OSM pit way 0.0536-0.0587): the right edge follows the pit apron",
+    "30 deg left lobe at the pit-lane split, where the left edge follows the pit apron; OSM Road Course Pit Lane diverges here at 0.055",
 )
-lap.unnamed(0.0553, "right", "artefact", "other half of the pit-split pair")
+lap.unnamed(0.0563, "right", "artefact", "other half of the pit-split pair at the Road Course Pit Lane divergence")
 lap.unnamed(
-    0.0693,
-    "left",
-    "part_of_corner",
-    "turn-in lobe of T1 (+19 deg, R72) before its R36 apex at 0.085",
-)
-lap.unnamed(
-    0.0997,
-    "left",
-    "unnumbered_bend",
-    "flat +25 deg bend (R65) between T1 and T2; not numbered",
-)
-lap.unnamed(
-    0.1129,
+    0.1133,
     "right",
     "unnumbered_bend",
-    "flat -25 deg bend (R69) before T2; not numbered",
+    "flat -27 deg right bend (R57) before T2; real (the OSM centerline bends right here too) but not numbered",
 )
 lap.unnamed(
-    0.4084,
+    0.291,
+    "left",
+    "artefact",
+    "14 deg left lobe over 23 m in the West Horseshoe turn-in braking zone where the measured edge width widens from 9 to 15 m; OSM centerline is straight/turning right here",
+)
+lap.unnamed(
+    0.4089,
     "left",
     "part_of_corner",
-    "second apex of T6: the left that merges the infield onto the NASCAR 1 banking",
+    "second apex of T6 NASCAR 1: the left (R45) that merges the infield section onto the NASCAR 1 banking",
 )
 lap.unnamed(
-    0.5686,
+    0.5633,
     "left",
     "artefact",
-    "L/R +-18 deg pair at the banking exit where the edges jump between apron and wall lines; OSM centerline R368/R775 there",
-)
-lap.unnamed(0.5726, "right", "artefact", "other half of the banking-exit pair")
-lap.unnamed(
-    0.7601,
-    "left",
-    "artefact",
-    "254 m lobe (+61 deg, R57) where the left edge jumps to the apron line; OSM centerline R196 (the tri-oval banking)",
-)
-lap.unnamed(
-    0.8463,
-    "left",
-    "artefact",
-    "edge jump on the NASCAR 3-4 banking; OSM centerline R252",
+    "isolated 13 deg left lobe over 25 m on the backstretch where the measured width narrows from 19.5 to 12 m; OSM centerline straight here (R>500 m)",
 )

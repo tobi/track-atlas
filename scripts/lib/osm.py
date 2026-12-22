@@ -75,7 +75,9 @@ def relation_centerline(relation_data, expected_m=None):
             continue
         # skip non-lap members (pit lanes etc.) -- only '' / 'forward' /
         # 'backward' / 'main_track' roles are part of the racing lap
-        if m.get("role") not in ("", None, "forward", "backward", "main_track"):
+        # `outer` is the racing-lap role in route=tracks relations (e.g. Portimao
+        # 7509968); `inner` is an alternate/shortcut member and stays out.
+        if m.get("role") not in ("", None, "forward", "backward", "main_track", "outer"):
             continue
         # some circuit relations list each way twice (out-and-back duplication);
         # keep the first occurrence only

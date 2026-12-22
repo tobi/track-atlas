@@ -13,8 +13,17 @@ t = Track(
 )
 
 # -- gp --------------------------------------------------------------------
-lap = t.layout("gp", "Grand Prix Circuit", length_m=5419, direction="clockwise", lovely="gp")
-lap.summary(None)
+lap = t.layout(
+    "gp",
+    "Grand Prix Circuit",
+    length_m=5419,
+    direction="clockwise",
+    lovely="gp",
+    start_finish=dict(marker=0.0, location=[51.451202, 25.486653]),
+)
+lap.summary(
+    "Stitched OSM lap starts mid-sequence, so the lap origin is pinned to the start/finish line alongside the OSM pit lane (Lovely lap-fraction alignment puts every corner on its curvature apex). Lusail's corners are officially numbered only; no separate corner names exist. The remaining apex-distance warning for T11 is a false positive: it is a flat-out scale-6 left kink (R~330 m) below the curvature-apex candidate threshold, and the measured direction at the marker matches the declared left.",
+)
 lap.corner(1, official="Turn 1", direction="right", scale=1)
 lap.corner(2, official="Turn 2", direction="left", scale=2)
 lap.corner(3, official="Turn 3", direction="right", scale=5)

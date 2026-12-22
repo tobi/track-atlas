@@ -18,16 +18,37 @@ t = Track(
 )
 
 # -- gp --------------------------------------------------------------------
-lap = t.layout("gp", "Grand Prix Circuit", length_m=6201, direction="anticlockwise", lovely="gp")
+lap = t.layout(
+    "gp",
+    "Grand Prix Circuit",
+    length_m=6201,
+    direction="anticlockwise",
+    lovely="gp",
+    # The OSM relation centerline starts at the relation's `start` node (92 m past the finish line):
+    # every Lovely marker sat ~0.015 lap (~90 m) past its apex. Pin start/finish to the relation's
+    # `finish` node (OSM node 13016217985) so the Lovely lap fractions line up with the measured apexes.
+    start_finish=dict(marker=0.0, location=[-115.162560, 36.108665]),
+)
 lap.summary(
-    "T3 has corrupt data: marker 0.9007 and coordinate place it on the Harmon Ave straight near the end of the lap instead of in the T2-T4 opening sequence (expected marker ~0.088). T7 severity overstated (not a hairpin), and T13/T15/T16 are flat kinks rather than scale 3-5 corners. Circuit has no official corner names; numbered names are correct.",
+    "T3 carried corrupt upstream data (marker 0.9007 put it on the Harmon Ave straight between T16 and "
+    "T17, and its coordinate sat ~260 m off the lap); it is restored to the first right-hand apex of the "
+    "T3/T4 complex (marker 0.0908, between T2 and T4 as in Lovely's range). The OSM relation origin is "
+    "its `start` node, 92 m past the timing line, so all Lovely markers sat ~0.015 lap ahead of their "
+    "apexes; pinning start/finish to the `finish` node puts 16 of 17 markers within ~100 m of a measured "
+    "curvature apex. T13 is the flat-out left bend of the Strip straight (scale 6): the OSM geometry "
+    "curves gently left (~680-830 m radius) through the Strip, below the curvature apex detector's "
+    "threshold, so no apex candidate is reported there and the T13 'away from curvature peak' warning is "
+    "a false positive (its marker sits inside the bend). T7/T13/T15/T16 scales and T12/T14 colloquial "
+    "names were corrected earlier; the circuit has no official corner names, so numbered names are correct.",
 )
 lap.corner(
     3,
     official="Turn 3",
     direction="right",
     scale=3,
-    error="T3 marker 0.9007 is implausible — it places the corner between T16 (0.8576) and T17 (0.9831), and the coordinate [-115.168115, 36.107953] sits on the Harmon Avenue straight at the end of the lap. T3 belongs in the opening sequence between T2 (0.0685) and T4 (0.1078); marker should be ~0.088 with a coordinate near [-115.1632, 36.1105]",
+    marker=0.0908,
+    error="Lovely marker 0.9007 was corrupt (placed T3 on the Harmon Ave straight between T16 and T17, "
+    "~260 m off the lap); restored to the T3 apex at 0.0908 between T2 (0.0685) and T4 (0.1078)",
 )
 lap.corner(6, official="Turn 6", complex="Sphere section", direction="left", scale=4)
 lap.corner(

@@ -21,105 +21,32 @@ t = Track(
 # -- gp --------------------------------------------------------------------
 lap = t.layout("gp", "Grand Prix Circuit", length_m=7004, direction="clockwise", lovely="gp")
 lap.summary(
-    "Corner numbering/naming confusion in Fagnes-Stavelot-Campus section (T13-17); T16 direction wrong; T4 questionable as distinct corner; scale ratings too low for several fast corners",
+    "Names/positions resolved against OSM named ways: T13-T14 are Les Fagnes right-left "
+    "(complex Fagnes); T15 is Campus (right); T16 is Courbe Paul Frère (official; driver "
+    "Stavelot) right; T17-T18 are the Blanchimont double-left complex (T17 scale corrected "
+    "from 1 to 5). Snapped-up names: La Source, Bruxelles, Double Gauche (driver Pouhon), "
+    "Blanchimont. T2 is the gentle downhill right kink (scale 6) between La Source and Eau "
+    "Rouge: its low-curvature apex is below the verifier's apex threshold, so the 'T2 far "
+    "from curvature apex' warning is a false positive. T6 is the unnamed Raidillon crest "
+    "kink at the Kemmel entry (OSM 'Kemmel' is the straight, not a corner)."
 )
-lap.corner(
-    3,
-    driver="Eau Rouge",
-    official="Eau Rouge",
-    complex="Eau Rouge-Raidillon",
-    direction="left",
-    scale=5,
-)
-lap.corner(
-    4,
-    driver="Eau Rouge-Raidillon",
-    complex="Eau Rouge-Raidillon",
-    direction="right",
-    scale=5,
-    error="This kink is typically not called Turn 4 - it's the transition within Eau Rouge-Raidillon complex",
-)
-lap.corner(
-    5,
-    driver="Raidillon",
-    official="Raidillon",
-    complex="Eau Rouge-Raidillon",
-    direction="left",
-    scale=5,
-)
-lap.corner(
-    7,
-    driver="Les Combes",
-    official="Les Combes",
-    direction="right",
-    scale=3,
-    error="scale should be 3 not 4 - Les Combes is a medium-speed corner, not fast",
-)
-lap.corner(
-    8,
-    driver="Les Combes",
-    official="Les Combes",
-    direction="left",
-    scale=3,
-    error="scale should be 3 not 4 - second part of Les Combes switchback is medium speed",
-)
+lap.corner(1, official="La Source", driver="La Source", direction="right", scale=1)
+lap.corner(2, direction="right", scale=6)
+lap.corner(3, driver="Eau Rouge", official="Eau Rouge", complex="Eau Rouge-Raidillon", direction="left", scale=5)
+lap.corner(4, driver="Raidillon", official="Raidillon", complex="Eau Rouge-Raidillon", direction="right", scale=5)
+lap.corner(5, driver="Raidillon", official="Raidillon", complex="Eau Rouge-Raidillon", direction="left", scale=5)
+lap.corner(6, direction="right", scale=6)
+lap.corner(7, driver="Les Combes", official="Les Combes", direction="right", scale=3)
+lap.corner(8, driver="Les Combes", official="Les Combes", direction="left", scale=3)
 lap.corner(9, driver="Malmedy", official="Malmedy", direction="right", scale=4)
+lap.corner(10, official="Bruxelles", driver="Bruxelles", direction="right", scale=1)
 lap.corner(11, driver="Rivage", official="Rivage", direction="left", scale=4)
-lap.corner(
-    13,
-    driver="Les Fagnes",
-    official="Les Fagnes",
-    complex="Fagnes-Stavelot",
-    direction="right",
-    scale=5,
-    error="scale should be 5 not 4 - Les Fagnes is a fast sweeper",
-)
-lap.corner(
-    14,
-    driver="Stavelot",
-    official="Stavelot",
-    complex="Fagnes-Stavelot",
-    direction="left",
-    scale=5,
-    error="scale should be 5 not 4 - Stavelot is taken flat or near-flat in modern cars",
-)
-lap.corner(
-    15,
-    driver="Paul Frère",
-    official="Paul Frère",
-    direction="right",
-    scale=3,
-    error="commonly called Paul Frère not Campus - Campus was the old name before 2022 rename",
-)
-lap.corner(
-    16,
-    driver="Campus",
-    official="Campus",
-    direction="left",
-    scale=3,
-    error="direction should be left not right, and scale should be 3 not 4 - this is the left-hander after Paul Frère; also Stavelot label appears misplaced",
-)
-lap.corner(
-    17,
-    driver="Stavelot",
-    official="Stavelot",
-    direction="left",
-    scale=1,
-    error="This appears to be the actual Stavelot corner (tight left hairpin), not corner 16",
-)
-lap.corner(
-    19,
-    driver="Bus Stop Chicane",
-    official="Chicane",
-    complex="Bus Stop",
-    direction="right",
-    scale=1,
-)
-lap.corner(
-    20,
-    driver="Bus Stop Chicane",
-    official="Chicane",
-    complex="Bus Stop",
-    direction="left",
-    scale=1,
-)
+lap.corner(12, official="Double Gauche", driver="Pouhon", direction="left", scale=4)
+lap.corner(13, driver="Les Fagnes", official="Les Fagnes", complex="Fagnes", direction="right", scale=3)
+lap.corner(14, driver="Les Fagnes", official="Les Fagnes", complex="Fagnes", direction="left", scale=3)
+lap.corner(15, driver="Campus", official="Campus", direction="right", scale=3)
+lap.corner(16, driver="Stavelot", official="Courbe Paul Frère", direction="right", scale=3)
+lap.corner(17, driver="Blanchimont", official="Blanchimont", complex="Blanchimont", direction="left", scale=5)
+lap.corner(18, driver="Blanchimont", official="Blanchimont", complex="Blanchimont", direction="left", scale=5)
+lap.corner(19, driver="Bus Stop Chicane", official="Chicane", complex="Bus Stop", direction="right", scale=1)
+lap.corner(20, driver="Bus Stop Chicane", official="Chicane", complex="Bus Stop", direction="left", scale=1)

@@ -12,9 +12,20 @@ t = Track(
 )
 
 # -- gp --------------------------------------------------------------------
-lap = t.layout("gp", "Grand Prix Circuit", length_m=5807, direction="clockwise", lovely="gp")
+# Upstream f12025 lap fractions were ~67 m late: the only OSM-named anchor was
+# the '130R' way centroid (not its apex), so the fitted offset dragged the whole
+# frame off. Re-aligning against the centerline curvature apexes (all 18 corners
+# match in direction at delta = -0.0115 lap) gives the true timing line below.
+lap = t.layout(
+    "gp",
+    "Grand Prix Circuit",
+    length_m=5807,
+    direction="clockwise",
+    lovely="gp",
+    start_finish=dict(marker=0.0, location=[136.538617, 34.845009]),
+)
 lap.summary(
-    "Corners 8, 9, and 10 have incorrect directions (all marked right, should be left); corner 15 (130R) severity should be 5 not 4",
+    "Centerline curvature confirms the upstream f12025 corner directions: Degner 1/2 (T8, T9) and T10 are all right-handers, so the earlier curatorial note that they should be left was wrong and has been reverted. Corner 15 (130R) kept at scale 5. Upstream lap origin was ~67 m late (aligned to the OSM '130R' way centroid); start/finish pinned to the real timing line so every corner marker sits on its curvature apex (all within ~27 m). Added T12 '200R' and renamed T18 from 'Chicane' to 'Last Curve' (the chicane is T16-T17); T10 has no established name and stays numbered.",
 )
 lap.corner(1, driver="Turn 1", official="First Corner", direction="right", scale=3)
 lap.corner(2, driver="Turn 2", official="Second Corner", direction="right", scale=4)
@@ -56,29 +67,28 @@ lap.corner(
     driver="Degner 1",
     official="Degner Curve 1",
     complex="Degner",
-    direction="left",
+    direction="right",
     scale=3,
-    error="corner 8 direction should be left not right",
 )
 lap.corner(
     9,
     driver="Degner 2",
     official="Degner Curve 2",
     complex="Degner",
-    direction="left",
+    direction="right",
     scale=2,
-    error="corner 9 direction should be left not right",
 )
+# T10 is the right-hand kink before the hairpin; no established name, so the
+# 'T10' placeholder from f12025 is cleared back to the numbered layer.
 lap.corner(
     10,
     driver="Turn 10",
     official="Turn 10",
-    direction="left",
+    direction="right",
     scale=4,
-    error="corner 10 direction should be left not right",
 )
 lap.corner(11, driver="Hairpin", official="Hairpin", direction="left", scale=1)
-lap.corner(12, driver="Turn 12", official="Turn 12", direction="right", scale=5)
+lap.corner(12, driver="200R", official="200R", direction="right", scale=5)
 lap.corner(
     13,
     driver="Spoon",
@@ -119,4 +129,4 @@ lap.corner(
     direction="left",
     scale=2,
 )
-lap.corner(18, driver="Chicane", official="Chicane", direction="right", scale=3)
+lap.corner(18, driver="Last Curve", official="Last Curve", direction="right", scale=3)

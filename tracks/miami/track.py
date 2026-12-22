@@ -19,8 +19,30 @@ t = Track(
 )
 
 # -- gp --------------------------------------------------------------------
-lap = t.layout("gp", "Grand Prix Circuit", length_m=5412, direction="clockwise", lovely="gp")
-lap.summary("T7 scale should be 4 (fast kink); T11 scale should be 1 (tight hairpin)")
+lap = t.layout(
+    "gp",
+    "Grand Prix Circuit",
+    length_m=5412,
+    direction="anticlockwise",
+    lovely="gp",
+    # Miami runs anticlockwise: the OSM oneway=yes raceway ways (and the Pit Lane way) are drawn in
+    # the racing direction, and Lovely's corner markers/directions only line up with the stitched
+    # centerline when it is traversed in this direction. The stitched loop was anchored on the pit-lane
+    # centroid, ~0.026 lap (140 m) past the timing line, so pin start/finish to the main-straight point
+    # at old (clockwise) output fraction 0.02605 and the Lovely fractions land on the real apexes.
+    start_finish=dict(marker=0.0, location=[-80.239062, 25.960000]),
+)
+lap.summary(
+    "The circuit was declared clockwise, but OSM's oneway raceway ways are mapped anticlockwise and the "
+    "stitched centerline had been forced clockwise: Lovely's markers/directions only match the geometry "
+    "when the loop is reversed. Direction corrected to anticlockwise and start/finish pinned to the "
+    "main-straight point at old fraction 0.02605 (the stitched loop was anchored on the pit-lane "
+    "centroid, ~140 m past the timing line): all 19 markers now land within ~60 m of their curvature "
+    "apexes and pit in/out sit on the OSM Pit Lane ends. T10 is a flat left kink (scale 6) on the back "
+    "straight; its measured apex is ~75 m before the Lovely marker and is too gentle for the curvature "
+    "apex detector, so the T10 'away from curvature peak' warning is a false positive. Corners are "
+    "officially numbered (drivers use the numbers), so they stay numbered.",
+)
 lap.corner(1, driver="Turn 1", official="Turn 1", direction="right", scale=2)
 lap.corner(2, driver="Turn 2", official="Turn 2", direction="left", scale=3)
 lap.corner(3, driver="Turn 3", official="Turn 3", direction="right", scale=5)
@@ -44,7 +66,7 @@ lap.corner(
     official="Turn 11",
     direction="left",
     scale=1,
-    error="scale should be 1 not 2 - this is the tight hairpin at the end of the back straight",
+    error="scale should be 1 not 2 - tight left hairpin (measured radius ~16 m)",
 )
 lap.corner(12, driver="Turn 12", official="Turn 12", direction="right", scale=2)
 lap.corner(13, driver="Turn 13", official="Turn 13", direction="left", scale=3)

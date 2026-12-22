@@ -73,6 +73,66 @@
                   "date": "2021"
                 }
               }
+            },
+            {
+              "id": "pit_entry",
+              "label": "Pit Entry",
+              "marker": 0.94669,
+              "location": [
+                -81.0701997,
+                29.1895658
+              ],
+              "line": {
+                "marker": 0.94669,
+                "line": [
+                  [
+                    -81.070168,
+                    29.1895219
+                  ],
+                  [
+                    -81.0702312,
+                    29.1896095
+                  ]
+                ],
+                "width_m": 11.5,
+                "quality": {
+                  "source": "fdep-2021",
+                  "accuracy_m": 0.81,
+                  "relative_accuracy_m": 0.14,
+                  "measured": true,
+                  "date": "2021"
+                }
+              }
+            },
+            {
+              "id": "pit_exit",
+              "label": "Pit Exit",
+              "marker": 0.15459,
+              "location": [
+                -81.0704972,
+                29.1859528
+              ],
+              "line": {
+                "marker": 0.15459,
+                "line": [
+                  [
+                    -81.0705558,
+                    29.1859985
+                  ],
+                  [
+                    -81.0704387,
+                    29.1859071
+                  ]
+                ],
+                "width_m": 15.24,
+                "quality": {
+                  "source": "fdep-2021",
+                  "accuracy_m": 0.81,
+                  "relative_accuracy_m": 0.14,
+                  "measured": true,
+                  "date": "2021"
+                }
+              }
             }
           ]
         },
@@ -696,7 +756,7 @@
               ],
               "location_source": "midline",
               "direction": "left",
-              "scale": 5,
+              "scale": 1,
               "placement": {
                 "basis": "curvature",
                 "shape": "corner",
@@ -924,7 +984,8 @@
               "label": "Bus Stop entry",
               "labels": {
                 "numbered": "Turn 8",
-                "driver": "Bus Stop entry"
+                "driver": "Bus Stop entry",
+                "official": "Le Mans Chicane"
               },
               "marker": 0.67494,
               "location": [
@@ -1049,7 +1110,8 @@
               "label": "Bus Stop",
               "labels": {
                 "numbered": "Turn 9",
-                "driver": "Bus Stop"
+                "driver": "Bus Stop",
+                "official": "Le Mans Chicane"
               },
               "marker": 0.68415,
               "location": [
@@ -1174,7 +1236,8 @@
               "label": "Bus Stop",
               "labels": {
                 "numbered": "Turn 10",
-                "driver": "Bus Stop"
+                "driver": "Bus Stop",
+                "official": "Le Mans Chicane"
               },
               "marker": 0.69797,
               "location": [
@@ -1299,7 +1362,8 @@
               "label": "Bus Stop exit",
               "labels": {
                 "numbered": "Turn 11",
-                "driver": "Bus Stop exit"
+                "driver": "Bus Stop exit",
+                "official": "Le Mans Chicane"
               },
               "marker": 0.70537,
               "location": [
@@ -3241,7 +3305,7 @@
     "imsa_data": "daytona"
   },
   "provenance": {
-    "generated_at": "2026-09-26T23:14:42.445765+00:00",
+    "generated_at": "2026-12-22T05:07:18.175081+00:00",
     "sources": [
       {
         "name": "Lovely-Sim-Racing/lovely-track-data",

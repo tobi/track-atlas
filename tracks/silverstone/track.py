@@ -33,7 +33,21 @@ lap = t.layout(
     lovely="gp",
 )
 lap.summary(
-    "Three pairs of corners (10/11, 12/13, 16/17) have duplicate coordinates; T11 misnamed Maggotts (should be Becketts) and 'Maggots' misspelled throughout; T9 Copse and T1 Abbey severity badly understated; complexes for T1-2 spurious and T3-5 should be 'Arena'; T17 should be Club not Vale",
+    "All 18 directions confirmed against the OSM relation 51160 centerline curvature (every "
+    "corner matches its curvature apex 1:1, including T14 Chapel as the left at 0.726 and "
+    "T11-13 as right/left/right Becketts). Apex markers moved from the raw Lovely lap "
+    "fractions onto the measured curvature apexes: Lovely's fractions lagged the geometry "
+    "by 0.005-0.017 lap (~30-90 m) all the way round, leaving every corner marker sitting "
+    "on the corner entry rather than the apex (the OSM named-way centroids agree with the "
+    "apexes, not with the Lovely markers). Official names completed: T11 was mis-named "
+    "'Maggots' upstream (spelling fixed, T11-13 are Becketts), T14 official name is 'Chapel "
+    "Curve', T17-18 are 'Club' not 'Vale'. Complexes: Arena (T3-5), "
+    "Maggotts-Becketts-Chapel (T10-14), Club (T17-18); Abbey/Farm are not grouped as a "
+    "complex (drivers don't treat them as one unit) and Vale stands alone. Remaining OSM "
+    "positional label hints are way-centroid artefacts: the OSM 'Maggotts' way covers the "
+    "entry of the left and lands nearer T11, one 'Chapel Curve' way spans the "
+    "Becketts/Chapel transition (near T13), an older 'Vale' way sits at the T17 right-hander, "
+    "and 'Priory' is a separate 63 m-off-track loop.",
 )
 lap.corner(
     1,
@@ -41,16 +55,16 @@ lap.corner(
     driver="Abbey",
     direction="right",
     scale=5,
-    error="scale 3 is too severe — Abbey is taken near-flat in F1, should be 5",
+    marker=0.0844,
 )
 lap.corner(
     2,
     official="Farm Curve",
-    complex=None,
     driver="Farm",
+    complex=None,
     direction="left",
     scale=5,
-    error="complex 'Abbey / Farm' should be null — drivers don't refer to Abbey-Farm as a single unit (and T1 has complex null, so the pairing is inconsistent anyway)",
+    marker=0.1218,
 )
 lap.corner(
     3,
@@ -59,7 +73,7 @@ lap.corner(
     driver="Village",
     direction="right",
     scale=2,
-    error="complex name 'Village / The Loop / Aintree' is not what drivers say — this section is collectively called the 'Arena'",
+    marker=0.1660,
 )
 lap.corner(
     4,
@@ -68,7 +82,7 @@ lap.corner(
     driver="The Loop",
     direction="left",
     scale=1,
-    error="The Loop is the slowest corner on the circuit, a tight ~150° left — scale should be 1, not 2; complex should be 'Arena'",
+    marker=0.1918,
 )
 lap.corner(
     5,
@@ -77,25 +91,25 @@ lap.corner(
     driver="Aintree",
     direction="left",
     scale=4,
-    error="Aintree is a fast left onto the Wellington Straight — scale 4 rather than 3; complex should be 'Arena'",
+    marker=0.2259,
 )
-lap.corner(6, official="Brooklands")
+lap.corner(6, official="Brooklands", direction="left", scale=3, marker=0.3537)
 lap.corner(
     7,
     official="Luffield",
     driver="Luffield",
     direction="right",
     scale=2,
-    error="scale 1 overstates it — Luffield is a long slow right but not a hairpin, scale 2 fits better",
+    marker=0.3837,
 )
-lap.corner(8, official="Woodcote")
+lap.corner(8, official="Woodcote", direction="right", scale=4, marker=0.4510)
 lap.corner(
     9,
     official="Copse",
     driver="Copse",
     direction="right",
     scale=5,
-    error="scale 2 is badly wrong — Copse is one of the fastest corners on the calendar, taken near-flat in F1, should be 5",
+    marker=0.5367,
 )
 lap.corner(
     10,
@@ -104,7 +118,7 @@ lap.corner(
     driver="Maggotts",
     direction="left",
     scale=6,
-    error="colloquial spelled 'Maggots' — correct spelling is 'Maggotts'; the first left is barely a deflection taken flat, scale 6; also shares identical coordinates with T11 — one of the two points is misplaced",
+    marker=0.6293,
 )
 lap.corner(
     11,
@@ -113,7 +127,7 @@ lap.corner(
     driver="Becketts",
     direction="right",
     scale=4,
-    error="named 'Maggots' but on the official circuit map T11 is the first part of Becketts (T10 is Maggotts, T11-13 Becketts); spelling also wrong; coordinate is a duplicate of T10",
+    marker=0.6456,
 )
 lap.corner(
     12,
@@ -122,7 +136,7 @@ lap.corner(
     driver="Becketts",
     direction="left",
     scale=4,
-    error="shares identical coordinates with T13 — apex points should be distinct; scale 4 fits the fast left better than 3",
+    marker=0.6748,
 )
 lap.corner(
     13,
@@ -131,16 +145,24 @@ lap.corner(
     driver="Becketts",
     direction="right",
     scale=3,
-    error="coordinate is a duplicate of T12 — one of the two points is misplaced",
+    marker=0.6952,
 )
-lap.corner(14, official="Chapel", complex="Maggotts-Becketts-Chapel")
+lap.corner(
+    14,
+    official="Chapel Curve",
+    complex="Maggotts-Becketts-Chapel",
+    driver="Chapel Curve",
+    direction="left",
+    scale=5,
+    marker=0.7259,
+)
 lap.corner(
     15,
     official="Stowe",
     driver="Stowe",
     direction="right",
     scale=4,
-    error="Stowe is a fast right at the end of Hangar Straight — scale 4 rather than 3",
+    marker=0.8694,
 )
 lap.corner(
     16,
@@ -149,7 +171,7 @@ lap.corner(
     driver="Vale",
     direction="left",
     scale=2,
-    error="shares identical coordinates with T17 — the left (T16) and right (T17) apexes are clearly separate points on track",
+    marker=0.9517,
 )
 lap.corner(
     17,
@@ -158,7 +180,7 @@ lap.corner(
     driver="Club",
     direction="right",
     scale=2,
-    error="on the official map T17 is the first part of Club, not Vale (T16 is Vale, T17-18 Club); coordinate is a duplicate of T16",
+    marker=0.9639,
 )
 lap.corner(
     18,
@@ -167,5 +189,5 @@ lap.corner(
     driver="Club",
     direction="right",
     scale=3,
-    error="Club exit is a long opening right onto the Hamilton Straight — scale 3 rather than 2",
+    marker=0.9816,
 )

@@ -3376,6 +3376,36 @@
     {
       "type": "Feature",
       "properties": {
+        "role": "pit_entry",
+        "name": "Pit Entry",
+        "marker": 0.94669
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.0701997,
+          29.1895658
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "role": "pit_exit",
+        "name": "Pit Exit",
+        "marker": 0.15459
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.0704972,
+          29.1859528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "role": "corner",
         "id": "t1",
         "number": 1,
@@ -3508,7 +3538,7 @@
           "official": "Turn 6 (NASCAR Turn 1)"
         },
         "direction": "left",
-        "scale": 5,
+        "scale": 1,
         "marker": 0.38106
       },
       "geometry": {
@@ -3554,7 +3584,8 @@
         "display": "Bus Stop entry",
         "labels": {
           "numbered": "Turn 8",
-          "driver": "Bus Stop entry"
+          "driver": "Bus Stop entry",
+          "official": "Le Mans Chicane"
         },
         "direction": "left",
         "scale": 4,
@@ -3578,7 +3609,8 @@
         "display": "Bus Stop",
         "labels": {
           "numbered": "Turn 9",
-          "driver": "Bus Stop"
+          "driver": "Bus Stop",
+          "official": "Le Mans Chicane"
         },
         "direction": "right",
         "scale": 3,
@@ -3602,7 +3634,8 @@
         "display": "Bus Stop",
         "labels": {
           "numbered": "Turn 10",
-          "driver": "Bus Stop"
+          "driver": "Bus Stop",
+          "official": "Le Mans Chicane"
         },
         "direction": "right",
         "scale": 3,
@@ -3626,7 +3659,8 @@
         "display": "Bus Stop exit",
         "labels": {
           "numbered": "Turn 11",
-          "driver": "Bus Stop exit"
+          "driver": "Bus Stop exit",
+          "official": "Le Mans Chicane"
         },
         "direction": "left",
         "scale": 4,

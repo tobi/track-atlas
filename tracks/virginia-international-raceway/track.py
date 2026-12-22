@@ -63,6 +63,7 @@ lap.corners([
     dict(
         number=8,
         driver="Climbing Esses",
+        official="Climbing Esses",
         marker=0.3535,
         direction="left",
         scale=5,
@@ -71,6 +72,7 @@ lap.corners([
     dict(
         number=9,
         driver="Climbing Esses",
+        official="Climbing Esses",
         marker=0.3786,
         direction="right",
         scale=5,
@@ -79,6 +81,7 @@ lap.corners([
     dict(
         number=10,
         driver="Climbing Esses",
+        official="Climbing Esses",
         marker=0.3961,
         direction="left",
         scale=5,
@@ -87,6 +90,7 @@ lap.corners([
     dict(
         number=11,
         driver="Climbing Esses",
+        official="Climbing Esses",
         marker=0.41,
         direction="right",
         scale=4,
@@ -162,4 +166,26 @@ lap.unnamed(
     "right",
     "part_of_corner",
     "first apex of T13 Oak Tree (R47, -63 deg) before its R24 apex at 0.5309",
+)
+lap.unnamed(
+    0.8797,
+    "right",
+    "part_of_corner",
+    "exit right of T17 Hog Pen curving onto the front straight (R75, -30 deg; OSM Hog Pen way 0.837-0.892); the third right of the complex, no separate bend",
+)
+lap.summary(
+    "Lovely's iracing list had eight declared directions against the geometry, markers on wiggles or "
+    "nowhere near a peak, and names in the wrong places ('Climbing Esses' on two rights, an invented "
+    "'Spiral'). Replaced with the 17 measured bends, each marker on its measured peak (NAIP midline, "
+    "raw/surface-gp.json) and named from the OSM raceway ways where they name a corner (Horseshoe, "
+    "NASCAR Bend, Left Hook, Snake, South Bend, Oak Tree Curve, Roller Coaster, Hog Pen). T8-T11 carry "
+    "the official 'Climbing Esses' name of the OSM climb; the OSM ways 'Up Hill' (0.3357-0.3431) and "
+    "'Fish Hook' (0.3879-0.3970) are single lobes of that sequence and were not adopted as corner names. "
+    "T2, T5 and T6 are named in no source and stay numbered; 'Madison Avenue' and 'Spiral' are straights "
+    "/ the Patriot Course, not Full Course corners. The 4 unnamed curvature peaks (0.084, 0.2449, 0.5139, "
+    "0.8797) are second lobes of T1, T7, T13 and T17 (lap.unnamed in track.py). Remaining verify warning "
+    "'adjacent repeated named corners not merged in corner_complexes' (Climbing Esses T8-T11, Roller "
+    "Coaster T14-T15, Hog Pen T16-T17) is a false positive on a measured layout: the model-derived Corner "
+    "Complexes layer drops kink/high_speed corners by design, so these fast multi-apex complexes cannot be "
+    "members; complex= is curated on every member and the naming is right."
 )

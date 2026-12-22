@@ -1,6 +1,7 @@
 /* Track Atlas site. Light-DOM lit components; data from atlas.json + tracks.jsonl. */
 import { LitElement, html, svg, nothing } from "https://esm.sh/lit@3.2.1";
 import { TrackMap, RANGE_COLORS } from "./map.js";
+import "./viewer.js";
 import { BRANCH, FLAGS, GH, Lap, TIERS, cornerName, corners, inRange, km, m1, pct, place, tierOf, turnCode } from "./lib.js";
 
 class Light extends LitElement { createRenderRoot() { return this; } }
@@ -32,6 +33,7 @@ class AtlasApp extends Light {
     const [a, b] = location.hash.replace(/^#\/?/, "").split("/");
     if (!a) return { page: "home" };
     if (a === "method") return { page: "method" };
+    if (a === "map") return { page: "map" };
     return { page: "track", slug: decodeURIComponent(a), layout: b && decodeURIComponent(b) };
   }
   render() {
@@ -41,6 +43,7 @@ class AtlasApp extends Light {
         <a href="#/" class="brand"><span class="mark">${svg`<svg viewBox="0 0 24 24"><path d="M4 16c0-6 5-11 11-11 3 0 5 2 5 4s-2 3-4 3-3 1-3 3 1 4-2 5-7 0-7-4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>`}</span>Track Atlas</a>
         <nav>
           <a href="#/" class=${r.page === "home" ? "on" : ""}>Atlas</a>
+          <a href="#/map" class=${r.page === "map" ? "on" : ""}>Map</a>
           <a href="sim/">Lap Lab</a>
           <a href="#/method" class=${r.page === "method" ? "on" : ""}>Method</a>
           <a href="tracks.jsonl" download>tracks.jsonl</a>
@@ -49,6 +52,7 @@ class AtlasApp extends Light {
       </header>
       ${r.page === "home" ? html`<atlas-home></atlas-home>`
         : r.page === "method" ? html`<atlas-method></atlas-method>`
+        : r.page === "map" ? html`<atlas-viewer></atlas-viewer>`
         : html`<track-page .slug=${r.slug} .layoutId=${r.layout}></track-page>`}`;
   }
 }
@@ -131,6 +135,7 @@ class AtlasHome extends Light {
             Each corner has its turn-in, apex and exit, and every figure states its own accuracy.</p>
           <div class="cta">
             <a class="btn primary" href="tracks.jsonl" download>Download tracks.jsonl</a>
+            <a class="btn" href="#/map">Browse the map</a>
             <a class="btn" href="#/method">How it is measured</a>
           </div>
         </div>
@@ -161,6 +166,7 @@ class AtlasHome extends Light {
               <div class="where">${FLAGS(a.country)} ${place(a.locality, a.country)}</div>
               <div class="facts"><span>${km(s.length_m)}</span><span>${s.corners} corners</span>${a.layouts.length > 1 ? html`<span>${a.layouts.length} layouts</span>` : nothing}</div>
               <div class="card-q">${tierBadge(s)}
+                ${a.quality ? html`<small title="quality depth score">depth ${Math.round(a.quality.score)}</small>` : nothing}
                 ${s.measured ? html`<span class="seen" title="share of the lap where both edges were seen in the imagery">
                   <i style="width:${Math.round((s.seen?.both ?? 0) * 100)}%"></i></span><small>${pct(s.seen?.both)} seen</small>` : nothing}</div>
             </div></a>`;

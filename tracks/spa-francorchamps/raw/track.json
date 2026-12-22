@@ -83,7 +83,8 @@
               "label": "La Source",
               "labels": {
                 "numbered": "Turn 1",
-                "driver": "La Source"
+                "driver": "La Source",
+                "official": "La Source"
               },
               "marker": 0.04,
               "location": [
@@ -134,10 +135,11 @@
               "id": "t4",
               "number": 4,
               "code": "4",
-              "label": "Eau Rouge-Raidillon",
+              "label": "Raidillon",
               "labels": {
                 "numbered": "Turn 4",
-                "driver": "Eau Rouge-Raidillon"
+                "official": "Raidillon",
+                "driver": "Raidillon"
               },
               "marker": 0.15,
               "location": [
@@ -248,7 +250,8 @@
               "label": "Bruxelles",
               "labels": {
                 "numbered": "Turn 10",
-                "driver": "Bruxelles"
+                "driver": "Bruxelles",
+                "official": "Bruxelles"
               },
               "marker": 0.42,
               "location": [
@@ -285,7 +288,8 @@
               "label": "Pouhon",
               "labels": {
                 "numbered": "Turn 12",
-                "driver": "Pouhon"
+                "driver": "Pouhon",
+                "official": "Double Gauche"
               },
               "marker": 0.54,
               "location": [
@@ -313,17 +317,17 @@
               ],
               "location_source": "centerline",
               "direction": "right",
-              "scale": 5
+              "scale": 3
             },
             {
               "id": "t14",
               "number": 14,
               "code": "14",
-              "label": "Stavelot",
+              "label": "Les Fagnes",
               "labels": {
                 "numbered": "Turn 14",
-                "official": "Stavelot",
-                "driver": "Stavelot"
+                "official": "Les Fagnes",
+                "driver": "Les Fagnes"
               },
               "marker": 0.65,
               "location": [
@@ -332,17 +336,17 @@
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 5
+              "scale": 3
             },
             {
               "id": "t15",
               "number": 15,
               "code": "15",
-              "label": "Paul Frère",
+              "label": "Campus",
               "labels": {
                 "numbered": "Turn 15",
-                "driver": "Paul Frère",
-                "official": "Paul Frère"
+                "driver": "Campus",
+                "official": "Campus"
               },
               "marker": 0.69,
               "location": [
@@ -357,11 +361,11 @@
               "id": "t16",
               "number": 16,
               "code": "16",
-              "label": "Campus",
+              "label": "Stavelot",
               "labels": {
                 "numbered": "Turn 16",
-                "driver": "Campus",
-                "official": "Campus"
+                "driver": "Stavelot",
+                "official": "Courbe Paul Frère"
               },
               "marker": 0.72,
               "location": [
@@ -369,18 +373,18 @@
                 50.429766
               ],
               "location_source": "centerline",
-              "direction": "left",
+              "direction": "right",
               "scale": 3
             },
             {
               "id": "t17",
               "number": 17,
               "code": "17",
-              "label": "Stavelot",
+              "label": "Blanchimont",
               "labels": {
                 "numbered": "Turn 17",
-                "official": "Stavelot",
-                "driver": "Stavelot"
+                "official": "Blanchimont",
+                "driver": "Blanchimont"
               },
               "marker": 0.82,
               "location": [
@@ -389,7 +393,7 @@
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 1
+              "scale": 5
             },
             {
               "id": "t18",
@@ -398,7 +402,8 @@
               "label": "Blanchimont",
               "labels": {
                 "numbered": "Turn 18",
-                "driver": "Blanchimont"
+                "driver": "Blanchimont",
+                "official": "Blanchimont"
               },
               "marker": 0.86,
               "location": [
@@ -533,7 +538,7 @@
             },
             {
               "id": "t4",
-              "label": "Eau Rouge-Raidillon",
+              "label": "Raidillon",
               "start": 0.14125,
               "end": 0.16125,
               "anchor": "t4",
@@ -678,8 +683,8 @@
             {
               "id": "t13",
               "label": "Les Fagnes",
-              "start": 0.625,
-              "end": 0.64125,
+              "start": 0.61287,
+              "end": 0.63909,
               "anchor": "t13",
               "points": [
                 {
@@ -693,9 +698,9 @@
             },
             {
               "id": "t14",
-              "label": "Stavelot",
-              "start": 0.64125,
-              "end": 0.65642,
+              "label": "Les Fagnes",
+              "start": 0.63909,
+              "end": 0.66428,
               "anchor": "t14",
               "points": [
                 {
@@ -709,7 +714,7 @@
             },
             {
               "id": "t15",
-              "label": "Paul Frère",
+              "label": "Campus",
               "start": 0.67287,
               "end": 0.70364,
               "anchor": "t15",
@@ -725,7 +730,7 @@
             },
             {
               "id": "t16",
-              "label": "Campus",
+              "label": "Stavelot",
               "start": 0.70364,
               "end": 0.73428,
               "anchor": "t16",
@@ -741,9 +746,9 @@
             },
             {
               "id": "t17",
-              "label": "Stavelot",
-              "start": 0.78431,
-              "end": 0.84427,
+              "label": "Blanchimont",
+              "start": 0.815,
+              "end": 0.8425,
               "anchor": "t17",
               "points": [
                 {
@@ -758,7 +763,7 @@
             {
               "id": "t18",
               "label": "Blanchimont",
-              "start": 0.855,
+              "start": 0.8425,
               "end": 0.86642,
               "anchor": "t18",
               "points": [
@@ -849,7 +854,7 @@
                 {
                   "id": "t4-apex",
                   "role": "apex",
-                  "label": "Eau Rouge-Raidillon",
+                  "label": "Raidillon",
                   "marker": 0.15,
                   "point_ref": "t4"
                 },
@@ -961,10 +966,10 @@
               ]
             },
             {
-              "id": "fagnesstavelot",
-              "label": "Fagnes-Stavelot",
-              "start": 0.625,
-              "end": 0.65642,
+              "id": "fagnes",
+              "label": "Fagnes",
+              "start": 0.61287,
+              "end": 0.66428,
               "members": [
                 "t13",
                 "t14"
@@ -980,7 +985,7 @@
                 {
                   "id": "t14-apex",
                   "role": "apex",
-                  "label": "Stavelot",
+                  "label": "Les Fagnes",
                   "marker": 0.65,
                   "point_ref": "t14"
                 }
@@ -988,7 +993,7 @@
             },
             {
               "id": "t15",
-              "label": "Paul Frère",
+              "label": "Campus",
               "start": 0.67287,
               "end": 0.70364,
               "members": [
@@ -998,7 +1003,7 @@
                 {
                   "id": "t15-apex",
                   "role": "apex",
-                  "label": "Paul Frère",
+                  "label": "Campus",
                   "marker": 0.69,
                   "point_ref": "t15"
                 }
@@ -1006,7 +1011,7 @@
             },
             {
               "id": "t16",
-              "label": "Campus",
+              "label": "Stavelot",
               "start": 0.70364,
               "end": 0.73428,
               "members": [
@@ -1016,27 +1021,35 @@
                 {
                   "id": "t16-apex",
                   "role": "apex",
-                  "label": "Campus",
+                  "label": "Stavelot",
                   "marker": 0.72,
                   "point_ref": "t16"
                 }
               ]
             },
             {
-              "id": "t17",
-              "label": "Stavelot",
-              "start": 0.78431,
-              "end": 0.84427,
+              "id": "blanchimont",
+              "label": "Blanchimont",
+              "start": 0.815,
+              "end": 0.86642,
               "members": [
-                "t17"
+                "t17",
+                "t18"
               ],
               "points": [
                 {
                   "id": "t17-apex",
                   "role": "apex",
-                  "label": "Stavelot",
+                  "label": "Blanchimont",
                   "marker": 0.82,
                   "point_ref": "t17"
+                },
+                {
+                  "id": "t18-apex",
+                  "role": "apex",
+                  "label": "Blanchimont",
+                  "marker": 0.86,
+                  "point_ref": "t18"
                 }
               ]
             },
@@ -1082,7 +1095,7 @@
     "imsa_data": "spa-francorchamps"
   },
   "provenance": {
-    "generated_at": "2026-06-29T19:39:17.908894+00:00",
+    "generated_at": "2026-12-22T05:09:42.390589+00:00",
     "sources": [
       {
         "name": "Lovely-Sim-Racing/lovely-track-data",

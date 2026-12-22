@@ -21,118 +21,29 @@ t = Track(
 # -- gp --------------------------------------------------------------------
 lap = t.layout("gp", "Grand Prix Circuit", length_m=4909, direction="anticlockwise", lovely="gp")
 lap.summary(
-    "Variante Bassa name attached to Turn 1 but belongs to Turn 19; T3 scale overrated (chicane element marked 5), T11 scale underrated (Acque Minerali entry marked 6), T16 marker/coordinate appears too late (sits at Rivazza turn-in).",
+    "Variante Bassa is the fast right kink at T1 (OSM official way 'Variante Bassa' spans "
+    "the start/finish line); T19 is an unnamed gentle right kink before it and carries no name. "
+    "Variante Alta is officially named 'Gresini' (OSM old_name='Variante Alta'); driver name "
+    "Variante Alta kept. Acque Minerali covers T11-T13 (T13 is the left exit kink, marker moved "
+    "from 0.59 to its left apex ~0.606); Piratella is the double-left T9-T10. All apex markers "
+    "aligned to centreline curvature peaks."
 )
-lap.corner(
-    1,
-    direction="right",
-    scale=6,
-    error="named 'Variante Bassa' but the Variante Bassa is the right kink BEFORE the start line (Turn 19 at marker 0.94); Turn 1 is just an unnamed gentle kink after the line — name should move to T19",
-)
-lap.corner(
-    2,
-    driver="Tamburello",
-    official="Variante Tamburello",
-    complex="Tamburello",
-    direction="left",
-    scale=3,
-)
-lap.corner(
-    3,
-    driver="Tamburello",
-    official="Variante Tamburello",
-    complex="Tamburello",
-    direction="right",
-    scale=3,
-    error="current scale 5 is too fast — this is the middle element of a slow/medium chicane taken in 3rd-4th gear",
-)
-lap.corner(
-    4,
-    driver="Tamburello",
-    official="Variante Tamburello",
-    complex="Tamburello",
-    direction="left",
-    scale=4,
-)
-lap.corner(
-    5,
-    driver="Villeneuve",
-    official="Variante Villeneuve",
-    complex="Villeneuve",
-    direction="left",
-    scale=5,
-)
-lap.corner(
-    6,
-    driver="Villeneuve",
-    official="Variante Villeneuve",
-    complex="Villeneuve",
-    direction="right",
-    scale=3,
-    error="current scale 4 slightly fast — the right-hand second element of Villeneuve is the slower part of the chicane",
-)
-lap.corner(7, driver="Tosa", official="Tosa", direction="left", scale=1)
-lap.corner(9, driver="Piratella", official="Piratella", direction="left", scale=4)
-lap.corner(
-    11,
-    driver="Acque Minerali 1",
-    official="Acque Minerali",
-    complex="Acque Minerali",
-    direction="right",
-    scale=4,
-    error="current scale 6 underrates it — this is the first proper right of the Acque Minerali double-right, not a kink",
-)
-lap.corner(
-    12,
-    driver="Acque Minerali 2",
-    official="Acque Minerali",
-    complex="Acque Minerali",
-    direction="right",
-    scale=3,
-)
-lap.corner(
-    14,
-    driver="Variante Alta",
-    official="Variante Alta",
-    complex="Variante Alta",
-    direction="right",
-    scale=3,
-)
-lap.corner(
-    15,
-    driver="Variante Alta",
-    official="Variante Alta",
-    complex="Variante Alta",
-    direction="left",
-    scale=3,
-)
-lap.corner(
-    16,
-    direction="right",
-    scale=6,
-    error="coordinate [11.7248, 44.3438] sits essentially at the Rivazza 1 turn-in point; the gentle right curvature on the downhill run is earlier (~marker 0.78, around lon 11.722-11.723) — marker/coord look late",
-)
-lap.corner(
-    17,
-    driver="Rivazza 1",
-    official="Rivazza",
-    complex="Rivazza",
-    direction="left",
-    scale=3,
-)
-lap.corner(
-    18,
-    driver="Rivazza 2",
-    official="Rivazza",
-    complex="Rivazza",
-    direction="left",
-    scale=3,
-)
-lap.corner(
-    19,
-    driver="Variante Bassa",
-    official="Variante Bassa",
-    direction="right",
-    scale=6,
-    error="this is the actual Variante Bassa (right kink before the start line) — the name is currently misassigned to Turn 1",
-)
+lap.corner(1, official="Variante Bassa", driver="Variante Bassa", direction="right", scale=6, marker=0.0163)
+lap.corner(2, driver="Tamburello", official="Variante Tamburello", complex="Tamburello", direction="left", scale=3, marker=0.1517)
+lap.corner(3, driver="Tamburello", official="Variante Tamburello", complex="Tamburello", direction="right", scale=3, marker=0.1656)
+lap.corner(4, driver="Tamburello", official="Variante Tamburello", complex="Tamburello", direction="left", scale=4, marker=0.1925)
+lap.corner(5, driver="Villeneuve", official="Variante Villeneuve", complex="Villeneuve", direction="left", scale=5, marker=0.2822)
+lap.corner(6, driver="Villeneuve", official="Variante Villeneuve", complex="Villeneuve", direction="right", scale=3, marker=0.3002)
+lap.corner(7, driver="Tosa", official="Tosa", direction="left", scale=1, marker=0.3605)
+lap.corner(8, direction="right", scale=6, marker=0.4429)
+lap.corner(9, driver="Piratella", official="Piratella", complex="Piratella", direction="left", scale=4, marker=0.4869)
+lap.corner(10, driver="Piratella", official="Piratella", complex="Piratella", direction="left", scale=4, marker=0.5212)
+lap.corner(11, driver="Acque Minerali 1", official="Acque Minerali", complex="Acque Minerali", direction="right", scale=4, marker=0.5685)
+lap.corner(12, driver="Acque Minerali 2", official="Acque Minerali", complex="Acque Minerali", direction="right", scale=3, marker=0.5922)
+lap.corner(13, driver="Acque Minerali", official="Acque Minerali", complex="Acque Minerali", direction="left", scale=4, marker=0.6060)
+lap.corner(14, driver="Variante Alta", official="Gresini", complex="Variante Alta", direction="right", scale=3, marker=0.6909)
+lap.corner(15, driver="Variante Alta", official="Gresini", complex="Variante Alta", direction="left", scale=3, marker=0.7047)
+lap.corner(16, direction="right", scale=6, marker=0.8165)
+lap.corner(17, driver="Rivazza 1", official="Rivazza", complex="Rivazza", direction="left", scale=3, marker=0.8548)
+lap.corner(18, driver="Rivazza 2", official="Rivazza", complex="Rivazza", direction="left", scale=3, marker=0.8801)
+lap.corner(19, direction="right", scale=6, marker=0.9535)

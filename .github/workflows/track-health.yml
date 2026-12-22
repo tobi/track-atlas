@@ -25,6 +25,11 @@ jobs:
         run: |
           mkdir -p health-reports
           uv run python scripts/check_corner_curation.py --all 2>&1 | tee health-reports/check-corner-curation.txt
+      - name: Quality ledger
+        if: always()
+        run: |
+          mkdir -p health-reports
+          uv run python scripts/quality.py --no-write 2>&1 | tee health-reports/quality.txt
       - name: Upload health reports
         if: always()
         uses: actions/upload-artifact@v4

@@ -19,9 +19,18 @@ t = Track(
 )
 
 # -- gp --------------------------------------------------------------------
-lap = t.layout("gp", "Grand Prix Circuit", length_m=4653, direction="clockwise", lovely="gp")
-lap.summary(None)
-lap.corner(1, driver="Turn 1", official="Curva 1", direction="right", scale=4)
+lap = t.layout("gp", "Grand Prix Circuit", length_m=4653, direction="clockwise", lovely="gp",
+                start_finish=dict(marker=0.0, location=[-8.6307725, 37.2320123]))
+lap.summary(
+    "OSM relation 7509968 (route=tracks) is now the centerline: relation_centerline() accepts its "
+    "'outer' lap members, giving the current 4,648 m lap (declared 4,653 m) instead of the old stitched "
+    "loop with an obsolete infield link and an out-and-back spur (the 147 deg backtracking kink is "
+    "gone). Start/finish is pinned to the timing line on the main straight and all 15 corners sit on "
+    "their curvature apexes (<=41 m). Directions and names agree with the OSM ref-tagged corner ways "
+    "(ref1-4=Curva Lagos, 5-6=Curva da Torre Vip, 7-9=Curva Samsung, 10=Curva Craig Jones, "
+    "11=Curva Portimao, 12-14=Curva Sagres, 15=Curva Galp); T1 keeps Lovely's driver name 'Primeira'.",
+)
+lap.corner(1, driver="Primeira", official="Curva 1", direction="right", scale=4)
 lap.corner(2, official="Curva 2", direction="right", scale=6)
 lap.corner(3, driver="Lagos", official="Curva Lagos", direction="right", scale=1)
 lap.corner(4, official="Curva 4", direction="left", scale=4)

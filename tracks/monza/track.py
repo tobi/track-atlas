@@ -15,77 +15,19 @@ t = Track(
 # -- gp --------------------------------------------------------------------
 lap = t.layout("gp", "Grand Prix Circuit", length_m=5793, direction="clockwise", lovely="gp")
 lap.summary(
-    "T4 and T5 directions are swapped (Roggia is right-left not left-right); T8-10 (Ascari) scales are too high (marked 5 but should be 3); T8 direction wrong (should be right not left)",
+    "All 11 corners named. Directions verified against the centreline curvature: Variante del "
+    "Rettifilo right-left (T1-T2), Variante della Roggia left-right (T4-T5), Variante Ascari "
+    "left-right-left (T8-T10); apex markers aligned to curvature peaks. Curva Parabolica kept "
+    "as the driver name while the official name is Curva Alboreto (OSM current; old_name Curva Parabolica)."
 )
-lap.corner(
-    1,
-    driver="First Chicane",
-    official="Variante del Rettifilo",
-    complex="Variante del Rettifilo",
-    direction="right",
-    scale=2,
-)
-lap.corner(
-    2,
-    driver="First Chicane",
-    official="Variante del Rettifilo",
-    complex="Variante del Rettifilo",
-    direction="left",
-    scale=2,
-)
-lap.corner(3, driver="Curva Grande", official="Curva Grande", direction="right", scale=5)
-lap.corner(
-    4,
-    driver="Roggia",
-    official="Variante della Roggia",
-    complex="Variante della Roggia",
-    direction="right",
-    scale=2,
-    error="direction should be right not left - this is a right-left chicane, T4 is the right-hander",
-)
-lap.corner(
-    5,
-    driver="Roggia",
-    official="Variante della Roggia",
-    complex="Variante della Roggia",
-    direction="left",
-    scale=2,
-    error="direction should be left not right - T5 is the left exit of the chicane",
-)
-lap.corner(6, driver="Lesmo 1", official="Lesmo 1", direction="right", scale=3)
-lap.corner(
-    7,
-    driver="Lesmo 2",
-    official="Lesmo 2",
-    direction="right",
-    scale=3,
-    error="scale should be 3 not 4 - Lesmo 2 is a medium-speed right-hander, similar severity to Lesmo 1",
-)
-lap.corner(
-    8,
-    driver="Ascari",
-    official="Variante Ascari",
-    complex="Variante Ascari",
-    direction="right",
-    scale=3,
-    error="direction should be right not left, scale should be 3 not 5 - Ascari is a medium-speed right-left-left chicane, T8 is the right entry",
-)
-lap.corner(
-    9,
-    driver="Ascari",
-    official="Variante Ascari",
-    complex="Variante Ascari",
-    direction="left",
-    scale=3,
-    error="scale should be 3 not 5 - this is the medium-speed left middle part of Ascari chicane",
-)
-lap.corner(
-    10,
-    driver="Ascari",
-    official="Variante Ascari",
-    complex="Variante Ascari",
-    direction="left",
-    scale=3,
-    error="scale should be 3 not 5 - this is the left exit of Ascari chicane, still medium speed",
-)
-lap.corner(11, driver="Parabolica", official="Curva Parabolica", direction="right", scale=3)
+lap.corner(1, driver="First Chicane", official="Variante del Rettifilo", complex="Variante del Rettifilo", direction="right", scale=2, marker=0.1380)
+lap.corner(2, driver="First Chicane", official="Variante del Rettifilo", complex="Variante del Rettifilo", direction="left", scale=2, marker=0.1511)
+lap.corner(3, driver="Curva Grande", official="Curva Grande", direction="right", scale=5, marker=0.2291)
+lap.corner(4, driver="Roggia", official="Variante della Roggia", complex="Variante della Roggia", direction="left", scale=2, marker=0.3492)
+lap.corner(5, driver="Roggia", official="Variante della Roggia", complex="Variante della Roggia", direction="right", scale=2, marker=0.3623)
+lap.corner(6, driver="Lesmo 1", official="Lesmo 1", direction="right", scale=3, marker=0.4210)
+lap.corner(7, driver="Lesmo 2", official="Lesmo 2", direction="right", scale=3, marker=0.4783)
+lap.corner(8, driver="Ascari", official="Variante Ascari", complex="Variante Ascari", direction="left", scale=3, marker=0.6625)
+lap.corner(9, driver="Ascari", official="Variante Ascari", complex="Variante Ascari", direction="right", scale=3, marker=0.6818)
+lap.corner(10, driver="Ascari", official="Variante Ascari", complex="Variante Ascari", direction="left", scale=3, marker=0.6984)
+lap.corner(11, driver="Parabolica", official="Curva Alboreto", direction="right", scale=3, marker=0.8979)

@@ -18,8 +18,26 @@ t = Track(
 )
 
 # -- gp --------------------------------------------------------------------
-lap = t.layout("gp", "Grand Prix Circuit", length_m=4304, direction="clockwise", lovely="gp")
-lap.summary(None)
+lap = t.layout(
+    "gp",
+    "Grand Prix Circuit",
+    length_m=4304,
+    direction="clockwise",
+    lovely="gp",
+    # The OSM relation centerline starts at an arbitrary member node ~260 m before the
+    # timing line: every Lovely marker (measured from the timing line) sat ~0.060 lap
+    # before its real apex. Pin start/finish to the relation's `finish` node (OSM node
+    # 5070396402) so the Lovely lap fractions line up with the measured apexes.
+    start_finish=dict(marker=0.0, location=[-99.094920, 19.406287]),
+)
+lap.summary(
+    "OSM relation 16251935's member order starts ~266 m before the timing line, so with no OSM "
+    "corner-name matches every Lovely marker sat ~0.060 lap before its real apex (T1/T4/T5 landed on "
+    "the approach straights). Pinned start/finish to the relation's `finish` node (old outline fraction "
+    "0.0616): all 17 markers now fall within ~45 m of their measured curvature apexes, directions all "
+    "agree with the geometry, and pit in/out line up with the OSM Pit Lane ways. T10-12/T14-16 are "
+    "officially numbered only, so they stay numbered.",
+)
 lap.corner(
     1,
     driver="Esses",

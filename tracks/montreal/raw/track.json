@@ -47,8 +47,8 @@
               "label": "Start / Finish",
               "marker": 0.0,
               "location": [
-                -73.523603,
-                45.504562
+                -73.522713,
+                45.500097
               ]
             },
             {
@@ -56,8 +56,8 @@
               "label": "Pit Entry",
               "marker": 0.8937,
               "location": [
-                -73.524835,
-                45.508642
+                -73.523466,
+                45.504078
               ]
             },
             {
@@ -65,8 +65,8 @@
               "label": "Pit Exit",
               "marker": 0.0849,
               "location": [
-                -73.523106,
-                45.501401
+                -73.52216,
+                45.497125
               ]
             }
           ]
@@ -83,15 +83,16 @@
               "label": "Senna S",
               "labels": {
                 "numbered": "Turn 1",
-                "driver": "Senna S"
+                "driver": "Senna S",
+                "official": "Senna S"
               },
               "marker": 0.0596,
               "location": [
-                -73.523397,
-                45.502372
+                -73.522705,
+                45.497784
               ],
               "location_source": "centerline",
-              "direction": "right",
+              "direction": "left",
               "scale": 2
             },
             {
@@ -101,16 +102,17 @@
               "label": "Senna S",
               "labels": {
                 "numbered": "Turn 2",
-                "driver": "Senna S"
+                "driver": "Senna S",
+                "official": "Senna S"
               },
               "marker": 0.0758,
               "location": [
-                -73.523211,
-                45.50175
+                -73.521981,
+                45.497434
               ],
               "location_source": "centerline",
-              "direction": "left",
-              "scale": 2
+              "direction": "right",
+              "scale": 1
             },
             {
               "id": "t3",
@@ -122,11 +124,11 @@
               },
               "marker": 0.1699,
               "location": [
-                -73.522737,
-                45.49811
+                -73.526052,
+                45.498679
               ],
               "location_source": "centerline",
-              "direction": "left",
+              "direction": "right",
               "scale": 2
             },
             {
@@ -139,30 +141,29 @@
               },
               "marker": 0.1821,
               "location": [
-                -73.522543,
-                45.497702
+                -73.525953,
+                45.499142
               ],
               "location_source": "centerline",
-              "direction": "right",
-              "scale": 3
+              "direction": "left",
+              "scale": 2
             },
             {
               "id": "t5",
               "number": 5,
               "code": "5",
-              "label": "T5",
+              "label": "Turn 5",
               "labels": {
-                "numbered": "Turn 5",
-                "driver": "T5"
+                "numbered": "Turn 5"
               },
               "marker": 0.2403,
               "location": [
-                -73.524101,
-                45.497419
+                -73.528011,
+                45.500871
               ],
               "location_source": "centerline",
               "direction": "right",
-              "scale": 4
+              "scale": 3
             },
             {
               "id": "t6",
@@ -174,12 +175,12 @@
               },
               "marker": 0.2914,
               "location": [
-                -73.526011,
-                45.498778
+                -73.528329,
+                45.502787
               ],
               "location_source": "centerline",
-              "direction": "right",
-              "scale": 2
+              "direction": "left",
+              "scale": 1
             },
             {
               "id": "t7",
@@ -191,65 +192,68 @@
               },
               "marker": 0.3053,
               "location": [
-                -73.526092,
-                45.49928
+                -73.529087,
+                45.50277
               ],
               "location_source": "centerline",
-              "direction": "left",
-              "scale": 3
+              "direction": "right",
+              "scale": 2
             },
             {
               "id": "t8",
               "number": 8,
               "code": "8",
-              "label": "Hairpin",
+              "label": "Pont de la Concorde",
               "labels": {
                 "numbered": "Turn 8",
-                "driver": "Hairpin"
+                "driver": "Pont de la Concorde",
+                "official": "Pont de la Concorde"
               },
               "marker": 0.464,
               "location": [
-                -73.529854,
-                45.504157
+                -73.529013,
+                45.508712
               ],
               "location_source": "centerline",
-              "direction": "left",
-              "scale": 1
+              "direction": "right",
+              "scale": 2
             },
             {
               "id": "t9",
               "number": 9,
               "code": "9",
-              "label": "Turn 9",
+              "label": "Pont de la Concorde",
               "labels": {
-                "numbered": "Turn 9"
+                "numbered": "Turn 9",
+                "driver": "Pont de la Concorde",
+                "official": "Pont de la Concorde"
               },
               "marker": 0.4735,
               "location": [
-                -73.529884,
-                45.504529
+                -73.528499,
+                45.508778
               ],
               "location_source": "centerline",
-              "direction": "right",
-              "scale": 3
+              "direction": "left",
+              "scale": 2
             },
             {
               "id": "t10",
               "number": 10,
               "code": "10",
-              "label": "Hairpin",
+              "label": "The Hairpin",
               "labels": {
                 "numbered": "Turn 10",
-                "driver": "Hairpin",
-                "official": "L'Epingle"
+                "driver": "The Hairpin",
+                "official": "L'Épingle"
               },
               "marker": 0.6228,
               "location": [
-                -73.527825,
-                45.509847
+                -73.527382,
+                45.514277
               ],
               "location_source": "centerline",
-              "direction": "left",
+              "direction": "right",
               "scale": 1
             },
             {
@@ -262,12 +266,12 @@
               },
               "marker": 0.6471,
               "location": [
-                -73.527531,
-                45.510778
+                -73.527098,
+                45.513374
               ],
               "location_source": "centerline",
-              "direction": "right",
-              "scale": 5
+              "direction": "left",
+              "scale": 4
             },
             {
               "id": "t12",
@@ -279,11 +283,11 @@
               },
               "marker": 0.7353,
               "location": [
-                -73.527677,
-                45.514195
+                -73.525283,
+                45.51016
               ],
               "location_source": "centerline",
-              "direction": "left",
+              "direction": "right",
               "scale": 6
             },
             {
@@ -293,15 +297,16 @@
               "label": "Wall of Champions",
               "labels": {
                 "numbered": "Turn 13",
-                "driver": "Wall of Champions"
+                "driver": "Wall of Champions",
+                "official": "Wall of Champions"
               },
               "marker": 0.897,
               "location": [
-                -73.524796,
-                45.508515
+                -73.523487,
+                45.503953
               ],
               "location_source": "centerline",
-              "direction": "left",
+              "direction": "right",
               "scale": 2
             },
             {
@@ -311,15 +316,16 @@
               "label": "Wall of Champions",
               "labels": {
                 "numbered": "Turn 14",
-                "driver": "Wall of Champions"
+                "driver": "Wall of Champions",
+                "official": "Wall of Champions"
               },
               "marker": 0.904,
               "location": [
-                -73.524715,
-                45.508247
+                -73.52378,
+                45.503782
               ],
               "location_source": "centerline",
-              "direction": "right",
+              "direction": "left",
               "scale": 2
             }
           ]
@@ -362,7 +368,7 @@
               "id": "t1",
               "label": "Senna S",
               "start": 0.01833,
-              "end": 0.06639,
+              "end": 0.06514,
               "anchor": "t1",
               "points": [
                 {
@@ -377,8 +383,8 @@
             {
               "id": "t2",
               "label": "Senna S",
-              "start": 0.06639,
-              "end": 0.10561,
+              "start": 0.06514,
+              "end": 0.11478,
               "anchor": "t2",
               "points": [
                 {
@@ -394,7 +400,7 @@
               "id": "t3",
               "label": "Turn 3",
               "start": 0.12863,
-              "end": 0.17624,
+              "end": 0.17502,
               "anchor": "t3",
               "points": [
                 {
@@ -409,8 +415,8 @@
             {
               "id": "t4",
               "label": "Turn 4",
-              "start": 0.17624,
-              "end": 0.20503,
+              "start": 0.17502,
+              "end": 0.21191,
               "anchor": "t4",
               "points": [
                 {
@@ -424,9 +430,9 @@
             },
             {
               "id": "t5",
-              "label": "T5",
-              "start": 0.22425,
-              "end": 0.25461,
+              "label": "Turn 5",
+              "start": 0.21278,
+              "end": 0.2549,
               "anchor": "t5",
               "points": [
                 {
@@ -441,8 +447,8 @@
             {
               "id": "t6",
               "label": "Turn 6",
-              "start": 0.25461,
-              "end": 0.29863,
+              "start": 0.2549,
+              "end": 0.29815,
               "anchor": "t6",
               "points": [
                 {
@@ -457,8 +463,8 @@
             {
               "id": "t7",
               "label": "Turn 7",
-              "start": 0.29863,
-              "end": 0.32823,
+              "start": 0.29815,
+              "end": 0.33511,
               "anchor": "t7",
               "points": [
                 {
@@ -472,9 +478,9 @@
             },
             {
               "id": "t8",
-              "label": "Hairpin",
-              "start": 0.40667,
-              "end": 0.46957,
+              "label": "Pont de la Concorde",
+              "start": 0.42273,
+              "end": 0.46798,
               "anchor": "t8",
               "points": [
                 {
@@ -488,9 +494,9 @@
             },
             {
               "id": "t9",
-              "label": "Turn 9",
-              "start": 0.46957,
-              "end": 0.49643,
+              "label": "Pont de la Concorde",
+              "start": 0.46798,
+              "end": 0.50331,
               "anchor": "t9",
               "points": [
                 {
@@ -504,9 +510,9 @@
             },
             {
               "id": "t10",
-              "label": "Hairpin",
+              "label": "The Hairpin",
               "start": 0.56547,
-              "end": 0.64295,
+              "end": 0.64001,
               "anchor": "t10",
               "points": [
                 {
@@ -521,8 +527,8 @@
             {
               "id": "t11",
               "label": "Turn 11",
-              "start": 0.64295,
-              "end": 0.65742,
+              "start": 0.64001,
+              "end": 0.66315,
               "anchor": "t11",
               "points": [
                 {
@@ -593,7 +599,7 @@
               "id": "senna",
               "label": "Senna S",
               "start": 0.01833,
-              "end": 0.10561,
+              "end": 0.11478,
               "members": [
                 "t1",
                 "t2"
@@ -619,7 +625,7 @@
               "id": "t3",
               "label": "Turn 3",
               "start": 0.12863,
-              "end": 0.17624,
+              "end": 0.17502,
               "members": [
                 "t3"
               ],
@@ -636,8 +642,8 @@
             {
               "id": "t4",
               "label": "Turn 4",
-              "start": 0.17624,
-              "end": 0.20503,
+              "start": 0.17502,
+              "end": 0.21191,
               "members": [
                 "t4"
               ],
@@ -653,9 +659,9 @@
             },
             {
               "id": "t5",
-              "label": "T5",
-              "start": 0.22425,
-              "end": 0.25461,
+              "label": "Turn 5",
+              "start": 0.21278,
+              "end": 0.2549,
               "members": [
                 "t5"
               ],
@@ -663,7 +669,7 @@
                 {
                   "id": "t5-apex",
                   "role": "apex",
-                  "label": "T5",
+                  "label": "Turn 5",
                   "marker": 0.2403,
                   "point_ref": "t5"
                 }
@@ -672,8 +678,8 @@
             {
               "id": "t6",
               "label": "Turn 6",
-              "start": 0.25461,
-              "end": 0.29863,
+              "start": 0.2549,
+              "end": 0.29815,
               "members": [
                 "t6"
               ],
@@ -690,8 +696,8 @@
             {
               "id": "t7",
               "label": "Turn 7",
-              "start": 0.29863,
-              "end": 0.32823,
+              "start": 0.29815,
+              "end": 0.33511,
               "members": [
                 "t7"
               ],
@@ -706,36 +712,26 @@
               ]
             },
             {
-              "id": "t8",
-              "label": "Hairpin",
-              "start": 0.40667,
-              "end": 0.46957,
+              "id": "pontconcorde",
+              "label": "Pont de la Concorde",
+              "start": 0.42273,
+              "end": 0.50331,
               "members": [
-                "t8"
+                "t8",
+                "t9"
               ],
               "points": [
                 {
                   "id": "t8-apex",
                   "role": "apex",
-                  "label": "Hairpin",
+                  "label": "Pont de la Concorde",
                   "marker": 0.464,
                   "point_ref": "t8"
-                }
-              ]
-            },
-            {
-              "id": "t9",
-              "label": "Turn 9",
-              "start": 0.46957,
-              "end": 0.49643,
-              "members": [
-                "t9"
-              ],
-              "points": [
+                },
                 {
                   "id": "t9-apex",
                   "role": "apex",
-                  "label": "Turn 9",
+                  "label": "Pont de la Concorde",
                   "marker": 0.4735,
                   "point_ref": "t9"
                 }
@@ -743,9 +739,9 @@
             },
             {
               "id": "t10",
-              "label": "Hairpin",
+              "label": "The Hairpin",
               "start": 0.56547,
-              "end": 0.64295,
+              "end": 0.64001,
               "members": [
                 "t10"
               ],
@@ -753,9 +749,27 @@
                 {
                   "id": "t10-apex",
                   "role": "apex",
-                  "label": "Hairpin",
+                  "label": "The Hairpin",
                   "marker": 0.6228,
                   "point_ref": "t10"
+                }
+              ]
+            },
+            {
+              "id": "t11",
+              "label": "Turn 11",
+              "start": 0.64001,
+              "end": 0.66315,
+              "members": [
+                "t11"
+              ],
+              "points": [
+                {
+                  "id": "t11-apex",
+                  "role": "apex",
+                  "label": "Turn 11",
+                  "marker": 0.6471,
+                  "point_ref": "t11"
                 }
               ]
             },
@@ -799,7 +813,7 @@
     "imsa_data": "montreal"
   },
   "provenance": {
-    "generated_at": "2026-06-29T19:38:31.304081+00:00",
+    "generated_at": "2026-12-22T05:08:05.413183+00:00",
     "sources": [
       {
         "name": "Lovely-Sim-Racing/lovely-track-data",

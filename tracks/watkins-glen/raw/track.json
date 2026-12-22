@@ -1125,9 +1125,11 @@
               "id": "t9",
               "number": 9,
               "code": "9",
-              "label": "Turn 9",
+              "label": "The Boot",
               "labels": {
-                "numbered": "Turn 9"
+                "numbered": "Turn 9",
+                "official": "The Boot",
+                "driver": "The Boot"
               },
               "marker": 0.80197,
               "location": [
@@ -1249,9 +1251,11 @@
               "id": "t10",
               "number": 10,
               "code": "10",
-              "label": "Turn 10",
+              "label": "The Fast Lefthander",
               "labels": {
-                "numbered": "Turn 10"
+                "numbered": "Turn 10",
+                "official": "The Fast Lefthander",
+                "driver": "The Fast Lefthander"
               },
               "marker": 0.87232,
               "location": [
@@ -2140,7 +2144,7 @@
             },
             {
               "id": "t9",
-              "label": "Turn 9",
+              "label": "The Boot",
               "start": 0.77221,
               "end": 0.81445,
               "anchor": "t9",
@@ -2198,7 +2202,7 @@
             },
             {
               "id": "t10",
-              "label": "Turn 10",
+              "label": "The Fast Lefthander",
               "start": 0.85169,
               "end": 0.87961,
               "anchor": "t10",
@@ -2729,7 +2733,7 @@
             },
             {
               "id": "t9",
-              "label": "Turn 9",
+              "label": "The Boot",
               "start": 0.77221,
               "end": 0.81445,
               "members": [
@@ -2739,7 +2743,7 @@
                 {
                   "id": "t9-apex",
                   "role": "apex",
-                  "label": "Turn 9",
+                  "label": "The Boot",
                   "marker": 0.80197,
                   "point_ref": "t9"
                 }
@@ -2831,7 +2835,7 @@
             },
             {
               "id": "t10",
-              "label": "Turn 10",
+              "label": "The Fast Lefthander",
               "start": 0.85169,
               "end": 0.87961,
               "members": [
@@ -2841,7 +2845,7 @@
                 {
                   "id": "t10-apex",
                   "role": "apex",
-                  "label": "Turn 10",
+                  "label": "The Fast Lefthander",
                   "marker": 0.87232,
                   "point_ref": "t10"
                 }
@@ -4522,7 +4526,7 @@
     "imsa_data": "watkins-glen"
   },
   "provenance": {
-    "generated_at": "2026-09-26T23:15:51.913553+00:00",
+    "generated_at": "2026-12-22T05:09:59.353395+00:00",
     "sources": [
       {
         "name": "Lovely-Sim-Racing/lovely-track-data",
@@ -4545,7 +4549,7 @@
       }
     ],
     "corner_match": {
-      "matched": 6,
+      "matched": 8,
       "total": 11
     },
     "geometry": [

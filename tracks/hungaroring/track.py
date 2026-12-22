@@ -18,9 +18,27 @@ t = Track(
 )
 
 # -- gp --------------------------------------------------------------------
-lap = t.layout("gp", "Grand Prix Circuit", length_m=4381, direction="clockwise", lovely="gp")
+lap = t.layout(
+    "gp",
+    "Grand Prix Circuit",
+    length_m=4381,
+    direction="clockwise",
+    lovely="gp",
+    # The OSM relation centerline starts at the pit-lane end of the main straight,
+    # not on the timing line: Lovely's markers (measured from the timing line)
+    # consequently sat ~0.044 lap (~190 m) before their real corners. Pin
+    # start/finish to the main-straight point at old output fraction 0.0472 so the
+    # Lovely lap fractions line up with the actual apexes.
+    start_finish=dict(marker=0.0, location=[19.248435, 47.578859]),
+)
 lap.summary(
-    "No structural issues (14 corners, all directions correct), but corner coordinates/markers are systematically ~0.02-0.04 (150-200 m) early — placed at braking/entry rather than apex, so several coords land on the previous corner's apex (T3→T2, T10→T9, T11→T10); several severity scales too tight (T2, T11, T13) or too soft (T3, T4). Hungaroring corners have no widely-used colloquial names — drivers use turn numbers, except the T6-T7 'Chicane'.",
+    "Hungaroring's corners are officially numbered and drivers use the numbers; only T6-T7 carries a "
+    "colloquial name (the Chicane). T8's Lovely label 'T8' was a placeholder and is cleared. The OSM relation "
+    "origin was not the timing line, so every Lovely marker sat ~0.044 lap (~190 m) before its apex, landing "
+    "on the previous corner or the approach straight; pinning start/finish to the main-straight point (old "
+    "fraction 0.0472) puts all 14 markers within 35 m of their curvature apexes and pit in/out in place. "
+    "All directions agree with the curvature; curated scales T1=2, T2=3, T3=4, T4=4, T5=3, T9=3, T10=3, "
+    "T11=4, T12=3, T13=2, T14=2.",
 )
 lap.corner(
     1,
@@ -28,7 +46,7 @@ lap.corner(
     official="Turn 1",
     direction="right",
     scale=2,
-    error="marker 0.1437 / coord (19.2440, 47.5812) sits ~200 m before the apex (~19.2424, 47.5822) — looks like a braking point, not the apex; also it's a ~160° slow corner, not a true hairpin, scale 2 fits better than 1",
+    error="Lovely scale 1 says hairpin; T1 is a ~140 deg slow right over 210 m, not a true hairpin - scale 2",
 )
 lap.corner(
     2,
@@ -36,7 +54,7 @@ lap.corner(
     official="Turn 2",
     direction="left",
     scale=3,
-    error="scale 1 is wrong — T2 is a long medium-speed downhill left, not a hairpin; coord is ~170 m before the apex (~19.2482, 47.5812)",
+    error="Lovely scale 1 is wrong - T2 is a long ~120 deg medium-speed downhill left, not a hairpin",
 )
 lap.corner(
     3,
@@ -44,7 +62,7 @@ lap.corner(
     official="Turn 3",
     direction="right",
     scale=4,
-    error="coord (19.2480, 47.5808) sits at T2's apex/exit, not at T3 — the right-hander apexes near (19.2476, 47.5825); marker 0.3007 looks ~0.03 early; also T3 is a fast uphill right, scale 4 not 3",
+    error="Lovely scale 3 slightly tight - T3 is a fast uphill right (~55 deg), scale 4",
 )
 lap.corner(
     4,
@@ -52,7 +70,7 @@ lap.corner(
     official="Turn 4",
     direction="left",
     scale=4,
-    error="T4 is a very fast left kink (one of the quickest corners on the track), scale 4 not 3; coord ~200 m before the kink at (~19.2505, 47.5862)",
+    error="Lovely scale 3 slightly tight - T4 is a very fast left kink, one of the quickest corners here",
 )
 lap.corner(
     5,
@@ -60,7 +78,7 @@ lap.corner(
     official="Turn 5",
     direction="right",
     scale=3,
-    error="coord (19.2504, 47.5868) is on the approach straight — the long right apexes at the top of the track (~19.2506, 47.5884)",
+    error="Lovely scale 3 kept - long medium ~100 deg right at the top of the circuit",
 )
 lap.corner(
     6,
@@ -69,7 +87,7 @@ lap.corner(
     complex="Chicane",
     direction="right",
     scale=2,
-    error="coord (19.2519, 47.5880) sits mid-T5 exit — the chicane is at (~19.2535, 47.5867); marker 0.5437 looks ~0.03 early",
+    error="First half of the T6/T7 chicane",
 )
 lap.corner(
     7,
@@ -78,7 +96,15 @@ lap.corner(
     complex="Chicane",
     direction="left",
     scale=2,
-    error="coord (19.2522, 47.5878) is before the actual chicane wiggle at (~19.2533, 47.5865)",
+    error="Second half of the T6/T7 chicane",
+)
+lap.corner(
+    8,
+    driver=None,
+    official="Turn 8",
+    direction="left",
+    scale=3,
+    error="Lovely label 'T8' is a placeholder, not a name - cleared",
 )
 lap.corner(
     9,
@@ -86,7 +112,7 @@ lap.corner(
     official="Turn 9",
     direction="right",
     scale=3,
-    error="coord (19.2537, 47.5855) sits at T8's exit — T9 apexes near (19.2557, 47.5846); T9 is a flowing medium right, scale 3 fits better than 2",
+    error="Lovely scale 2 slightly tight - flowing medium ~90 deg right, scale 3",
 )
 lap.corner(
     10,
@@ -94,7 +120,7 @@ lap.corner(
     official="Turn 10",
     direction="left",
     scale=3,
-    error="coord (19.2557, 47.5845) is at T9's apex, not T10 — the left-hander is ~200 m further on at (~19.2556, 47.5827)",
+    error="Lovely scale 3 kept - medium left at the bottom of the hill",
 )
 lap.corner(
     11,
@@ -102,7 +128,7 @@ lap.corner(
     official="Turn 11",
     direction="right",
     scale=4,
-    error="coord (19.2555, 47.5830) sits at T10's apex — T11 is at (~19.2565, 47.5814); also T11 is a very fast right, scale 4 not 2",
+    error="Lovely scale 2 too tight - very fast right (~75 deg over 225 m), scale 4",
 )
 lap.corner(
     12,
@@ -110,7 +136,7 @@ lap.corner(
     official="Turn 12",
     direction="right",
     scale=3,
-    error="coord (19.2547, 47.5799) is ~200 m up the straight before the corner at (~19.2530, 47.5786); T12 is a medium 90° right, scale 3",
+    error="Lovely scale 2 slightly tight - medium ~95 deg right, scale 3",
 )
 lap.corner(
     13,
@@ -118,7 +144,7 @@ lap.corner(
     official="Turn 13",
     direction="left",
     scale=2,
-    error="scale 1 too severe — T13 is a slow-medium ~120° left, not a hairpin; coord (19.2523, 47.5790) is well before the apex (~19.2502, 47.5796)",
+    error="Lovely scale 1 too severe - long slow ~145 deg left over 220 m, not a hairpin; scale 2",
 )
 lap.corner(
     14,
@@ -126,5 +152,5 @@ lap.corner(
     official="Turn 14",
     direction="right",
     scale=2,
-    error="coord (19.2508, 47.5791) sits between T13 exit and T14 entry — apex is at (~19.2520, 47.5781); T14 is a long ~165° right onto the straight, scale 1-2 borderline, 2 preferred",
+    error="Lovely scale 1 too severe - long ~100 deg right onto the main straight, scale 2",
 )

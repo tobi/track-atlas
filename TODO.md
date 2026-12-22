@@ -2,6 +2,21 @@
 
 Running checklist of requested work. Keep updated; don't drop anything.
 
+## In progress: quality ledger, map viewer, coverage
+- [x] `scripts/quality.py` -> `quality.json`: per track/layout depth score (geometry 40, naming 30, placement 15, layers 15) + ranked `gaps` list; merged into `site/atlas.json` by `build_site.py`; run in track-health CI
+- [x] Map viewer (`#/map`, `site/viewer.js`): world map of all circuits coloured by tier, live GeoJSON preview (outline, corners, measured edges), quality card, search/tier filter/sort; links into the track page
+- [x] Curation sweep over all 40 circuits (10 parallel subagents): verify errors 0, warnings 67 -> 38 (remaining are intrinsic: lidar accuracy statements, edge visibility, documented gentle-kink false positives, model-excluded fast complexes); check_apexes far corners 34 -> 14; curation signals 386 -> 304
+- [x] Lap origins pinned to the real timing line on ~18 tracks (jeddah, losail, yas-marina, melbourne, fuji, suzuka, singapore, bahrain, hungaroring, zandvoort, montreal, mexico-city, miami, las-vegas, paul-ricard, baku, monaco, portimao) and markers re-fitted to curvature apexes
+- [x] Directions/scales corrected from geometry across most circuits (Suzuka, Shanghai, Monaco, Monza, Mugello, Paul Ricard, Interlagos, Montreal, Red Bull Ring, Barcelona, etc.); OSM-backed names filled and Lovely T-number placeholders cleared
+- [x] Upstream fixes: generate.py orients relation centerlines to layout.direction before marker alignment (fixes reversed loops: Baku, Monaco); relation_centerline() accepts role=outer (Portimao now uses its proper current-lap relation, obsolete stitched spur gone)
+- [ ] Lime Rock: relation centerline takes the South Chicane branch (2,366 m vs 2,462 m declared) - needs a correct centerline + re-measure
+- [ ] Extend `lib/imagery.SOURCES` beyond US + IGN France: Wallonia (Spa), PNOA (Barcelona), PDOK/AHN (Zandvoort), basemap.at (Red Bull Ring), Italy, Portugal; lidar-only (EA OGL) fallback for UK/Silverstone
+- [ ] Piecewise registration shift field (sub-1 m), multi-date imagery voting for tree-shadow gaps
+- [ ] Sourced naming pass: merge all Lovely sim variants + OSM named ways + Wikipedia/official maps + OpenTrackData annotations into per-corner evidence proposals (review, never blind-apply)
+- [ ] Alternate layouts per circuit (Silverstone National, Le Mans Bugatti, Barcelona Moto, Nürburgring GP/Nordschleife, …)
+- [ ] Discovery + scaffold for new tracks (OSM catalogue x Lovely manifest x imagery coverage), tiered admission (Tier 0 OSM lap -> naming -> measured surface -> series layers)
+- NOTE: Overpass was unreachable from this machine during this pass; new tracks need OSM relation/ways imported before they can be scaffolded
+
 ## In progress: track surface geometry (edges, crossing lines, apexes)
 Spec: docs/GEOMETRY.md.
 - [x] Schema: `Quality`, `Crossing`, `Apex`, `Placement`, `Surface`; corner entry/apex/exit, layout-point line, range start/end lines, complex entry/exit

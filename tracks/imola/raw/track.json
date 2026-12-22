@@ -83,12 +83,13 @@
               "label": "Variante Bassa",
               "labels": {
                 "numbered": "Turn 1",
-                "driver": "Variante Bassa"
+                "driver": "Variante Bassa",
+                "official": "Variante Bassa"
               },
-              "marker": 0.01,
+              "marker": 0.0163,
               "location": [
-                11.716801,
-                44.344047
+                11.716413,
+                44.344051
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -104,10 +105,10 @@
                 "driver": "Tamburello",
                 "official": "Variante Tamburello"
               },
-              "marker": 0.14,
+              "marker": 0.1517,
               "location": [
-                11.70888,
-                44.344226
+                11.708192,
+                44.34408
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -123,10 +124,10 @@
                 "official": "Variante Tamburello",
                 "driver": "Tamburello"
               },
-              "marker": 0.15,
+              "marker": 0.1656,
               "location": [
-                11.708282,
-                44.344117
+                11.707904,
+                44.343514
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -142,10 +143,10 @@
                 "official": "Variante Tamburello",
                 "driver": "Tamburello"
               },
-              "marker": 0.18,
+              "marker": 0.1925,
               "location": [
-                11.70713,
-                44.34321
+                11.706458,
+                44.342946
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -161,10 +162,10 @@
                 "driver": "Villeneuve",
                 "official": "Variante Villeneuve"
               },
-              "marker": 0.27,
+              "marker": 0.2822,
               "location": [
-                11.704623,
-                44.339795
+                11.704382,
+                44.339289
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -180,10 +181,10 @@
                 "official": "Variante Villeneuve",
                 "driver": "Villeneuve"
               },
-              "marker": 0.29,
+              "marker": 0.3002,
               "location": [
-                11.704494,
-                44.338955
+                11.704567,
+                44.338518
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -199,10 +200,10 @@
                 "driver": "Tosa",
                 "official": "Tosa"
               },
-              "marker": 0.34,
+              "marker": 0.3605,
               "location": [
-                11.702722,
-                44.337365
+                11.702102,
+                44.336662
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -216,10 +217,10 @@
               "labels": {
                 "numbered": "Turn 8"
               },
-              "marker": 0.43,
+              "marker": 0.4429,
               "location": [
-                11.70624,
-                44.336825
+                11.707034,
+                44.336855
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -235,10 +236,10 @@
                 "driver": "Piratella",
                 "official": "Piratella"
               },
-              "marker": 0.47,
+              "marker": 0.4869,
               "location": [
-                11.708685,
-                44.336681
+                11.709701,
+                44.336662
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -248,18 +249,20 @@
               "id": "t10",
               "number": 10,
               "code": "10",
-              "label": "Turn 10",
+              "label": "Piratella",
               "labels": {
-                "numbered": "Turn 10"
+                "numbered": "Turn 10",
+                "official": "Piratella",
+                "driver": "Piratella"
               },
-              "marker": 0.51,
+              "marker": 0.5212,
               "location": [
-                11.710429,
-                44.33752
+                11.710568,
+                44.338001
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 6
+              "scale": 4
             },
             {
               "id": "t11",
@@ -271,10 +274,10 @@
                 "official": "Acque Minerali",
                 "driver": "Acque Minerali 1"
               },
-              "marker": 0.55,
+              "marker": 0.5685,
               "location": [
-                11.71027,
-                44.339249
+                11.710065,
+                44.340048
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -290,10 +293,10 @@
                 "driver": "Acque Minerali 2",
                 "official": "Acque Minerali"
               },
-              "marker": 0.58,
+              "marker": 0.5922,
               "location": [
-                11.710418,
-                44.340486
+                11.710867,
+                44.340903
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -303,18 +306,20 @@
               "id": "t13",
               "number": 13,
               "code": "13",
-              "label": "Turn 13",
+              "label": "Acque Minerali",
               "labels": {
-                "numbered": "Turn 13"
+                "numbered": "Turn 13",
+                "official": "Acque Minerali",
+                "driver": "Acque Minerali"
               },
-              "marker": 0.59,
+              "marker": 0.606,
               "location": [
-                11.710751,
-                44.340857
+                11.711671,
+                44.340723
               ],
               "location_source": "centerline",
               "direction": "left",
-              "scale": 6
+              "scale": 4
             },
             {
               "id": "t14",
@@ -324,12 +329,12 @@
               "labels": {
                 "numbered": "Turn 14",
                 "driver": "Variante Alta",
-                "official": "Variante Alta"
+                "official": "Gresini"
               },
-              "marker": 0.68,
+              "marker": 0.6909,
               "location": [
-                11.716234,
-                44.340745
+                11.716906,
+                44.340749
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -342,13 +347,13 @@
               "label": "Variante Alta",
               "labels": {
                 "numbered": "Turn 15",
-                "official": "Variante Alta",
+                "official": "Gresini",
                 "driver": "Variante Alta"
               },
-              "marker": 0.69,
+              "marker": 0.7047,
               "location": [
-                11.716851,
-                44.340748
+                11.717531,
+                44.340499
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -362,10 +367,10 @@
               "labels": {
                 "numbered": "Turn 16"
               },
-              "marker": 0.81,
+              "marker": 0.8165,
               "location": [
-                11.722815,
-                44.343083
+                11.723129,
+                44.343261
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -381,10 +386,10 @@
                 "driver": "Rivazza 1",
                 "official": "Rivazza"
               },
-              "marker": 0.84,
+              "marker": 0.8548,
               "location": [
-                11.724436,
-                44.343705
+                11.725189,
+                44.344034
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -400,10 +405,10 @@
                 "official": "Rivazza",
                 "driver": "Rivazza 2"
               },
-              "marker": 0.87,
+              "marker": 0.8801,
               "location": [
-                11.724891,
-                44.344659
+                11.724548,
+                44.345017
               ],
               "location_source": "centerline",
               "direction": "left",
@@ -413,16 +418,14 @@
               "id": "t19",
               "number": 19,
               "code": "19",
-              "label": "Variante Bassa",
+              "label": "Turn 19",
               "labels": {
-                "numbered": "Turn 19",
-                "official": "Variante Bassa",
-                "driver": "Variante Bassa"
+                "numbered": "Turn 19"
               },
-              "marker": 0.94,
+              "marker": 0.9535,
               "location": [
-                11.721094,
-                44.344161
+                11.720284,
+                44.344028
               ],
               "location_source": "centerline",
               "direction": "right",
@@ -467,15 +470,15 @@
             {
               "id": "t1",
               "label": "Variante Bassa",
-              "start": 0.00694,
-              "end": 0.01306,
+              "start": 0.01324,
+              "end": 0.01936,
               "anchor": "t1",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.01,
+                  "marker": 0.0163,
                   "point_ref": "t1"
                 }
               ]
@@ -483,15 +486,15 @@
             {
               "id": "t2",
               "label": "Tamburello",
-              "start": 0.11556,
-              "end": 0.14455,
+              "start": 0.12726,
+              "end": 0.15802,
               "anchor": "t2",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.14,
+                  "marker": 0.1517,
                   "point_ref": "t2"
                 }
               ]
@@ -499,15 +502,15 @@
             {
               "id": "t3",
               "label": "Tamburello",
-              "start": 0.14455,
-              "end": 0.16765,
+              "start": 0.15802,
+              "end": 0.18142,
               "anchor": "t3",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.15,
+                  "marker": 0.1656,
                   "point_ref": "t3"
                 }
               ]
@@ -515,15 +518,15 @@
             {
               "id": "t4",
               "label": "Tamburello",
-              "start": 0.16765,
-              "end": 0.19426,
+              "start": 0.18142,
+              "end": 0.20676,
               "anchor": "t4",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.18,
+                  "marker": 0.1925,
                   "point_ref": "t4"
                 }
               ]
@@ -531,15 +534,15 @@
             {
               "id": "t5",
               "label": "Villeneuve",
-              "start": 0.26287,
-              "end": 0.27545,
+              "start": 0.27507,
+              "end": 0.28711,
               "anchor": "t5",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.27,
+                  "marker": 0.2822,
                   "point_ref": "t5"
                 }
               ]
@@ -547,15 +550,15 @@
             {
               "id": "t6",
               "label": "Villeneuve",
-              "start": 0.27545,
-              "end": 0.30429,
+              "start": 0.28711,
+              "end": 0.31743,
               "anchor": "t6",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.29,
+                  "marker": 0.3002,
                   "point_ref": "t6"
                 }
               ]
@@ -563,15 +566,15 @@
             {
               "id": "t7",
               "label": "Tosa",
-              "start": 0.30429,
-              "end": 0.37463,
+              "start": 0.31743,
+              "end": 0.39513,
               "anchor": "t7",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.34,
+                  "marker": 0.3605,
                   "point_ref": "t7"
                 }
               ]
@@ -579,15 +582,15 @@
             {
               "id": "t8",
               "label": "Turn 8",
-              "start": 0.42694,
-              "end": 0.43306,
+              "start": 0.43984,
+              "end": 0.44596,
               "anchor": "t8",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.43,
+                  "marker": 0.4429,
                   "point_ref": "t8"
                 }
               ]
@@ -595,31 +598,31 @@
             {
               "id": "t9",
               "label": "Piratella",
-              "start": 0.45574,
-              "end": 0.48426,
+              "start": 0.47264,
+              "end": 0.50405,
               "anchor": "t9",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.47,
+                  "marker": 0.4869,
                   "point_ref": "t9"
                 }
               ]
             },
             {
               "id": "t10",
-              "label": "Turn 10",
-              "start": 0.50694,
-              "end": 0.51306,
+              "label": "Piratella",
+              "start": 0.50405,
+              "end": 0.53546,
               "anchor": "t10",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.51,
+                  "marker": 0.5212,
                   "point_ref": "t10"
                 }
               ]
@@ -627,15 +630,15 @@
             {
               "id": "t11",
               "label": "Acque Minerali 1",
-              "start": 0.53574,
-              "end": 0.56105,
+              "start": 0.55424,
+              "end": 0.57723,
               "anchor": "t11",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.55,
+                  "marker": 0.5685,
                   "point_ref": "t11"
                 }
               ]
@@ -643,31 +646,31 @@
             {
               "id": "t12",
               "label": "Acque Minerali 2",
-              "start": 0.56105,
-              "end": 0.59,
+              "start": 0.57723,
+              "end": 0.60032,
               "anchor": "t12",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.58,
+                  "marker": 0.5922,
                   "point_ref": "t12"
                 }
               ]
             },
             {
               "id": "t13",
-              "label": "Turn 13",
-              "start": 0.58694,
-              "end": 0.59306,
+              "label": "Acque Minerali",
+              "start": 0.60032,
+              "end": 0.62026,
               "anchor": "t13",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.59,
+                  "marker": 0.606,
                   "point_ref": "t13"
                 }
               ]
@@ -675,15 +678,15 @@
             {
               "id": "t14",
               "label": "Variante Alta",
-              "start": 0.65556,
-              "end": 0.68455,
+              "start": 0.66646,
+              "end": 0.69717,
               "anchor": "t14",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.68,
+                  "marker": 0.6909,
                   "point_ref": "t14"
                 }
               ]
@@ -691,15 +694,15 @@
             {
               "id": "t15",
               "label": "Variante Alta",
-              "start": 0.68455,
-              "end": 0.71037,
+              "start": 0.69717,
+              "end": 0.72507,
               "anchor": "t15",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.69,
+                  "marker": 0.7047,
                   "point_ref": "t15"
                 }
               ]
@@ -707,15 +710,15 @@
             {
               "id": "t16",
               "label": "Turn 16",
-              "start": 0.80694,
-              "end": 0.81306,
+              "start": 0.81344,
+              "end": 0.81956,
               "anchor": "t16",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.81,
+                  "marker": 0.8165,
                   "point_ref": "t16"
                 }
               ]
@@ -723,15 +726,15 @@
             {
               "id": "t17",
               "label": "Rivazza 1",
-              "start": 0.81556,
-              "end": 0.85364,
+              "start": 0.83036,
+              "end": 0.8663,
               "anchor": "t17",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.84,
+                  "marker": 0.8548,
                   "point_ref": "t17"
                 }
               ]
@@ -739,31 +742,31 @@
             {
               "id": "t18",
               "label": "Rivazza 2",
-              "start": 0.85364,
-              "end": 0.89037,
+              "start": 0.8663,
+              "end": 0.90047,
               "anchor": "t18",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.87,
+                  "marker": 0.8801,
                   "point_ref": "t18"
                 }
               ]
             },
             {
               "id": "t19",
-              "label": "Variante Bassa",
-              "start": 0.93694,
-              "end": 0.94306,
+              "label": "Turn 19",
+              "start": 0.95044,
+              "end": 0.95656,
               "anchor": "t19",
               "points": [
                 {
                   "id": "apex",
                   "role": "apex",
                   "label": "Apex",
-                  "marker": 0.94,
+                  "marker": 0.9535,
                   "point_ref": "t19"
                 }
               ]
@@ -778,8 +781,8 @@
             {
               "id": "tamburello",
               "label": "Tamburello",
-              "start": 0.11556,
-              "end": 0.19426,
+              "start": 0.12726,
+              "end": 0.20676,
               "members": [
                 "t2",
                 "t3",
@@ -790,21 +793,21 @@
                   "id": "t2-apex",
                   "role": "apex",
                   "label": "Tamburello",
-                  "marker": 0.14,
+                  "marker": 0.1517,
                   "point_ref": "t2"
                 },
                 {
                   "id": "t3-apex",
                   "role": "apex",
                   "label": "Tamburello",
-                  "marker": 0.15,
+                  "marker": 0.1656,
                   "point_ref": "t3"
                 },
                 {
                   "id": "t4-apex",
                   "role": "apex",
                   "label": "Tamburello",
-                  "marker": 0.18,
+                  "marker": 0.1925,
                   "point_ref": "t4"
                 }
               ]
@@ -812,8 +815,8 @@
             {
               "id": "villeneuve",
               "label": "Villeneuve",
-              "start": 0.26287,
-              "end": 0.30429,
+              "start": 0.27507,
+              "end": 0.31743,
               "members": [
                 "t5",
                 "t6"
@@ -823,14 +826,14 @@
                   "id": "t5-apex",
                   "role": "apex",
                   "label": "Villeneuve",
-                  "marker": 0.27,
+                  "marker": 0.2822,
                   "point_ref": "t5"
                 },
                 {
                   "id": "t6-apex",
                   "role": "apex",
                   "label": "Villeneuve",
-                  "marker": 0.29,
+                  "marker": 0.3002,
                   "point_ref": "t6"
                 }
               ]
@@ -838,8 +841,8 @@
             {
               "id": "t7",
               "label": "Tosa",
-              "start": 0.30429,
-              "end": 0.37463,
+              "start": 0.31743,
+              "end": 0.39513,
               "members": [
                 "t7"
               ],
@@ -848,60 +851,76 @@
                   "id": "t7-apex",
                   "role": "apex",
                   "label": "Tosa",
-                  "marker": 0.34,
+                  "marker": 0.3605,
                   "point_ref": "t7"
                 }
               ]
             },
             {
-              "id": "t9",
+              "id": "piratella",
               "label": "Piratella",
-              "start": 0.45574,
-              "end": 0.48426,
+              "start": 0.47264,
+              "end": 0.53546,
               "members": [
-                "t9"
+                "t9",
+                "t10"
               ],
               "points": [
                 {
                   "id": "t9-apex",
                   "role": "apex",
                   "label": "Piratella",
-                  "marker": 0.47,
+                  "marker": 0.4869,
                   "point_ref": "t9"
+                },
+                {
+                  "id": "t10-apex",
+                  "role": "apex",
+                  "label": "Piratella",
+                  "marker": 0.5212,
+                  "point_ref": "t10"
                 }
               ]
             },
             {
               "id": "acqueminerali",
               "label": "Acque Minerali",
-              "start": 0.53574,
-              "end": 0.59,
+              "start": 0.55424,
+              "end": 0.62026,
               "members": [
                 "t11",
-                "t12"
+                "t12",
+                "t13"
               ],
               "points": [
                 {
                   "id": "t11-apex",
                   "role": "apex",
                   "label": "Acque Minerali 1",
-                  "marker": 0.55,
+                  "marker": 0.5685,
                   "point_ref": "t11"
                 },
                 {
                   "id": "t12-apex",
                   "role": "apex",
                   "label": "Acque Minerali 2",
-                  "marker": 0.58,
+                  "marker": 0.5922,
                   "point_ref": "t12"
+                },
+                {
+                  "id": "t13-apex",
+                  "role": "apex",
+                  "label": "Acque Minerali",
+                  "marker": 0.606,
+                  "point_ref": "t13"
                 }
               ]
             },
             {
               "id": "variantealta",
               "label": "Variante Alta",
-              "start": 0.65556,
-              "end": 0.71037,
+              "start": 0.66646,
+              "end": 0.72507,
               "members": [
                 "t14",
                 "t15"
@@ -911,14 +930,14 @@
                   "id": "t14-apex",
                   "role": "apex",
                   "label": "Variante Alta",
-                  "marker": 0.68,
+                  "marker": 0.6909,
                   "point_ref": "t14"
                 },
                 {
                   "id": "t15-apex",
                   "role": "apex",
                   "label": "Variante Alta",
-                  "marker": 0.69,
+                  "marker": 0.7047,
                   "point_ref": "t15"
                 }
               ]
@@ -926,8 +945,8 @@
             {
               "id": "rivazza",
               "label": "Rivazza",
-              "start": 0.81556,
-              "end": 0.89037,
+              "start": 0.83036,
+              "end": 0.90047,
               "members": [
                 "t17",
                 "t18"
@@ -937,14 +956,14 @@
                   "id": "t17-apex",
                   "role": "apex",
                   "label": "Rivazza 1",
-                  "marker": 0.84,
+                  "marker": 0.8548,
                   "point_ref": "t17"
                 },
                 {
                   "id": "t18-apex",
                   "role": "apex",
                   "label": "Rivazza 2",
-                  "marker": 0.87,
+                  "marker": 0.8801,
                   "point_ref": "t18"
                 }
               ]
@@ -965,7 +984,7 @@
     "imsa_data": "imola"
   },
   "provenance": {
-    "generated_at": "2026-06-29T19:37:46.576851+00:00",
+    "generated_at": "2026-12-22T05:07:31.023213+00:00",
     "sources": [
       {
         "name": "Lovely-Sim-Racing/lovely-track-data",

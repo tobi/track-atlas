@@ -28,7 +28,7 @@ lap = t.layout(
     pit=dict(entry=0.852, exit=0.041),
 )
 lap.summary(
-    "No Lovely-Sim-Racing data exists for Mosport/CTMP. Corner list built from the IMSA 2026 Timing All Sections Map (official section lengths, total 3957m) for S/F placement and section structure, the IMSA 04_Track Map.pdf for turn numbering (10 turns with sub-apexes 2/2A, 5/5C, 9A/9B, plus Turn 10), OSM named raceway ways (Clayton Corner, Quebec Corner, Moss Corner, Esses, Whites Corner, Mario Andretti Straight) for named-corner coordinates, and curvature_apexes for apex marker refinement. Turn 10 is an unnamed fast sweeper on the front straight whose apex sits just before the start/finish line. Turns 6 and 7 are gentle kinks on the Mario Andretti Straight. The Esses complex spans Turns 8 and 9A; Whites Corner is 9B.",
+    "No Lovely-Sim-Racing data exists for Mosport/CTMP. Corner list built from the IMSA 2026 Timing All Sections Map (official section lengths, total 3957m) for S/F placement and section structure, the IMSA 04_Track Map.pdf for turn numbering (10 turns with sub-apexes 2/2A, 5/5C, 9A/9B, plus Turn 10), OSM named raceway ways (Clayton Corner, Quebec Corner, Moss Corner, Esses, Whites Corner, Mario Andretti Straight) for named-corner coordinates and extents, and curvature_apexes for apex marker refinement. The OSM way extents pin the complexes: Clayton Corner is the 115-degree double-apex left sweep = Turns 1-2 (0.082-0.158), Quebec Corner is the 138-degree right sweep = Turns 2A-3 (0.195-0.267), Moss Corner = Turns 5-5C (0.400-0.446), Esses = Turns 8-9A (0.742-0.857), Whites Corner = Turn 9B (0.857-0.879). Remaining verify warnings are false positives: Turns 6 and 7 are gentle kinks on the Mario Andretti Straight whose curvature peaks (R~140-200 m left at 0.48, R~850-1400 m right at 0.59) sit below the 70 m smoothing / 65th-percentile apex-candidate threshold, so the straight-line apex warning for T8/T9 cannot be removed by moving the markers; the markers already sit on those kinks. Turn 10 is an unnamed fast sweeper (R~81 m right) on the front straight whose apex sits just before the start/finish line; Turns 4 (R~123 m left) and 10 have no established names in the sources and stay numbered.",
 )
 lap.corners([
     dict(
@@ -39,8 +39,19 @@ lap.corners([
         marker=0.094,
         direction="left",
         scale=3,
+        complex="Clayton Corner",
     ),
-    dict(number=2, code="2", marker=0.134, direction="left", scale=3, match_osm=False),
+    dict(
+        number=2,
+        code="2",
+        driver="Clayton",
+        official="Clayton Corner",
+        marker=0.134,
+        direction="left",
+        scale=3,
+        complex="Clayton Corner",
+        match_osm=False,
+    ),
     dict(
         number=3,
         code="2a",
@@ -49,8 +60,19 @@ lap.corners([
         marker=0.209,
         direction="right",
         scale=2,
+        complex="Quebec Corner",
     ),
-    dict(number=4, code="3", marker=0.26, direction="right", scale=3, match_osm=False),
+    dict(
+        number=4,
+        code="3",
+        driver="Quebec",
+        official="Quebec Corner",
+        marker=0.26,
+        direction="right",
+        scale=3,
+        complex="Quebec Corner",
+        match_osm=False,
+    ),
     dict(number=5, code="4", marker=0.364, direction="left", scale=3, match_osm=False),
     dict(
         number=6,
@@ -65,6 +87,8 @@ lap.corners([
     dict(
         number=7,
         code="5c",
+        driver="Moss",
+        official="Moss Corner",
         marker=0.432,
         direction="right",
         scale=1,

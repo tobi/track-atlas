@@ -7,6 +7,7 @@ on:
       - 'tracks/**/*.json'
       - 'tracks/**/*.geojson'
       - 'schema/*.json'
+      - 'quality.json'
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -18,7 +19,7 @@ jobs:
       - name: Build release archive
         run: |
           mkdir -p dist/geojson
-          cp README.md tracks.jsonl dist/
+          cp README.md tracks.jsonl quality.json dist/
           cp schema/track.schema.json dist/
           find tracks -path '*/raw/layers/*.geojson' | while read f; do
             slug=$(echo "$f" | cut -d/ -f2)

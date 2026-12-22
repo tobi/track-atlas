@@ -81,11 +81,11 @@
               "id": "t1",
               "number": 1,
               "code": "1",
-              "label": "Niki Lauda Kurve",
+              "label": "Niki Lauda",
               "labels": {
                 "numbered": "Turn 1",
-                "official": "Niki Lauda Kurve",
-                "driver": "Niki Lauda Kurve"
+                "driver": "Niki Lauda",
+                "official": "Niki Lauda Kurve"
               },
               "marker": 0.1067,
               "location": [
@@ -100,11 +100,9 @@
               "id": "t2",
               "number": 2,
               "code": "2",
-              "label": "Remus Kurve",
+              "label": "Turn 2",
               "labels": {
-                "numbered": "Turn 2",
-                "driver": "Remus Kurve",
-                "official": "Remus Kurve"
+                "numbered": "Turn 2"
               },
               "marker": 0.2565,
               "location": [
@@ -112,7 +110,7 @@
                 47.224477
               ],
               "location_source": "centerline",
-              "direction": "right",
+              "direction": "left",
               "scale": 6
             },
             {
@@ -260,7 +258,7 @@
                 47.221129
               ],
               "location_source": "centerline",
-              "direction": "left",
+              "direction": "right",
               "scale": 2
             }
           ]
@@ -301,7 +299,7 @@
           "items": [
             {
               "id": "t1",
-              "label": "Niki Lauda Kurve",
+              "label": "Niki Lauda",
               "start": 0.06501,
               "end": 0.13681,
               "anchor": "t1",
@@ -317,7 +315,7 @@
             },
             {
               "id": "t2",
-              "label": "Remus Kurve",
+              "label": "Turn 2",
               "start": 0.25303,
               "end": 0.25997,
               "anchor": "t2",
@@ -468,7 +466,7 @@
           "items": [
             {
               "id": "t1",
-              "label": "Niki Lauda Kurve",
+              "label": "Niki Lauda",
               "start": 0.06501,
               "end": 0.13681,
               "members": [
@@ -478,7 +476,7 @@
                 {
                   "id": "t1-apex",
                   "role": "apex",
-                  "label": "Niki Lauda Kurve",
+                  "label": "Niki Lauda",
                   "marker": 0.1067,
                   "point_ref": "t1"
                 }
@@ -643,7 +641,7 @@
     "imsa_data": "red-bull-ring"
   },
   "provenance": {
-    "generated_at": "2026-06-29T19:38:35.080610+00:00",
+    "generated_at": "2026-12-22T05:09:02.190846+00:00",
     "sources": [
       {
         "name": "Lovely-Sim-Racing/lovely-track-data",

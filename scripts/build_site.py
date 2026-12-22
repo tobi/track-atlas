@@ -6,8 +6,9 @@ Writes (all gitignored, rebuilt on every deploy):
   site/geojson/<slug>_<layout>.geojson   layout outline + points
   site/geojson/<slug>_<layout>.surface.geojson   measured surface (edges, lines, apexes)
   site/atlas.json                        the home page index: per track a small
-                                         outline silhouette and per layout its
-                                         quality summary
+                                         outline silhouette, per layout its
+                                         quality summary, naming + gap ledger
+  quality.json                           the quality ledger (scripts/quality.py)
 
 Usage:
     uv run --no-project python scripts/build_site.py
@@ -17,9 +18,12 @@ from __future__ import annotations
 import json
 import math
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import quality  # noqa: E402  (stdlib only, same as this script)
 SITE = ROOT / "site"
 SILHOUETTE_POINTS = 160
 
@@ -40,7 +44,7 @@ def _silhouette(coords: list[list[float]]) -> list[list[float]]:
     return [[round((x - x0) * s + ox, 2), round((y - y0) * s + oy, 2)] for x, y in xy]
 
 
-def _layout_summary(lo: dict) -> dict:
+def _layout_summary(lo: dict, ql: dict | None = None) -> dict:
     corners = next((p for p in lo.get("point_layers", []) if p.get("kind") == "corners"), {"items": []})["items"]
     out = {"id": lo["id"], "name": lo.get("name"), "series": lo.get("series", []),
            "length_m": lo.get("length_m"), "corners": len(corners),
@@ -61,12 +65,18 @@ def _layout_summary(lo: dict) -> dict:
             "reference_stated": ref.get("stated"),
             "placed": sum(1 for c in corners if (c.get("placement") or {}).get("basis") == "curvature"),
         })
+    if ql:
+        out.update({"score": ql["score"], "dims": ql["dims"], "gaps": ql["gaps"],
+                    "official": ql["official"], "driver": ql["driver"]})
     return out
 
 
 def main() -> None:
     (SITE / "geojson").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "tracks.jsonl", SITE / "tracks.jsonl")
+    ledger = quality.compute(ROOT)
+    (ROOT / "quality.json").write_text(json.dumps(ledger, ensure_ascii=False, separators=(",", ":")) + "\n")
+    qby_slug = {t["slug"]: t for t in ledger["tracks"]}
     atlas = []
     for line in (ROOT / "tracks.jsonl").read_text().splitlines():
         if not line.strip():
@@ -88,10 +98,16 @@ def main() -> None:
                     if f:
                         outline = _silhouette(f["geometry"]["coordinates"])
         loc = t.get("location") or {}
+        tq = qby_slug.get(t["slug"])
+        ql_by_id = {l["id"]: l for l in (tq or {}).get("layouts", [])}
         atlas.append({"slug": t["slug"], "name": t["name"], "aka": t.get("aka", []),
                       "country": t.get("country"), "locality": loc.get("locality"), "region": loc.get("region"),
                       "lat": loc.get("lat"), "lon": loc.get("lon"), "series": t.get("series", []),
-                      "layouts": [_layout_summary(lo) for lo in t["layouts"]], "silhouette": outline})
+                      "layouts": [_layout_summary(lo, ql_by_id.get(lo["id"])) for lo in t["layouts"]],
+                      "quality": ({"score": tq["score"], "dims": tq["dims"], "gaps": tq["gaps"],
+                                   "official": tq["official"], "driver": tq["driver"],
+                                   "corners": tq["corners"]} if tq else None),
+                      "silhouette": outline})
     (SITE / "atlas.json").write_text(json.dumps(atlas, ensure_ascii=False, separators=(",", ":")))
     n = sum(1 for a in atlas if any(l["measured"] for l in a["layouts"]))
     print(f"site data: {len(atlas)} tracks ({n} measured) -> site/atlas.json, site/geojson/, site/tracks.jsonl")

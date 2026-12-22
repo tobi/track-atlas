@@ -12,8 +12,17 @@ t = Track(
 )
 
 # -- gp --------------------------------------------------------------------
-lap = t.layout("gp", "Grand Prix Circuit", length_m=6174, direction="anticlockwise", lovely="gp")
-lap.summary(None)
+lap = t.layout(
+    "gp",
+    "Grand Prix Circuit",
+    length_m=6174,
+    direction="anticlockwise",
+    lovely="gp",
+    start_finish=dict(marker=0.0, location=[39.105311, 21.630425]),
+)
+lap.summary(
+    "Stitched OSM lap starts mid-sequence, so the lap origin is pinned to the real start/finish line from Lovely/OSM lap-fraction alignment (corners then land on their curvature apexes). Jeddah's corners are officially numbered only; no separate corner names exist. Remaining apex-distance warnings for T19, T21 and T26 are false positives: all three are flat-out scale-6 kinks whose gentle curvature (R~300-700 m) sits below the curvature-apex candidate threshold, but the measured turn direction at each marker matches the declared direction.",
+)
 lap.corner(1, driver="Turn 1", official="Turn 1", direction="left", scale=2)
 lap.corner(2, driver="Turn 2", official="Turn 2", direction="right", scale=3)
 lap.corner(3, driver="Turn 3", official="Turn 3", direction="left", scale=5)

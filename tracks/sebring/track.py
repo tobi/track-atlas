@@ -22,7 +22,7 @@ t.surface()
 # -- every layout ------------------------------------------------------------
 every = t.every_layout
 every.summary(
-    "Corrected Sebring names by lap-position against OSM named ways: Tower Turn is T13, Fangio is T8, Cunningham is T10, Bishop Bend is T14, Gendebien is T15, and Sunset Bend is T17. Removed unsupported Tower/Workbench/Coca-Cola-style labels from the wrong turns.",
+    "Corrected Sebring names by lap-position against OSM named ways: Tower Turn is T13, Fangio is T8, Cunningham is T10, Bishop Bend is T14, Gendebien is T15, and Sunset Bend is T17. Removed unsupported Tower/Workbench/Coca-Cola-style labels from the wrong turns. On the measured midline T6 Gurney Bend is a broad R274 kink; the OSM-outline apex check does not select a peak that wide and flags T6 away from its candidates (false positive).",
 )
 every.corner(
     1,
@@ -84,70 +84,82 @@ every.corner(
 every.corner(16, driver="Le Mans", official="Le Mans Curve", direction="right", scale=4)
 every.corner(17, driver="Sunset Bend", official="Sunset Bend", direction="right", scale=4)
 every.unnamed(
-    0.095,
-    "left",
-    "part_of_corner",
-    "second lobe of T1 (L79, +26 deg) 70 m after its apex; both edges seen on <10% of it",
-)
-every.unnamed(
-    0.0994,
+    0.0998,
     "right",
     "artefact",
-    "R69, -14 deg where the OSM centerline bends left (R205); right edge unseen",
+    "R68, -14 deg over 24 m where the OSM centerline bends left (R205); right edge unseen at the peak",
+)
+every.unnamed(
+    0.1042,
+    "left",
+    "unnumbered_bend",
+    "L57, +18.5 deg over 29 m between T1 and T2; both edges seen and both bend left (OSM centerline also bends left, R256), but it is not one of the 17 numbered turns",
 )
 every.unnamed(
     0.3473,
     "left",
     "part_of_corner",
-    "Hairpin (T7) exit wiggle, L44 +32 deg, inside the OSM Hairpin way 0.3298-0.3642; the centerline stays right here",
+    "Hairpin (T7) exit wiggle, L44 +32 deg, inside the OSM Hairpin way 0.3288-0.3626; the centerline stays right here",
 )
 every.unnamed(
-    0.3579,
+    0.3581,
     "right",
     "part_of_corner",
-    "Hairpin (T7) exit, R76 -37 deg, inside the OSM Hairpin way 0.3298-0.3642",
+    "Hairpin (T7) exit, R66 -37 deg, at the end of the OSM Hairpin way 0.3288-0.3626",
 )
 every.unnamed(
     0.4889,
     "left",
     "part_of_corner",
-    "first lobe of Collier (T11, a left), L52 +30 deg between the Cunningham and Collier ways; centerline L61",
+    "first lobe of Collier (T11, a left), L53 between the Cunningham and Collier ways; the centerline bends left through the complex",
 )
 every.unnamed(
-    0.5169,
+    0.5172,
     "left",
     "part_of_corner",
-    "Collier (T11) second lobe, L75 +15 deg, inside the OSM Collier Curve way 0.5003-0.5171",
+    "Collier (T11) second lobe, L78 +15 deg, inside the OSM Collier Curve way 0.5001-0.5160",
 )
 every.unnamed(
-    0.6564,
+    0.6408,
+    "right",
+    "artefact",
+    "R73, -11 deg over 21 m at the start of an abrupt measured width jump (12 -> 20 m) after Bishop Bend (T14); right edge unseen, OSM centerline straight here",
+)
+every.unnamed(
+    0.644,
+    "left",
+    "artefact",
+    "L55, +16 deg over 22 m paired opposite the R73 at 0.6408 across the same width jump; right edge unseen, OSM centerline straight here",
+)
+every.unnamed(
+    0.6563,
     "left",
     "unnumbered_bend",
-    "L70, +25.5 deg between Bishop Bend (T14) and Gendebien (T15); real (centerline L81) but unnumbered on the 17-turn circuit",
+    "L67, +25 deg over 46 m between Bishop Bend (T14) and Gendebien (T15); real (OSM centerline L81 bends the same way) but unnumbered on the 17-turn circuit",
 )
 every.unnamed(
-    0.704,
+    0.7036,
     "left",
     "part_of_corner",
-    "Gendebien (T15) exit, L66 +31 deg, at the end of the OSM Gendebien Bend way 0.6824-0.7054",
+    "Gendebien (T15) exit, L70 +33 deg, at the end of the OSM Gendebien Bend way 0.6830-0.7048",
 )
 every.unnamed(
-    0.8962,
+    0.8957,
     "right",
     "part_of_corner",
-    "Sunset Bend (T17) first apex, R59 -41 deg; OSM Sunset Bend way 0.8912-0.9578",
+    "Sunset Bend (T17) first apex, R47 -38 deg; OSM Sunset Bend way 0.8889-0.9574",
 )
 every.unnamed(
-    0.9145,
+    0.9147,
     "right",
     "part_of_corner",
-    "Sunset Bend (T17) second apex, R47 -37 deg; the marked apex is R46 at 0.9251",
+    "Sunset Bend (T17) second apex, R43; the marked apex is R43 at 0.9243; OSM Sunset Bend way",
 )
 every.unnamed(
-    0.9368,
+    0.9367,
     "right",
     "part_of_corner",
-    "Sunset Bend (T17) exit apex, R61 -32.5 deg; OSM Sunset Bend way",
+    "Sunset Bend (T17) exit apex, R54 -58 deg over the long lobe; OSM Sunset Bend way",
 )
 
 # -- wec -------------------------------------------------------------------

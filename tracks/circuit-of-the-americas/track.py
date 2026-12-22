@@ -34,14 +34,14 @@ lap = t.layout(
 )
 lap.corner(1, driver="Big Red", official="Turn 1", direction="left", scale=1, marker=0.1194)
 lap.corner(2, official="Turn 2", direction="right", scale=4, marker=0.1536)
-lap.corner(3, official="Turn 3", complex="Esses", direction="left", scale=5, marker=0.2119)
+lap.corner(3, official="Turn 3", direction="left", scale=5, marker=0.2119)
 lap.corner(4, official="Turn 4", complex="Esses", direction="right", scale=5, marker=0.2299)
 lap.corner(5, official="Turn 5", complex="Esses", direction="left", scale=5, marker=0.2454)
 lap.corner(6, official="Turn 6", complex="Esses", direction="right", scale=4, marker=0.2647)
-lap.corner(7, official="Turn 7", complex="Esses", direction="left", scale=4, marker=0.3123)
-lap.corner(8, official="Turn 8", complex="Esses", direction="right", scale=2, marker=0.3463)
-lap.corner(9, official="Turn 9", complex="Esses", direction="left", scale=3, marker=0.3591)
-lap.corner(10, official="Turn 10", complex="Esses", direction="left", scale=5, marker=0.3962)
+lap.corner(7, official="Turn 7", direction="left", scale=4, marker=0.3123)
+lap.corner(8, official="Turn 8", direction="right", scale=2, marker=0.3463)
+lap.corner(9, official="Turn 9", direction="left", scale=3, marker=0.3591)
+lap.corner(10, official="Turn 10", direction="left", scale=5, marker=0.3962)
 lap.corner(11, driver="Hairpin", official="Turn 11", direction="left", scale=1, marker=0.4699)
 lap.corner(12, official="Turn 12", direction="left", scale=1, marker=0.6871)
 lap.corner(13, official="Turn 13", direction="right", scale=2, marker=0.7281)
@@ -62,5 +62,18 @@ lap.unnamed(
     0.8171,
     "right",
     "part_of_corner",
-    "first apex of T17 (R70, -50 deg) before its R53 apex; OSM 'Turn 17' way 0.8099-0.8468",
+    "first apex of T17 (R70, -50 deg) before its R53 apex; OSM 'Turn 17' way 0.8095-0.8470",
+)
+lap.unnamed(
+    0.8766,
+    "right",
+    "part_of_corner",
+    "second apex of T18 (R80) after its R64 apex at 0.8542; OSM 'Turn 18' way 0.8470-0.8821",
+)
+lap.summary(
+    "OSM relation 6537729 (role=finish node 13826373967 as lap origin, the relation's role=start node was 0.024 lap late); "
+    "all 20 corners placed on their measured peaks inside the OSM 'Turn N' ways, directions from Lovely (lmu) agree with the geometry. "
+    "Official names are the turn numbers (the numbered layer), so no separate official/driver names beyond Big Red (T1) and Hairpin (T11). "
+    "T6, T17 and T18 each hold two apexes; the second is reviewed as part_of_corner. "
+    "The earlier 'Esses' complex on T3-T10 is narrowed to the esses T4-T6: the esses are commonly T3-T6, T3 is tagged high_speed by the measured model (fast corners are not complex members), and T7-T10 are the slower run to the hairpin."
 )

@@ -102,9 +102,11 @@
               "id": "t2",
               "number": 2,
               "code": "2",
-              "label": "Turn 2",
+              "label": "Clayton",
               "labels": {
-                "numbered": "Turn 2"
+                "numbered": "Turn 2",
+                "official": "Clayton Corner",
+                "driver": "Clayton"
               },
               "marker": 0.134,
               "location": [
@@ -138,9 +140,11 @@
               "id": "t4",
               "number": 4,
               "code": "3",
-              "label": "Turn 3",
+              "label": "Quebec",
               "labels": {
-                "numbered": "Turn 3"
+                "numbered": "Turn 3",
+                "official": "Quebec Corner",
+                "driver": "Quebec"
               },
               "marker": 0.26,
               "location": [
@@ -191,9 +195,11 @@
               "id": "t7",
               "number": 7,
               "code": "5c",
-              "label": "Turn 5c",
+              "label": "Moss",
               "labels": {
-                "numbered": "Turn 5c"
+                "numbered": "Turn 5c",
+                "official": "Moss Corner",
+                "driver": "Moss"
               },
               "marker": 0.432,
               "location": [
@@ -574,7 +580,7 @@
             },
             {
               "id": "t2",
-              "label": "Turn 2",
+              "label": "Clayton",
               "start": 0.11218,
               "end": 0.15927,
               "anchor": "t2",
@@ -606,7 +612,7 @@
             },
             {
               "id": "t4",
-              "label": "Turn 3",
+              "label": "Quebec",
               "start": 0.23552,
               "end": 0.28527,
               "anchor": "t4",
@@ -654,7 +660,7 @@
             },
             {
               "id": "t7",
-              "label": "Turn 5c",
+              "label": "Moss",
               "start": 0.42069,
               "end": 0.47496,
               "anchor": "t7",
@@ -772,12 +778,13 @@
           "label": "Corner Complexes",
           "items": [
             {
-              "id": "t1",
-              "label": "Clayton",
+              "id": "claytoncorner",
+              "label": "Clayton Corner",
               "start": 0.06367,
-              "end": 0.11218,
+              "end": 0.15927,
               "members": [
-                "t1"
+                "t1",
+                "t2"
               ],
               "points": [
                 {
@@ -786,34 +793,24 @@
                   "label": "Clayton",
                   "marker": 0.094,
                   "point_ref": "t1"
-                }
-              ]
-            },
-            {
-              "id": "t2",
-              "label": "Turn 2",
-              "start": 0.11218,
-              "end": 0.15927,
-              "members": [
-                "t2"
-              ],
-              "points": [
+                },
                 {
                   "id": "t2-apex",
                   "role": "apex",
-                  "label": "Turn 2",
+                  "label": "Clayton",
                   "marker": 0.134,
                   "point_ref": "t2"
                 }
               ]
             },
             {
-              "id": "t3",
-              "label": "Quebec",
+              "id": "quebeccorner",
+              "label": "Quebec Corner",
               "start": 0.16351,
-              "end": 0.23552,
+              "end": 0.28527,
               "members": [
-                "t3"
+                "t3",
+                "t4"
               ],
               "points": [
                 {
@@ -822,22 +819,11 @@
                   "label": "Quebec",
                   "marker": 0.209,
                   "point_ref": "t3"
-                }
-              ]
-            },
-            {
-              "id": "t4",
-              "label": "Turn 3",
-              "start": 0.23552,
-              "end": 0.28527,
-              "members": [
-                "t4"
-              ],
-              "points": [
+                },
                 {
                   "id": "t4-apex",
                   "role": "apex",
-                  "label": "Turn 3",
+                  "label": "Quebec",
                   "marker": 0.26,
                   "point_ref": "t4"
                 }
@@ -881,14 +867,14 @@
                 {
                   "id": "t7-apex",
                   "role": "apex",
-                  "label": "Turn 5c",
+                  "label": "Moss",
                   "marker": 0.432,
                   "point_ref": "t7"
                 }
               ]
             },
             {
-              "id": "complex-7",
+              "id": "complex-5",
               "label": "Esses",
               "start": 0.74767,
               "end": 0.84561,
@@ -1334,7 +1320,7 @@
     "imsa_data": "canadian-tire-motorsport-park"
   },
   "provenance": {
-    "generated_at": "2026-07-13T19:01:48.489106+00:00",
+    "generated_at": "2026-12-22T05:08:09.249378+00:00",
     "sources": [
       {
         "name": "Lovely-Sim-Racing/lovely-track-data",
