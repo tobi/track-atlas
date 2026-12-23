@@ -1303,6 +1303,22 @@
           "description": "Upstream timing loop / line where the range ends, when known.",
           "title": "Exit Ref"
         },
+        "warning_start": {
+          "anyOf": [
+            {
+              "description": "Lap fraction in [0,1].",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Slow zones: the marshal post before the zone, from which overtaking is banned and cars slow to the limit. Runs to `start`.",
+          "title": "Warning Start"
+        },
         "length_m": {
           "anyOf": [
             {

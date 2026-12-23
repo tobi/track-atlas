@@ -4985,30 +4985,24 @@
           ]
         },
         {
-          "id": "slow_zones",
           "kind": "slow_zones",
           "label": "WEC Slow Zones",
           "series": [
             "wec"
           ],
           "coverage": "partition",
-          "provenance": {
-            "source": "HH Timing WEC LM24 slow-zone championship configuration",
-            "url": "https://s3.us-west-2.amazonaws.com/downloads.hhtiming.com/Championship+Configurations/WEC_LM24_SZ_Cloud.cha",
-            "local_path": "tracks/circuit-de-la-sarthe/raw/layer-sources/wec_lm24_slow_zones_2026/wec-lm24-slow-zones-cloud.cha"
-          },
+          "id": "slow_zones",
           "items": [
             {
-              "id": "sz1",
               "label": "SZ1",
-              "start": 0.0,
-              "end": 0.09987,
-              "entry_ref": "FL",
-              "exit_ref": "Z4",
               "labels": {
                 "official": "Dunlop",
                 "driver": "SZ1"
               },
+              "id": "sz1",
+              "start": 0.0,
+              "end": 0.06788,
+              "exit_ref": "Z4",
               "start_line": {
                 "marker": 0.0,
                 "line": [
@@ -5031,18 +5025,18 @@
                 }
               },
               "end_line": {
-                "marker": 0.09987,
+                "marker": 0.06788,
                 "line": [
                   [
-                    0.2172738,
-                    47.9595614
+                    0.2123916,
+                    47.95782
                   ],
                   [
-                    0.2173801,
-                    47.9594947
+                    0.2124759,
+                    47.9577304
                   ]
                 ],
-                "width_m": 10.86,
+                "width_m": 11.79,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5053,29 +5047,30 @@
               }
             },
             {
-              "id": "sz2",
               "label": "SZ2",
-              "start": 0.09987,
-              "end": 0.15993,
-              "entry_ref": "Z4",
-              "exit_ref": "IP1",
               "labels": {
                 "official": "Tertre Rouge",
                 "driver": "SZ2"
               },
+              "id": "sz2",
+              "start": 0.06788,
+              "end": 0.13089,
+              "entry_ref": "Z4",
+              "warning_start": 0.04815,
+              "exit_ref": "IP1",
               "start_line": {
-                "marker": 0.09987,
+                "marker": 0.06788,
                 "line": [
                   [
-                    0.2172738,
-                    47.9595614
+                    0.2123916,
+                    47.95782
                   ],
                   [
-                    0.2173801,
-                    47.9594947
+                    0.2124759,
+                    47.9577304
                   ]
                 ],
-                "width_m": 10.86,
+                "width_m": 11.79,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5085,18 +5080,18 @@
                 }
               },
               "end_line": {
-                "marker": 0.15993,
+                "marker": 0.13089,
                 "line": [
                   [
-                    0.2251792,
-                    47.9596734
+                    0.221204,
+                    47.9618967
                   ],
                   [
-                    0.2250824,
-                    47.9596292
+                    0.2212447,
+                    47.9617997
                   ]
                 ],
-                "width_m": 8.75,
+                "width_m": 11.21,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5107,29 +5102,30 @@
               }
             },
             {
-              "id": "sz3",
               "label": "SZ3",
-              "start": 0.15993,
-              "end": 0.30997,
-              "entry_ref": "IP1",
-              "exit_ref": "Z12",
               "labels": {
                 "official": "Hunaudières (1st chicane)",
                 "driver": "SZ3"
               },
+              "id": "sz3",
+              "start": 0.13089,
+              "end": 0.30607,
+              "entry_ref": "IP1",
+              "warning_start": 0.09444,
+              "exit_ref": "Z12",
               "start_line": {
-                "marker": 0.15993,
+                "marker": 0.13089,
                 "line": [
                   [
-                    0.2251792,
-                    47.9596734
+                    0.221204,
+                    47.9618967
                   ],
                   [
-                    0.2250824,
-                    47.9596292
+                    0.2212447,
+                    47.9617997
                   ]
                 ],
-                "width_m": 8.75,
+                "width_m": 11.21,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5139,18 +5135,18 @@
                 }
               },
               "end_line": {
-                "marker": 0.30997,
+                "marker": 0.30607,
                 "line": [
                   [
-                    0.2345046,
-                    47.942756
+                    0.2342819,
+                    47.9432111
                   ],
                   [
-                    0.2343005,
-                    47.9427167
+                    0.2340824,
+                    47.9431674
                   ]
                 ],
-                "width_m": 15.86,
+                "width_m": 15.67,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5161,29 +5157,30 @@
               }
             },
             {
-              "id": "sz4",
               "label": "SZ4",
-              "start": 0.30997,
-              "end": 0.46002,
-              "entry_ref": "Z12",
-              "exit_ref": "A7-1",
               "labels": {
                 "official": "Hunaudières (2nd chicane)",
                 "driver": "SZ4"
               },
+              "id": "sz4",
+              "start": 0.30607,
+              "end": 0.45884,
+              "entry_ref": "Z12",
+              "warning_start": 0.28489,
+              "exit_ref": "A7-1",
               "start_line": {
-                "marker": 0.30997,
+                "marker": 0.30607,
                 "line": [
                   [
-                    0.2345046,
-                    47.942756
+                    0.2342819,
+                    47.9432111
                   ],
                   [
-                    0.2343005,
-                    47.9427167
+                    0.2340824,
+                    47.9431674
                   ]
                 ],
-                "width_m": 15.86,
+                "width_m": 15.67,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5193,18 +5190,18 @@
                 }
               },
               "end_line": {
-                "marker": 0.46002,
+                "marker": 0.45884,
                 "line": [
                   [
-                    0.2427237,
-                    47.9255573
+                    0.242673,
+                    47.9256823
                   ],
                   [
-                    0.2425577,
-                    47.9255151
+                    0.2425149,
+                    47.9256687
                   ]
                 ],
-                "width_m": 13.26,
+                "width_m": 11.91,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5215,29 +5212,30 @@
               }
             },
             {
-              "id": "sz5",
               "label": "SZ5",
-              "start": 0.46002,
-              "end": 0.58008,
-              "entry_ref": "A7-1",
-              "exit_ref": "A8-1",
               "labels": {
                 "official": "Mulsanne corner",
                 "driver": "SZ5"
               },
+              "id": "sz5",
+              "start": 0.45884,
+              "end": 0.5716,
+              "entry_ref": "A7-1",
+              "warning_start": 0.43224,
+              "exit_ref": "A8-1",
               "start_line": {
-                "marker": 0.46002,
+                "marker": 0.45884,
                 "line": [
                   [
-                    0.2427237,
-                    47.9255573
+                    0.242673,
+                    47.9256823
                   ],
                   [
-                    0.2425577,
-                    47.9255151
+                    0.2425149,
+                    47.9256687
                   ]
                 ],
-                "width_m": 13.26,
+                "width_m": 11.91,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5247,18 +5245,18 @@
                 }
               },
               "end_line": {
-                "marker": 0.58008,
+                "marker": 0.5716,
                 "line": [
                   [
-                    0.2396959,
-                    47.9140193
+                    0.2411851,
+                    47.9137252
                   ],
                   [
-                    0.2397267,
-                    47.9140929
+                    0.2412309,
+                    47.9138403
                   ]
                 ],
-                "width_m": 8.5,
+                "width_m": 13.25,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5269,29 +5267,30 @@
               }
             },
             {
-              "id": "sz6",
               "label": "SZ6",
-              "start": 0.58008,
-              "end": 0.71005,
-              "entry_ref": "A8-1",
-              "exit_ref": "SCLB",
               "labels": {
                 "official": "Indianapolis",
                 "driver": "SZ6"
               },
+              "id": "sz6",
+              "start": 0.5716,
+              "end": 0.74446,
+              "entry_ref": "A8-1",
+              "warning_start": 0.54613,
+              "exit_ref": "SCLB",
               "start_line": {
-                "marker": 0.58008,
+                "marker": 0.5716,
                 "line": [
                   [
-                    0.2396959,
-                    47.9140193
+                    0.2411851,
+                    47.9137252
                   ],
                   [
-                    0.2397267,
-                    47.9140929
+                    0.2412309,
+                    47.9138403
                   ]
                 ],
-                "width_m": 8.5,
+                "width_m": 13.25,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5301,18 +5300,18 @@
                 }
               },
               "end_line": {
-                "marker": 0.71005,
+                "marker": 0.74446,
                 "line": [
                   [
-                    0.219897,
-                    47.9219172
+                    0.215163,
+                    47.9222417
                   ],
                   [
-                    0.2200395,
-                    47.9219515
+                    0.2153084,
+                    47.9222642
                   ]
                 ],
-                "width_m": 11.31,
+                "width_m": 11.15,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5323,29 +5322,30 @@
               }
             },
             {
-              "id": "sz7",
               "label": "SZ7",
-              "start": 0.71005,
-              "end": 0.78026,
-              "entry_ref": "SCLB",
-              "exit_ref": "PORIN",
               "labels": {
                 "official": "Arnage",
                 "driver": "SZ7"
               },
+              "id": "sz7",
+              "start": 0.74446,
+              "end": 0.83394,
+              "entry_ref": "SCLB",
+              "warning_start": 0.72808,
+              "exit_ref": "PORIN",
               "start_line": {
-                "marker": 0.71005,
+                "marker": 0.74446,
                 "line": [
                   [
-                    0.219897,
-                    47.9219172
+                    0.215163,
+                    47.9222417
                   ],
                   [
-                    0.2200395,
-                    47.9219515
+                    0.2153084,
+                    47.9222642
                   ]
                 ],
-                "width_m": 11.31,
+                "width_m": 11.15,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5355,18 +5355,18 @@
                 }
               },
               "end_line": {
-                "marker": 0.78026,
+                "marker": 0.83394,
                 "line": [
                   [
-                    0.2136337,
-                    47.9265051
+                    0.2089911,
+                    47.9322812
                   ],
                   [
-                    0.2137557,
-                    47.926535
+                    0.209155,
+                    47.9323107
                   ]
                 ],
-                "width_m": 9.71,
+                "width_m": 12.67,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5377,29 +5377,30 @@
               }
             },
             {
-              "id": "sz8",
               "label": "SZ8",
-              "start": 0.78026,
-              "end": 0.93006,
-              "entry_ref": "PORIN",
-              "exit_ref": "POROUT",
               "labels": {
                 "official": "Porsche Curves",
                 "driver": "SZ8"
               },
+              "id": "sz8",
+              "start": 0.83394,
+              "end": 0.90947,
+              "entry_ref": "PORIN",
+              "warning_start": 0.80087,
+              "exit_ref": "POROUT",
               "start_line": {
-                "marker": 0.78026,
+                "marker": 0.83394,
                 "line": [
                   [
-                    0.2136337,
-                    47.9265051
+                    0.2089911,
+                    47.9322812
                   ],
                   [
-                    0.2137557,
-                    47.926535
+                    0.209155,
+                    47.9323107
                   ]
                 ],
-                "width_m": 9.71,
+                "width_m": 12.67,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 1.45,
@@ -5409,18 +5410,73 @@
                 }
               },
               "end_line": {
-                "marker": 0.93006,
+                "marker": 0.90947,
                 "line": [
                   [
-                    0.2102934,
-                    47.9428677
+                    0.2104773,
+                    47.9403593
                   ],
                   [
-                    0.2104383,
-                    47.9428746
+                    0.2106043,
+                    47.9403727
                   ]
                 ],
-                "width_m": 10.86,
+                "width_m": 9.6,
+                "quality": {
+                  "source": "ign-bdortho-2022",
+                  "accuracy_m": 1.45,
+                  "relative_accuracy_m": 0.15,
+                  "measured": true,
+                  "date": "2022"
+                }
+              }
+            },
+            {
+              "label": "SZ9",
+              "labels": {
+                "official": "Ford Chicanes",
+                "driver": "SZ9"
+              },
+              "id": "sz9",
+              "start": 0.90947,
+              "end": 0.99154,
+              "entry_ref": "POROUT",
+              "warning_start": 0.87698,
+              "exit_ref": "FL",
+              "start_line": {
+                "marker": 0.90947,
+                "line": [
+                  [
+                    0.2104773,
+                    47.9403593
+                  ],
+                  [
+                    0.2106043,
+                    47.9403727
+                  ]
+                ],
+                "width_m": 9.6,
+                "quality": {
+                  "source": "ign-bdortho-2022",
+                  "accuracy_m": 1.45,
+                  "relative_accuracy_m": 0.15,
+                  "measured": true,
+                  "date": "2022"
+                }
+              },
+              "end_line": {
+                "marker": 0.99154,
+                "line": [
+                  [
+                    0.2073981,
+                    47.9498733
+                  ],
+                  [
+                    0.2076427,
+                    47.9498636
+                  ]
+                ],
+                "width_m": 18.3,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 2.19,
@@ -5431,29 +5487,29 @@
               }
             },
             {
-              "id": "sz9",
-              "label": "SZ9",
-              "start": 0.93006,
-              "end": 1.0,
-              "entry_ref": "POROUT",
-              "exit_ref": "FL",
+              "label": "SZ1",
               "labels": {
-                "official": "Ford Chicanes",
-                "driver": "SZ9"
+                "official": "Dunlop",
+                "driver": "SZ1"
               },
+              "id": "sz1_before_origin",
+              "start": 0.99154,
+              "end": 1.0,
+              "entry_ref": "FL",
+              "warning_start": 0.95941,
               "start_line": {
-                "marker": 0.93006,
+                "marker": 0.99154,
                 "line": [
                   [
-                    0.2102934,
-                    47.9428677
+                    0.2073981,
+                    47.9498733
                   ],
                   [
-                    0.2104383,
-                    47.9428746
+                    0.2076427,
+                    47.9498636
                   ]
                 ],
-                "width_m": 10.86,
+                "width_m": 18.3,
                 "quality": {
                   "source": "ign-bdortho-2022",
                   "accuracy_m": 2.19,
@@ -5484,7 +5540,177 @@
                 }
               }
             }
-          ]
+          ],
+          "provenance": {
+            "source": "2026 24 Hours of Le Mans supplementary regulations (Art. 14.9, Appendix 11) and Al Kamel circuit map V3-2026 for the zones and posts; positions read from IGN BD ORTHO",
+            "url": "https://files.alkamelcloud.com/wec/results/15_2026/03_LE%20MANS/00_Event%20Info/Circuit%20Map%20v3.pdf",
+            "regulations_url": "https://www.endurance-info.com/sites/default/files/2026-01/R%C3%A8glement%20sportif%20Le%20Mans%202026.pdf",
+            "imagery": "IGN BD ORTHO 2022 (MP4: 2016), Licence Ouverte Etalab 2.0",
+            "boundaries": {
+              "FL": {
+                "marshal_post": "MP1",
+                "location": [
+                  0.2075208,
+                  47.949873
+                ],
+                "accuracy_m": 2,
+                "basis": "the painted finish line"
+              },
+              "Z4": {
+                "marshal_post": "MP4",
+                "location": [
+                  0.212438,
+                  47.9577772
+                ],
+                "accuracy_m": 6,
+                "basis": "painted mark at the Dunlop footbridge, visible beside it in the 2016 imagery only"
+              },
+              "IP1": {
+                "marshal_post": "MP6",
+                "location": [
+                  0.2212249,
+                  47.9618485
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks"
+              },
+              "Z12": {
+                "marshal_post": "MP12",
+                "location": [
+                  0.2341822,
+                  47.94319
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks"
+              },
+              "A7-1": {
+                "marshal_post": "MP17",
+                "location": [
+                  0.2425935,
+                  47.9256759
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks"
+              },
+              "A8-1": {
+                "marshal_post": "MP21",
+                "location": [
+                  0.2412021,
+                  47.9137838
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks"
+              },
+              "SCLB": {
+                "marshal_post": "MP27",
+                "location": [
+                  0.2152331,
+                  47.9222602
+                ],
+                "accuracy_m": 5,
+                "basis": "painted safety car line B"
+              },
+              "PORIN": {
+                "marshal_post": "MP30",
+                "location": [
+                  0.2090713,
+                  47.9323011
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks"
+              },
+              "POROUT": {
+                "marshal_post": "MP33",
+                "location": [
+                  0.2105388,
+                  47.9403743
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks"
+              },
+              "MP35": {
+                "marshal_post": "MP35",
+                "location": [
+                  0.2090224,
+                  47.9463551
+                ],
+                "accuracy_m": 60,
+                "basis": "read off the 2024 and 2026 maps, which differ by 43 m; no painted mark here"
+              },
+              "MP3": {
+                "marshal_post": "MP3",
+                "location": [
+                  0.2102521,
+                  47.95617
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks; a second pair is 50 m earlier, 40 m from both maps"
+              },
+              "MP5": {
+                "marshal_post": "MP5",
+                "location": [
+                  0.2164175,
+                  47.9593143
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks"
+              },
+              "MP11": {
+                "marshal_post": "MP11",
+                "location": [
+                  0.233091,
+                  47.9453809
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks"
+              },
+              "MP16": {
+                "marshal_post": "MP16",
+                "location": [
+                  0.2412331,
+                  47.9284815
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks, 30 m after the maps' tick"
+              },
+              "MP20": {
+                "marshal_post": "MP20",
+                "location": [
+                  0.2438942,
+                  47.9150463
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks"
+              },
+              "MP26": {
+                "marshal_post": "MP26",
+                "location": [
+                  0.2171944,
+                  47.9218342
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks, 26 m after the maps' tick"
+              },
+              "MP29": {
+                "marshal_post": "MP29",
+                "location": [
+                  0.2120534,
+                  47.9287908
+                ],
+                "accuracy_m": 5,
+                "basis": "painted marks"
+              },
+              "MP32": {
+                "marshal_post": "MP32",
+                "location": [
+                  0.2099012,
+                  47.9369454
+                ],
+                "accuracy_m": 5,
+                "basis": "painted mark"
+              }
+            }
+          }
         }
       ],
       "length_m": 13626,
@@ -6309,7 +6535,7 @@
     "imsa_data": "le-mans"
   },
   "provenance": {
-    "generated_at": "2026-12-22T05:05:20.453483+00:00",
+    "generated_at": "2026-12-23T18:26:24.888115+00:00",
     "sources": [
       {
         "name": "Lovely-Sim-Racing/lovely-track-data",

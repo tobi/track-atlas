@@ -248,6 +248,8 @@ class RangeItem(Strict):
     points: list[RangePoint] = Field(default=[], description="Ordered point landmarks inside this range, e.g. the apex inside a corner range.")
     entry_ref: Optional[str] = Field(None, description="Upstream timing loop / line where the range starts, when known.")
     exit_ref: Optional[str] = Field(None, description="Upstream timing loop / line where the range ends, when known.")
+    warning_start: Optional[Fraction] = Field(None, description="Slow zones: the marshal post before the zone, from which "
+                                              "overtaking is banned and cars slow to the limit. Runs to `start`.")
     length_m: Optional[float] = Field(None, description="Official/source length of this range in metres, when known.")
     start_line: Optional[Crossing] = Field(None, description="The line across the track at `start`.")
     end_line: Optional[Crossing] = Field(None, description="The line across the track at `end`.")

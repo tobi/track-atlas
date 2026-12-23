@@ -24,3 +24,15 @@ upstream repository's terms for reuse.
 The curation calls in `tracks/*/track.py` (official names + complex grouping)
 are hand-maintained for this project and offered under the repository's MIT
 code license.
+
+## IGN (France)
+The measured track surface and the marshal-post positions at Le Mans are derived
+from IGN BD ORTHO and LiDAR HD, © IGN, under the
+[Licence Ouverte / Open Licence Etalab 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+
+## Le Mans slow zones
+Which zones exist, and at which marshal posts and timing loops they start, is
+taken from the *2026 24 Hours of Le Mans supplementary regulations* (ACO, Art.
+14.9 and Appendix 11) and the *Al Kamel Systems circuit map V3-2026*. Neither is
+openly licensed: this repository cites them and contains only facts and this
+project's own coordinates, no copy of a document or map.

@@ -229,7 +229,7 @@ coordinates are GeoJSON axis order: `[longitude, latitude]`, WGS84.
 | `range_layers` | range_layer[] | | Lap interval annotations: `timing_sectors`, `imsa_microsectors`, `corner_ranges`, `corner_complexes`, `slow_zones`, etc. Conventional labels are `Corner Apexes` for point apexes, `Each Corner` for per-corner ranges, and `Corner Complexes` for the merged corner-group layer. `corner_complexes` merges multi-apex complexes into one item and omits solo scale-5/6 fast corners/kinks to avoid clutter. |
 | `label_default` | string | | Label layer code (a key in `label_layers`) shown by default (usually `driver`). Resolution is two steps: `labels[label_default]` if present, else `labels.numbered` — no fall-through to other layers |
 | `point_layers[].items` | point_item[] | | Each item has `id`, optional `label`, `marker`, `location`, and optional corner fields (`number`, `code`, `labels`, `direction`, `scale`). |
-| `range_layers[].items` | range_item[] | | Each item has `id`, optional `label`, `start`, `end`, optional `anchor` / `members` references to point item ids, and optional `points[]` landmarks inside the range (for example `{role:"apex", point_ref:"t1"}`). |
+| `range_layers[].items` | range_item[] | | Each item has `id`, optional `label`, `start`, `end`, optional `anchor` / `members` references to point item ids, and optional `points[]` landmarks inside the range (for example `{role:"apex", point_ref:"t1"}`). Slow zones also carry `warning_start`: the marshal post before the zone, from which overtaking is banned. A range that crosses the lap origin is two items with one label: `sz1`, and `sz1_before_origin` for the part before it. |
 
 ### Corner
 

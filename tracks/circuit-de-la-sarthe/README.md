@@ -17,7 +17,7 @@ relative.
 | corner coordinates | ✅ 21/21 placed on the measured curvature (apex, entry, exit) |
 | pit entry/exit | ✅ from Lovely |
 | sectors | ✅ 3 |
-| slow zones | 🟡 9 zones (zones lentes, 80 km/h, since 2014) — the 9 driver-facing slow zones (the ACO further splits these into 35 marshalling sub-zones). Names/order are right; boundaries are anchored to the circuit's sections and approximate pending the official ACO map. |
+| slow zones | ✅ 9 zones (zones lentes, 80 km/h, since 2014), each starting at a marshal post of the 2026 regulations, read from the orthophoto to about 5 m; `warning_start` is the post before (see below) |
 | straights | ✅ incl. Hunaudières |
 | outline geometry | ✅ measured midline + edges (BD ORTHO 2022 on LiDAR HD); the OSM relation (full lap incl. D338) is only the seed |
 
@@ -38,8 +38,29 @@ relative.
   Ford chicanes, where the imagery edge followed the wrong line.
 - Model GT3 lap 229.97 s, 290 km/h top speed (no elevation).
 
+## Slow zones
+
+- **Definition.** 2026 supplementary regulations, Art. 14.9 and Appendix 11: a
+  zone starts at a main marshal post (MP) and ends where the next one starts.
+  Overtaking is banned from the post before it (`warning_start`).
+- **Positions.** White marks painted across the track edges at the posts, read on
+  the midline in BD ORTHO 2022; about 5 m along the lap. Exceptions: MP4 (end of
+  SZ1) is under the Dunlop footbridge and rests on the 2016 imagery, 6 m; MP35
+  (warning of SZ1) has no mark and is read off the official maps, 60 m.
+  Coordinates, posts and accuracy are in `track.py` and the layer's provenance.
+- **Checks.** Measured from the finish line, the three zone boundaries with a
+  distance on the Al Kamel map V3-2026 (INT1, Porsche In, Porsche Out) agree
+  within 3 m, and the official sector times of LMP2 laps give 192-251 km/h
+  through every zone.
+- **Lap origin.** The atlas lap starts on the grid, 115 m after the official
+  finish line and 30 m before the start line, clockwise. SZ1 starts at the finish
+  line, so it is two items: `sz1_before_origin` (0.9915-1) and `sz1` (0-0.0679).
+  To convert an official distance d: `(d / 13625.7 + 0.99154) mod 1`.
+
 ## Known gaps / TODO
 
+- The timing sectors still come from Lovely's rounded LMU fractions, counted from
+  the finish line: S1 ends 123 m and S2 211 m after the official loops.
 - The D338 / D140 public-road sections are measured as the full road width.
 - Elevation (LiDAR HD has 0.10 m spec altimetry) is not yet used by the
   racing model.

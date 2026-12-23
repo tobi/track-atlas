@@ -92,7 +92,8 @@ def _write_generated_layer_artifact(slug: str, cfg: dict[str, Any], resources: d
         "id": cid,
         "layout": cfg["layout"],
         "tool": cfg["tool"],
-        "resources": resources,
+        # the absolute path is this machine's; relative_path is the reproducible one
+        "resources": {n: {k: v for k, v in r.items() if k != "local_path"} for n, r in resources.items()},
         "params": cfg.get("params") or {},
         "point_layers": produced.get("point_layers", []),
         "range_layers": produced.get("range_layers", []),
