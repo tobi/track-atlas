@@ -254,23 +254,15 @@ Use it to cross-check loop names and per-track microsector sequences.
 
 ### WEC / Le Mans slow zones
 
-HH Timing documents the Le Mans slow-zone and microsector loop definitions:
-
-```text
-https://help.hhtiming.com/series-specific-info/lm24/
-```
-
-The downloadable `.cha` configs are also parseable and contain exact strings, e.g.:
-
-```text
-SZ1,FL,Z4;SZ2,Z4,IP1;SZ3,IP1,Z12;SZ4,Z12,A7-1;SZ5,A7-1,A8-1;SZ6,A8-1,SCLB;SZ7,SCLB,PORIN;SZ8,PORIN,POROUT;SZ9,POROUT,FL
-```
-
-WEC / Al Kamel results pages expose circuit maps:
+The zones and their marshal posts are defined in the supplementary regulations (Le Mans 2026: Art. 14.9 and Appendix 11) and drawn, with the timing loops, on the Al Kamel circuit map:
 
 ```text
 https://fiawec.alkamelsystems.com/
 ```
+
+Use `located_ranges`: give every boundary as a coordinate, and the tool projects it onto the centerline. A coordinate survives a change of lap origin; a fraction of the official lap does not, because the official finish line is not always the atlas origin (at Le Mans it is 115 m before it).
+
+The posts have white marks painted across both track edges, visible in open orthoimagery. Read the positions there, match each post to the mark nearest its tick on the map, and check the result with the official sector times: every zone's length over its time must be a plausible speed. Cite the maps and regulations; never commit them.
 
 For exact fractions, prefer official lengths when a timing-section table exists. If only loop pairs exist, do not invent fractions: either use already-curated marker data, parse a map with distances, or build a tool that snaps loop coordinates to the centerline from a declared source.
 

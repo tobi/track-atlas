@@ -746,6 +746,8 @@ def apply_layout(raw: Path, layout: dict, osm: dict | None = None) -> dict | Non
             it["start_line"] = start_line or G.crossing(G.station(it["start"]), sources, frac=G.remap(it["start"]))
             it["end_line"] = end_line or G.crossing(G.station(it["end"]), sources, frac=G.remap(it["end"]))
             it["start"], it["end"] = it["start_line"]["marker"], it["end_line"]["marker"]
+            if it.get("warning_start") is not None:
+                it["warning_start"] = G.remap(it["warning_start"])
             for pt in it.get("points", []):
                 ref = by_id.get(pt.get("point_ref"))
                 if ref is not None and ref.get("marker") is not None:

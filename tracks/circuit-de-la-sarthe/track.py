@@ -250,82 +250,84 @@ lap.unnamed(0.9873, "left", "part_of_corner", "T21: the kink out of the second F
 # T13: the flat-out left kink (R174) between Arnage and the Porsche Curves. No
 # source names it (Lovely gives only the number); keep left / scale 6 explicit.
 lap.corner(13, direction="left", scale=6)
+# WEC slow zones. Every zone starts at a main marshal post (2026 supplementary
+# regulations, Art. 14.9.1) and ends where the next one starts (14.9.3); cars may
+# not overtake from the post before the zone (14.9.2). Which posts, and which
+# timing loop sits at each, is on the official circuit maps. The coordinates are
+# this project's own readings on the measured midline: the white marks painted
+# across both track edges at the posts, in IGN BD ORTHO 2022, the post matched to
+# the nearest mark. accuracy_m is along the lap, ~95 %.
+SLOW_ZONE_POSTS = {
+    "FL": dict(marshal_post="MP1", location=[0.2075208, 47.949873], accuracy_m=2,
+        basis="the painted finish line"),
+    "Z4": dict(marshal_post="MP4", location=[0.212438, 47.9577772], accuracy_m=6,
+        basis="painted mark at the Dunlop footbridge, visible beside it in the 2016 imagery only"),
+    "IP1": dict(marshal_post="MP6", location=[0.2212249, 47.9618485], accuracy_m=5,
+        basis="painted marks"),
+    "Z12": dict(marshal_post="MP12", location=[0.2341822, 47.94319], accuracy_m=5,
+        basis="painted marks"),
+    "A7-1": dict(marshal_post="MP17", location=[0.2425935, 47.9256759], accuracy_m=5,
+        basis="painted marks"),
+    "A8-1": dict(marshal_post="MP21", location=[0.2412021, 47.9137838], accuracy_m=5,
+        basis="painted marks"),
+    "SCLB": dict(marshal_post="MP27", location=[0.2152331, 47.9222602], accuracy_m=5,
+        basis="painted safety car line B"),
+    "PORIN": dict(marshal_post="MP30", location=[0.2090713, 47.9323011], accuracy_m=5,
+        basis="painted marks"),
+    "POROUT": dict(marshal_post="MP33", location=[0.2105388, 47.9403743], accuracy_m=5,
+        basis="painted marks"),
+    # the post before each zone
+    "MP35": dict(marshal_post="MP35", location=[0.2090224, 47.9463551], accuracy_m=60,
+        basis="read off the 2024 and 2026 maps, which differ by 43 m; no painted mark here"),
+    "MP3": dict(marshal_post="MP3", location=[0.2102521, 47.95617], accuracy_m=5,
+        basis="painted marks; a second pair is 50 m earlier, 40 m from both maps"),
+    "MP5": dict(marshal_post="MP5", location=[0.2164175, 47.9593143], accuracy_m=5,
+        basis="painted marks"),
+    "MP11": dict(marshal_post="MP11", location=[0.233091, 47.9453809], accuracy_m=5,
+        basis="painted marks"),
+    "MP16": dict(marshal_post="MP16", location=[0.2412331, 47.9284815], accuracy_m=5,
+        basis="painted marks, 30 m after the maps' tick"),
+    "MP20": dict(marshal_post="MP20", location=[0.2438942, 47.9150463], accuracy_m=5,
+        basis="painted marks"),
+    "MP26": dict(marshal_post="MP26", location=[0.2171944, 47.9218342], accuracy_m=5,
+        basis="painted marks, 26 m after the maps' tick"),
+    "MP29": dict(marshal_post="MP29", location=[0.2120534, 47.9287908], accuracy_m=5,
+        basis="painted marks"),
+    "MP32": dict(marshal_post="MP32", location=[0.2099012, 47.9369454], accuracy_m=5,
+        basis="painted mark"),
+}
 lap.layer(
     "wec_lm24_slow_zones_2026",
-    "hhtiming_cha_microsectors",
+    "located_ranges",
+    dict(centerline=dict(path="raw/layers/24h.geojson")),
     dict(
-        cha=dict(
-            url="https://s3.us-west-2.amazonaws.com/downloads.hhtiming.com/Championship+Configurations/WEC_LM24_SZ_Cloud.cha",
-            filename="wec-lm24-slow-zones-cloud.cha",
-        ),
-    ),
-    dict(
-        resource="cha",
         layer_id="slow_zones",
         kind="slow_zones",
         label="WEC Slow Zones",
         series=["wec"],
         coverage="partition",
-        source="HH Timing WEC LM24 slow-zone championship configuration",
+        provenance=dict(
+            source="2026 24 Hours of Le Mans supplementary regulations (Art. 14.9, Appendix 11) and "
+            "Al Kamel circuit map V3-2026 for the zones and posts; positions read from IGN BD ORTHO",
+            url="https://files.alkamelcloud.com/wec/results/15_2026/03_LE%20MANS/00_Event%20Info/Circuit%20Map%20v3.pdf",
+            regulations_url="https://www.endurance-info.com/sites/default/files/2026-01/R%C3%A8glement%20sportif%20Le%20Mans%202026.pdf",
+            imagery="IGN BD ORTHO 2022 (MP4: 2016), Licence Ouverte Etalab 2.0",
+        ),
+        boundaries=SLOW_ZONE_POSTS,
         items=[
-            dict(id="sz1", label="SZ1", driver="SZ1", official="Dunlop", start=0.0, end=0.1),
-            dict(
-                id="sz2",
-                label="SZ2",
-                driver="SZ2",
-                official="Tertre Rouge",
-                start=0.1,
-                end=0.16,
-            ),
-            dict(
-                id="sz3",
-                label="SZ3",
-                driver="SZ3",
-                official="Hunaudières (1st chicane)",
-                start=0.16,
-                end=0.31,
-            ),
-            dict(
-                id="sz4",
-                label="SZ4",
-                driver="SZ4",
-                official="Hunaudières (2nd chicane)",
-                start=0.31,
-                end=0.46,
-            ),
-            dict(
-                id="sz5",
-                label="SZ5",
-                driver="SZ5",
-                official="Mulsanne corner",
-                start=0.46,
-                end=0.58,
-            ),
-            dict(
-                id="sz6",
-                label="SZ6",
-                driver="SZ6",
-                official="Indianapolis",
-                start=0.58,
-                end=0.71,
-            ),
-            dict(id="sz7", label="SZ7", driver="SZ7", official="Arnage", start=0.71, end=0.78),
-            dict(
-                id="sz8",
-                label="SZ8",
-                driver="SZ8",
-                official="Porsche Curves",
-                start=0.78,
-                end=0.93,
-            ),
-            dict(
-                id="sz9",
-                label="SZ9",
-                driver="SZ9",
-                official="Ford Chicanes",
-                start=0.93,
-                end=1.0,
-            ),
+            dict(id=f"sz{n}", label=f"SZ{n}", labels=dict(official=name, driver=f"SZ{n}"),
+                 entry_ref=entry, exit_ref=exit, warning_ref=warning)
+            for n, name, entry, exit, warning in [
+                (1, "Dunlop", "FL", "Z4", "MP35"),
+                (2, "Tertre Rouge", "Z4", "IP1", "MP3"),
+                (3, "Hunaudières (1st chicane)", "IP1", "Z12", "MP5"),
+                (4, "Hunaudières (2nd chicane)", "Z12", "A7-1", "MP11"),
+                (5, "Mulsanne corner", "A7-1", "A8-1", "MP16"),
+                (6, "Indianapolis", "A8-1", "SCLB", "MP20"),
+                (7, "Arnage", "SCLB", "PORIN", "MP26"),
+                (8, "Porsche Curves", "PORIN", "POROUT", "MP29"),
+                (9, "Ford Chicanes", "POROUT", "FL", "MP32"),
+            ]
         ],
     ),
 )

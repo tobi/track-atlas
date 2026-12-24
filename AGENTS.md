@@ -78,8 +78,9 @@ corner-name→coordinate join is solved at the source. This is the backbone of
     `Timing All Sections Map.pdf` for timing sectors + microsectors.
   - HH Timing IMSA docs for loop-pair crosschecks:
     `https://help.hhtiming.com/series-specific-info/imsa/`.
-  - HH Timing Le Mans docs / `.cha` configs for WEC slow-zone loop pairs:
-    `https://help.hhtiming.com/series-specific-info/lm24/`.
+  - Al Kamel WEC circuit maps for slow zones, marshal posts and timing loops, and the
+    `23_AnalysisEnduranceWithSections` CSVs for the loop times to check them against:
+    `https://fiawec.alkamelsystems.com/`.
 
 ### Track surface: the measured geometry (edges, midline, corners, position)
 - Use the project skill at `skills/surface-tools/SKILL.md`. Spec and algorithm:

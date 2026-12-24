@@ -1,18 +1,15 @@
 {
   "id": "wec_lm24_slow_zones_2026",
   "layout": "24h",
-  "tool": "hhtiming_cha_microsectors",
+  "tool": "located_ranges",
   "resources": {
-    "cha": {
-      "name": "cha",
-      "url": "https://s3.us-west-2.amazonaws.com/downloads.hhtiming.com/Championship+Configurations/WEC_LM24_SZ_Cloud.cha",
-      "local_path": "/home/tobi/src/roam/motorsport/track-atlas/tracks/circuit-de-la-sarthe/raw/layer-sources/wec_lm24_slow_zones_2026/wec-lm24-slow-zones-cloud.cha",
-      "relative_path": "tracks/circuit-de-la-sarthe/raw/layer-sources/wec_lm24_slow_zones_2026/wec-lm24-slow-zones-cloud.cha",
+    "centerline": {
+      "name": "centerline",
+      "relative_path": "tracks/circuit-de-la-sarthe/raw/layers/24h.geojson",
       "content_type": null
     }
   },
   "params": {
-    "resource": "cha",
     "layer_id": "slow_zones",
     "kind": "slow_zones",
     "label": "WEC Slow Zones",
@@ -20,207 +17,587 @@
       "wec"
     ],
     "coverage": "partition",
-    "source": "HH Timing WEC LM24 slow-zone championship configuration",
+    "provenance": {
+      "source": "2026 24 Hours of Le Mans supplementary regulations (Art. 14.9, Appendix 11) and Al Kamel circuit map V3-2026 for the zones and posts; positions read from IGN BD ORTHO",
+      "url": "https://files.alkamelcloud.com/wec/results/15_2026/03_LE%20MANS/00_Event%20Info/Circuit%20Map%20v3.pdf",
+      "regulations_url": "https://www.endurance-info.com/sites/default/files/2026-01/R%C3%A8glement%20sportif%20Le%20Mans%202026.pdf",
+      "imagery": "IGN BD ORTHO 2022 (MP4: 2016), Licence Ouverte Etalab 2.0"
+    },
+    "boundaries": {
+      "FL": {
+        "marshal_post": "MP1",
+        "location": [
+          0.2075208,
+          47.949873
+        ],
+        "accuracy_m": 2,
+        "basis": "the painted finish line"
+      },
+      "Z4": {
+        "marshal_post": "MP4",
+        "location": [
+          0.212438,
+          47.9577772
+        ],
+        "accuracy_m": 6,
+        "basis": "painted mark at the Dunlop footbridge, visible beside it in the 2016 imagery only"
+      },
+      "IP1": {
+        "marshal_post": "MP6",
+        "location": [
+          0.2212249,
+          47.9618485
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks"
+      },
+      "Z12": {
+        "marshal_post": "MP12",
+        "location": [
+          0.2341822,
+          47.94319
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks"
+      },
+      "A7-1": {
+        "marshal_post": "MP17",
+        "location": [
+          0.2425935,
+          47.9256759
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks"
+      },
+      "A8-1": {
+        "marshal_post": "MP21",
+        "location": [
+          0.2412021,
+          47.9137838
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks"
+      },
+      "SCLB": {
+        "marshal_post": "MP27",
+        "location": [
+          0.2152331,
+          47.9222602
+        ],
+        "accuracy_m": 5,
+        "basis": "painted safety car line B"
+      },
+      "PORIN": {
+        "marshal_post": "MP30",
+        "location": [
+          0.2090713,
+          47.9323011
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks"
+      },
+      "POROUT": {
+        "marshal_post": "MP33",
+        "location": [
+          0.2105388,
+          47.9403743
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks"
+      },
+      "MP35": {
+        "marshal_post": "MP35",
+        "location": [
+          0.2090224,
+          47.9463551
+        ],
+        "accuracy_m": 60,
+        "basis": "read off the 2024 and 2026 maps, which differ by 43 m; no painted mark here"
+      },
+      "MP3": {
+        "marshal_post": "MP3",
+        "location": [
+          0.2102521,
+          47.95617
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks; a second pair is 50 m earlier, 40 m from both maps"
+      },
+      "MP5": {
+        "marshal_post": "MP5",
+        "location": [
+          0.2164175,
+          47.9593143
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks"
+      },
+      "MP11": {
+        "marshal_post": "MP11",
+        "location": [
+          0.233091,
+          47.9453809
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks"
+      },
+      "MP16": {
+        "marshal_post": "MP16",
+        "location": [
+          0.2412331,
+          47.9284815
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks, 30 m after the maps' tick"
+      },
+      "MP20": {
+        "marshal_post": "MP20",
+        "location": [
+          0.2438942,
+          47.9150463
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks"
+      },
+      "MP26": {
+        "marshal_post": "MP26",
+        "location": [
+          0.2171944,
+          47.9218342
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks, 26 m after the maps' tick"
+      },
+      "MP29": {
+        "marshal_post": "MP29",
+        "location": [
+          0.2120534,
+          47.9287908
+        ],
+        "accuracy_m": 5,
+        "basis": "painted marks"
+      },
+      "MP32": {
+        "marshal_post": "MP32",
+        "location": [
+          0.2099012,
+          47.9369454
+        ],
+        "accuracy_m": 5,
+        "basis": "painted mark"
+      }
+    },
     "items": [
       {
         "id": "sz1",
         "label": "SZ1",
-        "driver": "SZ1",
-        "official": "Dunlop",
-        "start": 0.0,
-        "end": 0.1
+        "labels": {
+          "official": "Dunlop",
+          "driver": "SZ1"
+        },
+        "entry_ref": "FL",
+        "exit_ref": "Z4",
+        "warning_ref": "MP35"
       },
       {
         "id": "sz2",
         "label": "SZ2",
-        "driver": "SZ2",
-        "official": "Tertre Rouge",
-        "start": 0.1,
-        "end": 0.16
+        "labels": {
+          "official": "Tertre Rouge",
+          "driver": "SZ2"
+        },
+        "entry_ref": "Z4",
+        "exit_ref": "IP1",
+        "warning_ref": "MP3"
       },
       {
         "id": "sz3",
         "label": "SZ3",
-        "driver": "SZ3",
-        "official": "Hunaudières (1st chicane)",
-        "start": 0.16,
-        "end": 0.31
+        "labels": {
+          "official": "Hunaudières (1st chicane)",
+          "driver": "SZ3"
+        },
+        "entry_ref": "IP1",
+        "exit_ref": "Z12",
+        "warning_ref": "MP5"
       },
       {
         "id": "sz4",
         "label": "SZ4",
-        "driver": "SZ4",
-        "official": "Hunaudières (2nd chicane)",
-        "start": 0.31,
-        "end": 0.46
+        "labels": {
+          "official": "Hunaudières (2nd chicane)",
+          "driver": "SZ4"
+        },
+        "entry_ref": "Z12",
+        "exit_ref": "A7-1",
+        "warning_ref": "MP11"
       },
       {
         "id": "sz5",
         "label": "SZ5",
-        "driver": "SZ5",
-        "official": "Mulsanne corner",
-        "start": 0.46,
-        "end": 0.58
+        "labels": {
+          "official": "Mulsanne corner",
+          "driver": "SZ5"
+        },
+        "entry_ref": "A7-1",
+        "exit_ref": "A8-1",
+        "warning_ref": "MP16"
       },
       {
         "id": "sz6",
         "label": "SZ6",
-        "driver": "SZ6",
-        "official": "Indianapolis",
-        "start": 0.58,
-        "end": 0.71
+        "labels": {
+          "official": "Indianapolis",
+          "driver": "SZ6"
+        },
+        "entry_ref": "A8-1",
+        "exit_ref": "SCLB",
+        "warning_ref": "MP20"
       },
       {
         "id": "sz7",
         "label": "SZ7",
-        "driver": "SZ7",
-        "official": "Arnage",
-        "start": 0.71,
-        "end": 0.78
+        "labels": {
+          "official": "Arnage",
+          "driver": "SZ7"
+        },
+        "entry_ref": "SCLB",
+        "exit_ref": "PORIN",
+        "warning_ref": "MP26"
       },
       {
         "id": "sz8",
         "label": "SZ8",
-        "driver": "SZ8",
-        "official": "Porsche Curves",
-        "start": 0.78,
-        "end": 0.93
+        "labels": {
+          "official": "Porsche Curves",
+          "driver": "SZ8"
+        },
+        "entry_ref": "PORIN",
+        "exit_ref": "POROUT",
+        "warning_ref": "MP29"
       },
       {
         "id": "sz9",
         "label": "SZ9",
-        "driver": "SZ9",
-        "official": "Ford Chicanes",
-        "start": 0.93,
-        "end": 1.0
+        "labels": {
+          "official": "Ford Chicanes",
+          "driver": "SZ9"
+        },
+        "entry_ref": "POROUT",
+        "exit_ref": "FL",
+        "warning_ref": "MP32"
       }
     ]
   },
   "point_layers": [],
   "range_layers": [
     {
-      "id": "slow_zones",
       "kind": "slow_zones",
       "label": "WEC Slow Zones",
       "series": [
         "wec"
       ],
       "coverage": "partition",
-      "provenance": {
-        "source": "HH Timing WEC LM24 slow-zone championship configuration",
-        "url": "https://s3.us-west-2.amazonaws.com/downloads.hhtiming.com/Championship+Configurations/WEC_LM24_SZ_Cloud.cha",
-        "local_path": "tracks/circuit-de-la-sarthe/raw/layer-sources/wec_lm24_slow_zones_2026/wec-lm24-slow-zones-cloud.cha"
-      },
+      "id": "slow_zones",
       "items": [
         {
-          "id": "sz1",
           "label": "SZ1",
-          "start": 0.0,
-          "end": 0.1,
-          "entry_ref": "FL",
-          "exit_ref": "Z4",
           "labels": {
             "official": "Dunlop",
             "driver": "SZ1"
-          }
+          },
+          "id": "sz1",
+          "start": 0.0,
+          "end": 0.067903,
+          "exit_ref": "Z4"
         },
         {
-          "id": "sz2",
           "label": "SZ2",
-          "start": 0.1,
-          "end": 0.16,
-          "entry_ref": "Z4",
-          "exit_ref": "IP1",
           "labels": {
             "official": "Tertre Rouge",
             "driver": "SZ2"
-          }
+          },
+          "id": "sz2",
+          "start": 0.067903,
+          "end": 0.13096,
+          "entry_ref": "Z4",
+          "warning_start": 0.048049,
+          "exit_ref": "IP1"
         },
         {
-          "id": "sz3",
           "label": "SZ3",
-          "start": 0.16,
-          "end": 0.31,
-          "entry_ref": "IP1",
-          "exit_ref": "Z12",
           "labels": {
             "official": "Hunaudières (1st chicane)",
             "driver": "SZ3"
-          }
+          },
+          "id": "sz3",
+          "start": 0.13096,
+          "end": 0.306101,
+          "entry_ref": "IP1",
+          "warning_start": 0.094533,
+          "exit_ref": "Z12"
         },
         {
-          "id": "sz4",
           "label": "SZ4",
-          "start": 0.31,
-          "end": 0.46,
-          "entry_ref": "Z12",
-          "exit_ref": "A7-1",
           "labels": {
             "official": "Hunaudières (2nd chicane)",
             "driver": "SZ4"
-          }
+          },
+          "id": "sz4",
+          "start": 0.306101,
+          "end": 0.458829,
+          "entry_ref": "Z12",
+          "warning_start": 0.284951,
+          "exit_ref": "A7-1"
         },
         {
-          "id": "sz5",
           "label": "SZ5",
-          "start": 0.46,
-          "end": 0.58,
-          "entry_ref": "A7-1",
-          "exit_ref": "A8-1",
           "labels": {
             "official": "Mulsanne corner",
             "driver": "SZ5"
-          }
+          },
+          "id": "sz5",
+          "start": 0.458829,
+          "end": 0.571524,
+          "entry_ref": "A7-1",
+          "warning_start": 0.43222,
+          "exit_ref": "A8-1"
         },
         {
-          "id": "sz6",
           "label": "SZ6",
-          "start": 0.58,
-          "end": 0.71,
-          "entry_ref": "A8-1",
-          "exit_ref": "SCLB",
           "labels": {
             "official": "Indianapolis",
             "driver": "SZ6"
-          }
+          },
+          "id": "sz6",
+          "start": 0.571524,
+          "end": 0.744205,
+          "entry_ref": "A8-1",
+          "warning_start": 0.546048,
+          "exit_ref": "SCLB"
         },
         {
-          "id": "sz7",
           "label": "SZ7",
-          "start": 0.71,
-          "end": 0.78,
-          "entry_ref": "SCLB",
-          "exit_ref": "PORIN",
           "labels": {
             "official": "Arnage",
             "driver": "SZ7"
-          }
+          },
+          "id": "sz7",
+          "start": 0.744205,
+          "end": 0.833681,
+          "entry_ref": "SCLB",
+          "warning_start": 0.727927,
+          "exit_ref": "PORIN"
         },
         {
-          "id": "sz8",
           "label": "SZ8",
-          "start": 0.78,
-          "end": 0.93,
-          "entry_ref": "PORIN",
-          "exit_ref": "POROUT",
           "labels": {
             "official": "Porsche Curves",
             "driver": "SZ8"
-          }
+          },
+          "id": "sz8",
+          "start": 0.833681,
+          "end": 0.909374,
+          "entry_ref": "PORIN",
+          "warning_start": 0.800592,
+          "exit_ref": "POROUT"
         },
         {
-          "id": "sz9",
           "label": "SZ9",
-          "start": 0.93,
-          "end": 1.0,
-          "entry_ref": "POROUT",
-          "exit_ref": "FL",
           "labels": {
             "official": "Ford Chicanes",
             "driver": "SZ9"
+          },
+          "id": "sz9",
+          "start": 0.909374,
+          "end": 0.991528,
+          "entry_ref": "POROUT",
+          "warning_start": 0.876704,
+          "exit_ref": "FL"
+        },
+        {
+          "label": "SZ1",
+          "labels": {
+            "official": "Dunlop",
+            "driver": "SZ1"
+          },
+          "id": "sz1_before_origin",
+          "start": 0.991528,
+          "end": 1.0,
+          "entry_ref": "FL",
+          "warning_start": 0.959348
+        }
+      ],
+      "provenance": {
+        "source": "2026 24 Hours of Le Mans supplementary regulations (Art. 14.9, Appendix 11) and Al Kamel circuit map V3-2026 for the zones and posts; positions read from IGN BD ORTHO",
+        "url": "https://files.alkamelcloud.com/wec/results/15_2026/03_LE%20MANS/00_Event%20Info/Circuit%20Map%20v3.pdf",
+        "regulations_url": "https://www.endurance-info.com/sites/default/files/2026-01/R%C3%A8glement%20sportif%20Le%20Mans%202026.pdf",
+        "imagery": "IGN BD ORTHO 2022 (MP4: 2016), Licence Ouverte Etalab 2.0",
+        "boundaries": {
+          "FL": {
+            "marshal_post": "MP1",
+            "location": [
+              0.2075208,
+              47.949873
+            ],
+            "accuracy_m": 2,
+            "basis": "the painted finish line"
+          },
+          "Z4": {
+            "marshal_post": "MP4",
+            "location": [
+              0.212438,
+              47.9577772
+            ],
+            "accuracy_m": 6,
+            "basis": "painted mark at the Dunlop footbridge, visible beside it in the 2016 imagery only"
+          },
+          "IP1": {
+            "marshal_post": "MP6",
+            "location": [
+              0.2212249,
+              47.9618485
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks"
+          },
+          "Z12": {
+            "marshal_post": "MP12",
+            "location": [
+              0.2341822,
+              47.94319
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks"
+          },
+          "A7-1": {
+            "marshal_post": "MP17",
+            "location": [
+              0.2425935,
+              47.9256759
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks"
+          },
+          "A8-1": {
+            "marshal_post": "MP21",
+            "location": [
+              0.2412021,
+              47.9137838
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks"
+          },
+          "SCLB": {
+            "marshal_post": "MP27",
+            "location": [
+              0.2152331,
+              47.9222602
+            ],
+            "accuracy_m": 5,
+            "basis": "painted safety car line B"
+          },
+          "PORIN": {
+            "marshal_post": "MP30",
+            "location": [
+              0.2090713,
+              47.9323011
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks"
+          },
+          "POROUT": {
+            "marshal_post": "MP33",
+            "location": [
+              0.2105388,
+              47.9403743
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks"
+          },
+          "MP35": {
+            "marshal_post": "MP35",
+            "location": [
+              0.2090224,
+              47.9463551
+            ],
+            "accuracy_m": 60,
+            "basis": "read off the 2024 and 2026 maps, which differ by 43 m; no painted mark here"
+          },
+          "MP3": {
+            "marshal_post": "MP3",
+            "location": [
+              0.2102521,
+              47.95617
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks; a second pair is 50 m earlier, 40 m from both maps"
+          },
+          "MP5": {
+            "marshal_post": "MP5",
+            "location": [
+              0.2164175,
+              47.9593143
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks"
+          },
+          "MP11": {
+            "marshal_post": "MP11",
+            "location": [
+              0.233091,
+              47.9453809
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks"
+          },
+          "MP16": {
+            "marshal_post": "MP16",
+            "location": [
+              0.2412331,
+              47.9284815
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks, 30 m after the maps' tick"
+          },
+          "MP20": {
+            "marshal_post": "MP20",
+            "location": [
+              0.2438942,
+              47.9150463
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks"
+          },
+          "MP26": {
+            "marshal_post": "MP26",
+            "location": [
+              0.2171944,
+              47.9218342
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks, 26 m after the maps' tick"
+          },
+          "MP29": {
+            "marshal_post": "MP29",
+            "location": [
+              0.2120534,
+              47.9287908
+            ],
+            "accuracy_m": 5,
+            "basis": "painted marks"
+          },
+          "MP32": {
+            "marshal_post": "MP32",
+            "location": [
+              0.2099012,
+              47.9369454
+            ],
+            "accuracy_m": 5,
+            "basis": "painted mark"
           }
         }
-      ]
+      }
     }
   ]
 }
