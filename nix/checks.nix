@@ -106,6 +106,47 @@ in
       ''
         python scripts/verify.py
       '';
+
+  # Context sidecars must rebuild byte-identically from the committed raw sources (offline).
+  context-deterministic =
+    check "context-deterministic"
+      [
+        (root + "/scripts")
+        (root + "/tracks")
+      ]
+      [ pythonEnv ]
+      ''
+        python scripts/build_context.py --check --all
+      '';
+
+  context-tests =
+    check "context-tests"
+      [
+        (root + "/scripts/lib")
+        (root + "/tests/context")
+      ]
+      [ pythonEnv ]
+      ''
+        python -m unittest discover -s tests/context -v
+      '';
+
+  # The release archive carries the context sidecars under context/<slug>_<layer>.geojson.
+  release-archive-context = check "release-archive-context" [ (root + "/README.md") ] [ pythonEnv ] ''
+    python - ${releaseArchive}/track-atlas.zip <<'PY'
+    import sys, zipfile
+    names = set(zipfile.ZipFile(sys.argv[1]).namelist())
+    want = [
+        "context/spa-francorchamps_terrain.geojson",
+        "context/spa-francorchamps_surroundings.geojson",
+        "context/road-atlanta_terrain.geojson",
+        "context/road-atlanta_surroundings.geojson",
+    ]
+    missing = [w for w in want if w not in names]
+    if missing:
+        raise SystemExit(f"release archive missing context sidecar(s): {missing}")
+    print("release context sidecars:", sorted(n for n in names if n.startswith("context/")))
+    PY
+  '';
 }
 // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
   browser-tests =

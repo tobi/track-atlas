@@ -390,6 +390,82 @@ class Layout(Strict):
         return self
 
 
+# --- facility context sidecars (docs/CONTEXT.md) -------------------------------
+BBox = Annotated[list[float], Field(min_length=4, max_length=4,
+                                    description="[west, south, east, north] in EPSG:4326.")]
+
+
+def _check_bbox(v: list[float]) -> list[float]:
+    w, s, e, n = v
+    if not (e > w and n > s):
+        raise ValueError(f"invalid bounds [w,s,e,n]: {v}")
+    return v
+
+
+class ContextSource(Strict):
+    """Provenance and licence of the source behind a context layer."""
+    name: str
+    product: Optional[str] = None
+    url: str
+    accessed: Optional[str] = Field(None, description="Acquisition date (ISO date) of the cached source data.")
+    version: Optional[str] = None
+    license: str
+    attribution: str
+    redistribution: str = Field(description="Why derived geometry may be redistributed, and under which terms.")
+
+
+class ContextLayer(Strict):
+    """Reference to one compact, versioned facility context sidecar (raw/<file>).
+
+    Context is for display only: never a surveyed track edge or a road grade.
+    Either layer may be absent; a track without `context` is valid."""
+    id: LayerId
+    kind: Literal["terrain_contours", "surroundings"]
+    file: str = Field(description="Path (relative to the track's raw dir) to the GeoJSON sidecar.")
+    version: int = Field(description="Sidecar schema version (currently 1).")
+    bounds: BBox = Field(description="Clip bounds of the sidecar: union of all layouts + margin_m.")
+    feature_count: int
+    feature_classes: dict[str, str] = Field(
+        description="Stable class names in this layer -> description. Clients filter on properties.class.")
+    units: dict[str, str] = {}
+    contour_interval_m: Optional[dict[str, int]] = Field(
+        None, description="Terrain contours: minor and major interval in metres.")
+    vertical_datum: Optional[str] = Field(None, description="Terrain contours: vertical datum of elevation_m.")
+    horizontal_datum: str = "WGS 84 (atlas frame, EPSG:4326)"
+    resolution_note: Optional[str] = Field(None, description="Source resolution and its limits, in words.")
+    vertical_accuracy_note: Optional[str] = None
+    coverage: str = Field(description="What is covered and what is not; no data is interpolated across gaps.")
+    overview_rule: str = Field(description="How `properties.overview` and class filtering drive overview vs detail scale.")
+    simplification_m: Optional[float] = Field(None, description="Line simplification tolerance in metres (0 = none).")
+    source: ContextSource
+
+    @field_validator("bounds")
+    @classmethod
+    def _bounds_valid(cls, v: list[float]) -> list[float]:
+        return _check_bbox(v)
+
+
+class Context(Strict):
+    """Optional facility-wide context sidecars, shared across all layouts."""
+    frame: Literal["EPSG:4326"] = "EPSG:4326"
+    margin_m: float = Field(description="Margin around the union of all layout outlines that the context is clipped to.")
+    bounds: BBox
+    layers: list[ContextLayer] = []
+
+    @field_validator("bounds")
+    @classmethod
+    def _bounds_valid(cls, v: list[float]) -> list[float]:
+        return _check_bbox(v)
+
+    @model_validator(mode="after")
+    def _unique_layers(self) -> "Context":
+        ids = [l.id for l in self.layers]
+        dupes = {x for x in ids if ids.count(x) > 1}
+        if dupes:
+            raise ValueError(f"duplicate context layer ids: {sorted(dupes)}")
+        return self
+
+
 # --- top level ---------------------------------------------------------------
 class Provenance(BaseModel):
     model_config = ConfigDict(extra="allow")
@@ -410,6 +486,8 @@ class Track(Strict):
     label_layers: dict[LayerCode, LabelLayer] = Field(
         description="Registry of label/name layers. Keys are label codes used by item.labels. 'numbered' and 'official' are mandatory; 'driver' is the usual default.")
     layouts: Annotated[list[Layout], Field(min_length=1)]
+    context: Optional[Context] = Field(
+        None, description="Optional facility-wide context sidecars (terrain contours, surroundings), shared across layouts (docs/CONTEXT.md).")
     provenance: Optional[Provenance] = None
 
     @field_validator("label_layers")

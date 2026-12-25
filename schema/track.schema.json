@@ -116,6 +116,278 @@
       "title": "BrakePoint",
       "type": "object"
     },
+    "Context": {
+      "additionalProperties": false,
+      "description": "Optional facility-wide context sidecars, shared across all layouts.",
+      "properties": {
+        "frame": {
+          "const": "EPSG:4326",
+          "default": "EPSG:4326",
+          "title": "Frame",
+          "type": "string"
+        },
+        "margin_m": {
+          "description": "Margin around the union of all layout outlines that the context is clipped to.",
+          "title": "Margin M",
+          "type": "number"
+        },
+        "bounds": {
+          "description": "[west, south, east, north] in EPSG:4326.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Bounds",
+          "type": "array"
+        },
+        "layers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ContextLayer"
+          },
+          "title": "Layers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "margin_m",
+        "bounds"
+      ],
+      "title": "Context",
+      "type": "object"
+    },
+    "ContextLayer": {
+      "additionalProperties": false,
+      "description": "Reference to one compact, versioned facility context sidecar (raw/<file>).\n\nContext is for display only: never a surveyed track edge or a road grade.\nEither layer may be absent; a track without `context` is valid.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "terrain_contours",
+            "surroundings"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "file": {
+          "description": "Path (relative to the track's raw dir) to the GeoJSON sidecar.",
+          "title": "File",
+          "type": "string"
+        },
+        "version": {
+          "description": "Sidecar schema version (currently 1).",
+          "title": "Version",
+          "type": "integer"
+        },
+        "bounds": {
+          "description": "Clip bounds of the sidecar: union of all layouts + margin_m.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Bounds",
+          "type": "array"
+        },
+        "feature_count": {
+          "title": "Feature Count",
+          "type": "integer"
+        },
+        "feature_classes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Stable class names in this layer -> description. Clients filter on properties.class.",
+          "title": "Feature Classes",
+          "type": "object"
+        },
+        "units": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Units",
+          "type": "object"
+        },
+        "contour_interval_m": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Terrain contours: minor and major interval in metres.",
+          "title": "Contour Interval M"
+        },
+        "vertical_datum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Terrain contours: vertical datum of elevation_m.",
+          "title": "Vertical Datum"
+        },
+        "horizontal_datum": {
+          "default": "WGS 84 (atlas frame, EPSG:4326)",
+          "title": "Horizontal Datum",
+          "type": "string"
+        },
+        "resolution_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source resolution and its limits, in words.",
+          "title": "Resolution Note"
+        },
+        "vertical_accuracy_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vertical Accuracy Note"
+        },
+        "coverage": {
+          "description": "What is covered and what is not; no data is interpolated across gaps.",
+          "title": "Coverage",
+          "type": "string"
+        },
+        "overview_rule": {
+          "description": "How `properties.overview` and class filtering drive overview vs detail scale.",
+          "title": "Overview Rule",
+          "type": "string"
+        },
+        "simplification_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Line simplification tolerance in metres (0 = none).",
+          "title": "Simplification M"
+        },
+        "source": {
+          "$ref": "#/$defs/ContextSource"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "file",
+        "version",
+        "bounds",
+        "feature_count",
+        "feature_classes",
+        "coverage",
+        "overview_rule",
+        "source"
+      ],
+      "title": "ContextLayer",
+      "type": "object"
+    },
+    "ContextSource": {
+      "additionalProperties": false,
+      "description": "Provenance and licence of the source behind a context layer.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "product": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "accessed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Acquisition date (ISO date) of the cached source data.",
+          "title": "Accessed"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "attribution": {
+          "title": "Attribution",
+          "type": "string"
+        },
+        "redistribution": {
+          "description": "Why derived geometry may be redistributed, and under which terms.",
+          "title": "Redistribution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "url",
+        "license",
+        "attribution",
+        "redistribution"
+      ],
+      "title": "ContextSource",
+      "type": "object"
+    },
     "Crossing": {
       "additionalProperties": false,
       "description": "A line across the track at one lap position (edge to edge).",
@@ -1834,6 +2106,18 @@
       "minItems": 1,
       "title": "Layouts",
       "type": "array"
+    },
+    "context": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Context"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional facility-wide context sidecars (terrain contours, surroundings), shared across layouts (docs/CONTEXT.md)."
     },
     "provenance": {
       "anyOf": [

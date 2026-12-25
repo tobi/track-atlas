@@ -684,6 +684,11 @@ def generate_track(slug: str) -> dict:
     # raw/surface-<layout>.json exists. Offline; see measure_surface.py.
     from lib.surface import apply_track
     track = apply_track(raw, track)
+    # Optional facility context sidecars (terrain contours, surroundings),
+    # deterministic and offline from raw/context-sources (docs/CONTEXT.md).
+    if src.get("context"):
+        from lib.context import apply_track as apply_context
+        track = apply_context(raw, track, slug, src.get("context"))
     (raw / "track.json").write_text(json.dumps(track, ensure_ascii=False, indent=2))
     print(f"[{slug}] raw/track.json written -- corners matched to OSM geometry: "
           f"{matched_total}/{corner_total}")

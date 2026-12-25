@@ -139,6 +139,15 @@ class Track:
         s.setdefault("bridge", []).append({"side": side, "from": start, "to": end, "note": note})
         return self
 
+    # -- facility context sidecars (docs/CONTEXT.md) ------------------------------------
+    def context(self, **cfg) -> "Track":
+        """Opt in to facility context sidecars, shared across layouts.
+
+        Example: t.context(margin_m=450, terrain=dict(zoom=14, interval_m=5,
+        major_interval_m=25), surroundings=dict(source="osm"))"""
+        self.src.setdefault("context", {}).update(cfg)
+        return self
+
     # -- compiled documents -------------------------------------------------------------
     def source(self) -> dict:
         return copy.deepcopy(self.src)

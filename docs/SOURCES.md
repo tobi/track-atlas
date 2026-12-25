@@ -98,6 +98,24 @@ attribution "IGN"), delivered in RGF93 / Lambert-93 (EPSG:2154).
   the registration term dominates the budget: **1.44 m CE95**. A piecewise
   registration (per-section shifts) is the way under 1 m.
 
+## Facility context layers (docs/CONTEXT.md)
+
+Display-only context sidecars, separate from the surveyed track geometry:
+
+- **Terrain contours** — Mapzen Terrain Tiles (Terrarium PNG, zoom 14) on AWS
+  Open Data (`elevation-tiles-prod`); each tile's
+  `x-amz-meta-x-imagery-sources` header names the contributing DEM. Pilots:
+  Spa-Francorchamps from **EU-DEM v1.1** (Copernicus; ~25–30 m DSM, ETRS89,
+  EVRS2000, poor vertical accuracy ~RMSE 7 m, canopy/roofs included) and Road
+  Atlanta from **USGS 3DEP / NED** (public domain; 1/3 arc-second ≈10 m
+  bare-earth DEM + local NED project tile, NAVD88). Open data with the
+  attribution lines recorded in each layer; derived contours are not OSM
+  ODbL.
+- **Surroundings** — **OpenStreetMap** ways (API 0.6 map extract, ODbL 1.0,
+  attribution © OpenStreetMap contributors, share-alike). Mapped only; OSM
+  relations/multipolygons are not assembled; active-lap raceway ways are
+  suppressed so the track is not duplicated as a road.
+
 ## Outside the US and France
 
 Desk research only: nothing here has been fetched or tested by the pipeline,

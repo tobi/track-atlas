@@ -135,6 +135,28 @@ corner-name→coordinate join is solved at the source. This is the backbone of
 - `surface.unnamed_corners` lists tight curvature peaks no atlas corner claimed:
   usually a missing or mis-numbered corner.
 
+### Facility context: terrain contours & surroundings (display only)
+- Full contract, sources, licences and rollout: [docs/CONTEXT.md](docs/CONTEXT.md).
+- Opt in per facility with `t.context(margin_m=450, terrain=dict(zoom=14,
+  interval_m=5, major_interval_m=25), surroundings=dict(source="osm"))` in
+  `track.py`; either `terrain` or `surroundings` may be omitted.
+- Network acquisition is separate from generation: `uv run python
+  scripts/import_context.py <slug>` fetches Terrarium DEM tiles + an OSM API
+  0.6 extract into `tracks/<slug>/raw/context-sources/` (committed). Then
+  `generate.py <slug>` (offline, deterministic) writes
+  `raw/context/<id>.geojson` and the `context` block of `raw/track.json`;
+  `scripts/build_context.py --check --all` verifies byte-identical rebuilds.
+- Context is never a surveyed track edge, road grade, lap-timing input or
+  surface input. Do not edit sidecars by hand; edit the cached source or
+  config and regenerate. Never interpolate across missing elevation tiles —
+  generation refuses; no invented geometry; OSM ways only (no relation
+  multipolygons).
+- `surroundings` is OSM-derived ODbL (share-alike, attribution); the terrain
+  layer is separate open elevation data (attribution, not ODbL). Keep the
+  licence/attribution fields in metadata intact.
+- Preview with the active track overlaid: `uv run python
+  scripts/preview_context.py <slug> --out /tmp/oma-context-previews`.
+
 ### Lovely-Sim-Racing/lovely-track-data
 - Manifest: `https://raw.githubusercontent.com/Lovely-Sim-Racing/lovely-track-data/main/data/manifest.json`
 - Per track: `.../main/data/{simId}/{trackId}.json` (the manifest gives the `path`).

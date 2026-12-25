@@ -154,6 +154,9 @@ track-atlas/
 │   ├── build_index.py / build_jsonl.py  # global: tracks/index.json + tracks.jsonl
 │   ├── verify.py                # validates against the models + geometry/render checks (CI gate)
 │   ├── suggest_phases.py        # global: preview/tune corner phases (phases live in track.json)
+│   ├── import_context.py        # network: fetch terrain tiles + OSM surroundings extract (docs/CONTEXT.md)
+│   ├── build_context.py         # offline deterministic context sidecars (--check in CI)
+│   ├── preview_context.py       # SVG/PNG previews with the active track overlaid
 │   ├── quality.py               # global: quality ledger -> quality.json + worst-first gap report
 │   └── lib/                     # models (pydantic SoT), naming, phases, lovely, osm, sources, config
 ├── site/                        # GitHub Pages static browser (lit components; data from build_site.py)
@@ -168,6 +171,8 @@ track-atlas/
             ├── osm.json, osm-relation.json, lovely-*.json  # source downloads
             ├── track.json       # clean metadata (validates against the models; corner phases included)
             ├── layers/<id>.geojson      # outline + corners + start/finish + pit
+            ├── context/<id>.geojson     # optional facility context sidecars (terrain, surroundings; docs/CONTEXT.md)
+            ├── context-sources/         # cached context sources: terrain tiles + OSM extract
             └── render/<slug>.svg + .png # poster (embedded in the track README)
 ```
 
@@ -210,6 +215,7 @@ coordinates are GeoJSON axis order: `[longitude, latitude]`, WGS84.
 | `external_ids` | object | | Crosswalk to other datasets (`{"imsa_data": "le-mans"}`) |
 | `label_layers` | object | ✓ | Registry of label/name layers `{code: {label, description?}}`. `numbered` + `official` mandatory; `driver` is the usual default. Clients enumerate these to offer a label layer to display |
 | `layouts` | layout[] | ✓ | One entry per configuration (GP / 24h / national / moto…) |
+| `context` | object | | Optional facility-wide context sidecars, shared across layouts: `{frame, margin_m, bounds, layers[]}`; each layer references a versioned GeoJSON sidecar (`context/terrain.geojson`, `context/surroundings.geojson`) with stable feature classes, bounds, units and source/licence metadata. Display context only; either layer may be absent. See [docs/CONTEXT.md](docs/CONTEXT.md) |
 | `provenance` | object | | `generated_at`, `sources[]` (name/url/license/provides), `corner_match` |
 
 ### Layout
@@ -278,6 +284,40 @@ on its inside edge. The same crossings appear in `track.json` on the items
 (source, accuracy in metres, measured or bridged, date). Lap fractions stay on
 the centerline basis. The full spec, the measurement algorithm and what the
 accuracy figures mean are in **[docs/GEOMETRY.md](docs/GEOMETRY.md)**.
+
+## Facility context sidecars (terrain contours & surroundings)
+
+Optional, display-only context behind the racing line: two independently
+optional vector layers per facility, shared across layouts, as compact
+versioned GeoJSON sidecars (`schema: track-atlas.context.layer.v1`) under
+`tracks/<slug>/raw/context/` and referenced from the optional `context` block
+of `track.json` / `tracks.jsonl`:
+
+- **`terrain.geojson`** — real contour LineStrings (`elevation_m`,
+  `class: major|minor`, `overview`) from open elevation data (Mapzen Terrain
+  Tiles / Terrarium on AWS Open Data; contributing EU-DEM / USGS 3DEP DEMs),
+  with contour interval, resolution, vertical datum, accuracy limits, licence
+  and attribution documented per layer.
+- **`surroundings.geojson`** — mapped facility surroundings from
+  OpenStreetMap (ODbL): `pit_lane`, `service_road`, `access_road`, `path`,
+  `alternate_track`, `barrier`, `building`, `grandstand`, `runoff`, `parking`,
+  clipped to the union of all layouts + `margin_m` and filtered with
+  `properties.overview` for whole-lap vs corner-scale drawing.
+
+No invented geometry; no interpolation across missing source coverage; never a
+surveyed track edge or road grade. Network acquisition
+(`scripts/import_context.py`, cached under `raw/context-sources/`) is separate
+from deterministic offline generation (`scripts/build_context.py`, also called
+by `generate.py`); `verify.py` checks schema, bounds, geometry, alignment and
+active-track deduplication, and `build_context.py --check --all` checks
+byte-identical regeneration. The release archive carries the sidecars as
+`context/<slug>_<layer>.geojson`. Full contract, sources, licences (including
+ODbL separation), rollout and a consumption example: [docs/CONTEXT.md](docs/CONTEXT.md).
+
+```sh
+uv run python scripts/import_context.py spa-francorchamps road-atlanta   # network
+uv run python scripts/preview_context.py spa-francorchamps road-atlanta --out /tmp/oma-context-previews
+```
 
 ## layers/<id>.geojson spec
 

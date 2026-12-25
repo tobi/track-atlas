@@ -1,0 +1,38 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    -83.823707,
+    34.132105,
+    -83.805395,
+    34.154846
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 4377,
+      "y": 6536,
+      "file": "4377_6536.png",
+      "bytes": 103957,
+      "sha256": "65ab9f6b3bb8faa83b10857c79a347d7c6f24d4aa252f496d10b9fd0ecd252da",
+      "imagery_sources": "ned/ned19_n34x25_w084x00_ga_lanierlake_2010.tif",
+      "last_modified": "Sun, 12 Nov 2017 17:44:02 GMT"
+    },
+    {
+      "x": 4377,
+      "y": 6537,
+      "file": "4377_6537.png",
+      "bytes": 104187,
+      "sha256": "1fc72ad4b1c25252b6228976efcf7e9d63fd43cf626696a44f97e0f1f659f501",
+      "imagery_sources": "ned/ned19_n34x25_w084x00_ga_lanierlake_2010.tif, ned13/imgn35w084_13.tif",
+      "last_modified": "Sun, 12 Nov 2017 17:44:02 GMT"
+    }
+  ],
+  "missing": []
+}

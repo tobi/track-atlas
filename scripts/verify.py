@@ -20,6 +20,7 @@ from lib.config import TRACKS, slugs as all_slugs, track_json_path  # noqa: E402
 from lib.osm import haversine, arc_lengths  # noqa: E402
 from lib.models import Track  # noqa: E402
 from lib.surface_checks import check_layout as check_surface  # noqa: E402
+from lib.context import check_context  # noqa: E402
 from layer_tools.curvature_apexes import compute_layers as compute_curvature_layers  # noqa: E402
 from pydantic import ValidationError  # noqa: E402
 
@@ -391,6 +392,10 @@ def verify_track(slug: str) -> Report:
             r.warn(f"{pre} surface: {m}")
         for m in s_infos:
             r.info(f"{pre} surface: {m}")
+
+    # Facility context sidecars (terrain contours, surroundings): optional;
+    # when present they must be valid, bounded and aligned (docs/CONTEXT.md).
+    check_context(tj_f.parent, track, r.errors, r.warnings, r.infos)
 
     svg = tdir / "raw" / "render" / f"{slug}.svg"
     png = tdir / "raw" / "render" / f"{slug}.png"

@@ -81,3 +81,10 @@ lap.summary(
     "The code 'Esses' makes the numbered layer 'Turn Esses': Lovely gives that corner no number and the next left is Turn 5. "
     "Remaining warnings are the low edge visibility (75% left, 78% right) and the lidar reference accuracy, intrinsic to the NAIP/GA lidar sources."
 )
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

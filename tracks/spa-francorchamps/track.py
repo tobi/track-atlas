@@ -50,3 +50,10 @@ lap.corner(17, driver="Blanchimont", official="Blanchimont", complex="Blanchimon
 lap.corner(18, driver="Blanchimont", official="Blanchimont", complex="Blanchimont", direction="left", scale=5)
 lap.corner(19, driver="Bus Stop Chicane", official="Chicane", complex="Bus Stop", direction="right", scale=1)
 lap.corner(20, driver="Bus Stop Chicane", official="Chicane", complex="Bus Stop", direction="left", scale=1)
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

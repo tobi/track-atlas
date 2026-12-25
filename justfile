@@ -25,6 +25,8 @@ check: deps
 test: deps
     bun run test:sim
     uv run python scripts/verify.py
+    uv run python -m unittest discover -s tests/context
+    uv run python scripts/build_context.py --check --all
     bun run test:browser
 
 # Everything to run before pushing.
