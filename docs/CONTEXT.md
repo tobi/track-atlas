@@ -12,7 +12,7 @@ anything a racing-line model uses. Two layers, each independently optional:
 | layer | kind | content |
 |---|---|---|
 | `terrain` | `terrain_contours` | real contour LineStrings from open elevation data: `elevation_m`, `class` major/minor, documented interval and vertical datum |
-| `surroundings` | `surroundings` | mapped facility surroundings from OpenStreetMap: pit/service/access roads, paths, alternate tarmac, barriers, buildings, grandstands, runoff, parking |
+| `surroundings` | `surroundings` | mapped facility surroundings from OpenStreetMap: pit/service/access roads, paths, alternate tarmac, barriers, kerbs, buildings, grandstands, runoff, parking |
 
 A track without a `context` block is valid, and a context may carry either
 layer or neither. There is no styling in the data.
@@ -105,7 +105,8 @@ members:
 | surroundings | `access_road` | LineString | `highway=motorway…residential` public/venue access road |
 | surroundings | `path` | LineString | `track`, `path`, `footway`, `steps`, `cycleway`, `pedestrian`, `bridleway` |
 | surroundings | `alternate_track` | LineString | other mapped `highway=raceway` (kart track, alternate layout) not on the active layouts |
-| surroundings | `barrier` | LineString | wall, fence, hedge, guard rail, retaining wall, kerb, gate (`subtype`) |
+| surroundings | `barrier` | LineString | wall, fence, hedge, guard rail, retaining wall, gate (`subtype`); never kerbs |
+| surroundings | `kerb` | LineString | mapped OSM `barrier=kerb`; detail-only, never a barrier (`overview: false`) |
 | surroundings | `building` | Polygon | mapped building footprint (`subtype` = OSM `building`, `name`, `area_m2`) |
 | surroundings | `grandstand` | Polygon | `building=grandstand`, `leisure=bleachers/stadium` or `amenity=grandstand` |
 | surroundings | `runoff` | Polygon | mapped `natural=sand|shingle` area within 80 m of the active lap (`subtype`) |
@@ -116,6 +117,9 @@ members:
   - surroundings: `overview = true` for `access_road`, `pit_lane`,
     `alternate_track`, `grandstand`, and `building` with `area_m2 >= 800`; all
     other surrounding features are corner-scale detail (`overview = false`).
+    Kerbs are their own stable class `kerb` (not `barrier`), always
+    `overview = false`: they sit on the racing line at corner scale and must
+    not read as barriers at lap scale.
 
   Consumers draw `overview === true` at whole-lap scale, everything at corner
   scale, or filter by `class`. Exact rules are repeated in each layer's

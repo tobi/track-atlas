@@ -22,7 +22,7 @@ COLORS = {
     "contour_major": "#8b9bb0", "contour_minor": "#566373",
     "access_road": "#8fa0b3", "service_road": "#7b8797", "path": "#5c6877",
     "pit_lane": "#c084fc", "alternate_track": "#6b7280",
-    "barrier": "#64748b", "building": "#4b5a6b", "grandstand": "#7c8ea3",
+    "barrier": "#64748b", "kerb": "#3f4a5a", "building": "#4b5a6b", "grandstand": "#7c8ea3",
     "runoff": "#6b614f", "parking": "#4e5d6e",
     "track": "#f1f5f9", "track_shadow": "#0b1016", "corner": "#ffd84d",
     "text": "#94a3b8", "dim": "#556171",
@@ -103,10 +103,12 @@ def render_view(track: dict, lo: dict, terrain: dict | None, surroundings: dict 
                     if not any(in_box(lon, lat) for lon, lat in coords):
                         continue
                     sw = {"access_road": 1.7, "pit_lane": 1.8, "alternate_track": 1.3,
-                          "service_road": 1.1, "path": 0.9, "barrier": 0.8}.get(cls, 1.0)
+                          "service_road": 1.1, "path": 0.9, "barrier": 0.8,
+                          "kerb": 0.6}.get(cls, 1.0)
                     dash = ' stroke-dasharray="4 3"' if cls in ("alternate_track", "barrier") else ""
+                    op = 0.45 if cls == "kerb" else 0.85
                     parts.append(f'<path d="{_to_path(coords, tx, ty)}" fill="none" stroke="{color}" '
-                                 f'stroke-width="{sw}" stroke-opacity="0.85"{dash} stroke-linecap="round"/>')
+                                 f'stroke-width="{sw}" stroke-opacity="{op}"{dash} stroke-linecap="round"/>')
     # active track overlay
     gj = json.loads((ROOT / "tracks" / track["slug"] / "raw" / lo["geometry"]["centerline"]).read_text())
     outline = next(f for f in gj["features"] if f.get("properties", {}).get("role") == "outline")
@@ -122,7 +124,7 @@ def render_view(track: dict, lo: dict, terrain: dict | None, surroundings: dict 
         if not loc or not in_box(loc[0], loc[1]):
             continue
         cx, cy = tx(loc[0]), ty(loc[1])
-        label = c.get("code") or str(c.get("number", ""))
+        label = str(c.get("number") or c.get("code") or "")
         parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{3.2 if overview else 4}" '
                      f'fill="{COLORS["corner"]}" stroke="{COLORS["bg"]}" stroke-width="1"/>')
         if not overview:
@@ -196,11 +198,13 @@ def preview_track(slug: str, out_dir: Path, width: int = 1400) -> list[Path]:
             dlat = radius_m / 111320.0
             dw, ds, de, dn = loc[0] - dlon, loc[1] - dlat, loc[0] + dlon, loc[1] + dlat
             detail_dir = [dw, ds, de, dn]
+            num = str(c.get("number") or c.get("code") or "")
+            label = f"T{num}" + (f" {cname}" if cname else "")
             detail_svg = render_view(
                 track, lo, terrain, surroundings, [dw, ds, de, dn], overview=False, width=width,
-                title=f"{track['name']} · T{c.get('code')} {cname or ''} · corner-scale context preview",
+                title=f"{track['name']} · {label} · corner-scale context preview",
                 subtitle=(f"all contours (minor {minor_i} m / major {major_i} m) + all mapped surroundings (service roads, "
-                          "paths, barriers, runoff, small buildings) · track outline overlaid · display context only"))
+                          "paths, barriers, kerbs, runoff, small buildings) · track outline overlaid · display context only"))
             out_detail = out_dir / f"{slug}-detail.svg"
             out_detail.write_text(detail_svg)
             paths.append(out_detail)

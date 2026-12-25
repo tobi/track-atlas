@@ -86,7 +86,7 @@ def _write_layout(raw: Path, layout_id: str, bounds: list[float]) -> None:
 
 
 def _write_synthetic_osm(raw: Path, bounds: list[float]) -> None:
-    """OSM extract: one active-lap raceway way, one pit lane, one service road, one building."""
+    """OSM extract: active-lap raceway, pit lane, service road, building and a kerb."""
     w, s, e, n = bounds
     cx, cy = (w + e) / 2, (s + n) / 2
     dx, dy = (e - w) * 0.15, (n - s) * 0.15
@@ -103,6 +103,7 @@ def _write_synthetic_osm(raw: Path, bounds: list[float]) -> None:
             {"id": "2", "tags": {"highway": "raceway", "name": "Pit Lane"}, "coords": [[cx, cy - dy * 0.2], [cx, cy - dy * 0.1]]},
             {"id": "3", "tags": {"highway": "service"}, "coords": [[cx + dx * 0.5, cy], [cx + dx * 0.8, cy]]},
             {"id": "4", "tags": {"building": "yes"}, "coords": bld},
+            {"id": "5", "tags": {"barrier": "kerb"}, "coords": [[cx + dx * 0.2, cy], [cx + dx * 0.4, cy]]},
         ],
     }
     out = raw / "context-sources"
@@ -159,7 +160,13 @@ class ContextBuilderTests(unittest.TestCase):
             classes = {f["properties"]["class"] for f in sur["features"]}
             self.assertIn("pit_lane", classes)
             self.assertIn("building", classes)
+            self.assertIn("kerb", classes)
+            self.assertNotIn("barrier", classes)  # barrier=kerb must not be exported as a barrier
             self.assertNotIn("alternate_track", classes)  # the active-lap raceway way is suppressed
+            kerbs = [f for f in sur["features"] if f["properties"]["class"] == "kerb"]
+            self.assertEqual(len(kerbs), 1)
+            self.assertEqual(kerbs[0]["properties"]["subtype"], "kerb")
+            self.assertIs(kerbs[0]["properties"]["overview"], False)  # detail-only
             # check_context passes
             track = {"slug": "test",
                      "layouts": [{"id": "gp", "geometry": {"centerline": "layers/gp.geojson"}}],

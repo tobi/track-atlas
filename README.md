@@ -300,7 +300,7 @@ of `track.json` / `tracks.jsonl`:
   and attribution documented per layer.
 - **`surroundings.geojson`** — mapped facility surroundings from
   OpenStreetMap (ODbL): `pit_lane`, `service_road`, `access_road`, `path`,
-  `alternate_track`, `barrier`, `building`, `grandstand`, `runoff`, `parking`,
+  `alternate_track`, `barrier`, `kerb`, `building`, `grandstand`, `runoff`, `parking`,
   clipped to the union of all layouts + `margin_m` and filtered with
   `properties.overview` for whole-lap vs corner-scale drawing.
 

@@ -4024,7 +4024,7 @@
     "imsa_data": "road-atlanta"
   },
   "provenance": {
-    "generated_at": "2026-12-25T01:50:59.422274+00:00",
+    "generated_at": "2026-12-25T01:59:12.347206+00:00",
     "sources": [
       {
         "name": "Lovely-Sim-Racing/lovely-track-data",
@@ -4137,7 +4137,8 @@
           "access_road": "Public or venue access road, highway=motorway..residential (LineString).",
           "path": "Mapped track, path, footway, steps or cycleway (LineString).",
           "alternate_track": "Other mapped raceway (kart track, alternate layout) not part of the active layouts (LineString).",
-          "barrier": "Mapped wall, fence, hedge, guard rail, kerb, gate or retaining wall (LineString).",
+          "barrier": "Mapped wall, fence, hedge, guard rail, gate or retaining wall (LineString).",
+          "kerb": "Mapped kerb (barrier=kerb); detail-only, never a barrier (LineString; properties.overview = false).",
           "building": "Mapped building footprint (Polygon); properties.subtype = OSM building value.",
           "grandstand": "Mapped grandstand or bleachers footprint (Polygon).",
           "runoff": "Mapped sand/gravel area within 80 m of the active lap (Polygon); runoff only where mapped.",
@@ -4148,7 +4149,7 @@
           "coordinates": "degrees [lon, lat] (EPSG:4326)"
         },
         "coverage": "OpenStreetMap ways intersecting the bounds, clipped to bounds; relations/multipolygons are not assembled; features exist only where mapped in OSM; no invented geometry and no gaps filled. Active-lap raceway duplication suppressed (4 active way(s) skipped).",
-        "overview_rule": "overview=true for access_road, pit_lane, alternate_track, grandstand and buildings with area_m2 >= 800; everything else is corner-scale detail (overview=false).",
+        "overview_rule": "overview=true for access_road, pit_lane, alternate_track, grandstand and buildings with area_m2 >= 800; everything else (including class kerb) is corner-scale detail (overview=false).",
         "source": {
           "name": "OpenStreetMap",
           "product": "OSM ways from the OpenStreetMap API 0.6 map call over the bounds rectangle",

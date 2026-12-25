@@ -44,7 +44,8 @@ SURROUNDINGS_CLASSES = {
     "access_road": "Public or venue access road, highway=motorway..residential (LineString).",
     "path": "Mapped track, path, footway, steps or cycleway (LineString).",
     "alternate_track": "Other mapped raceway (kart track, alternate layout) not part of the active layouts (LineString).",
-    "barrier": "Mapped wall, fence, hedge, guard rail, kerb, gate or retaining wall (LineString).",
+    "barrier": "Mapped wall, fence, hedge, guard rail, gate or retaining wall (LineString).",
+    "kerb": "Mapped kerb (barrier=kerb); detail-only, never a barrier (LineString; properties.overview = false).",
     "building": "Mapped building footprint (Polygon); properties.subtype = OSM building value.",
     "grandstand": "Mapped grandstand or bleachers footprint (Polygon).",
     "runoff": "Mapped sand/gravel area within 80 m of the active lap (Polygon); runoff only where mapped.",
@@ -57,7 +58,8 @@ TERRAIN_CLASSES = {
 
 ACCESS_HIGHWAYS = {"motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential"}
 PATH_HIGHWAYS = {"track", "path", "footway", "steps", "cycleway", "pedestrian", "bridleway"}
-BARRIER_TYPES = {"wall", "fence", "hedge", "guard_rail", "retaining_wall", "kerb", "gate"}
+BARRIER_TYPES = {"wall", "fence", "hedge", "guard_rail", "retaining_wall", "gate"}
+KERB_TYPES = {"kerb"}
 PIT_RE = re.compile(r"(pit\s*lane|pitlane|pit\s*exit|pit\s*entry|support\s*pit|pit\s*box|"
                     r"voie des stands|sortie des stands|stands exit|pit\s*road)", re.I)
 
@@ -534,6 +536,9 @@ def _surroundings_layer(raw: Path, slug: str, cfg: dict, bounds: list[float], la
         elif tags.get("amenity") == "parking":
             cls = "parking"
             geom_kind = "polygon"
+        elif tags.get("barrier") in KERB_TYPES:
+            cls = "kerb"
+            subtype = tags.get("barrier")
         elif tags.get("barrier") in BARRIER_TYPES:
             cls = "barrier"
             subtype = tags.get("barrier")
@@ -639,8 +644,8 @@ def _surroundings_layer(raw: Path, slug: str, cfg: dict, bounds: list[float], la
                      "assembled; features exist only where mapped in OSM; no invented geometry and no gaps filled. "
                      f"Active-lap raceway duplication suppressed ({skipped.get('active_track', 0)} active way(s) skipped)."),
         "overview_rule": ("overview=true for access_road, pit_lane, alternate_track, grandstand and buildings with "
-                          f"area_m2 >= {OVERVIEW_BUILDING_AREA_M2:g}; everything else is corner-scale detail "
-                          "(overview=false)."),
+                          f"area_m2 >= {OVERVIEW_BUILDING_AREA_M2:g}; everything else (including class kerb) is "
+                          "corner-scale detail (overview=false)."),
         "simplification_m": simplify_m,
         "source": {
             "name": "OpenStreetMap",
@@ -883,6 +888,13 @@ def check_context(raw: Path, track: dict, errs: list[str], warns: list[str], inf
             if lid == "surroundings":
                 if gtype not in ("LineString", "Polygon"):
                     errs.append(f"context[{lid}]: feature {k} unsupported geometry {gtype}")
+                if cls == "barrier" and props.get("subtype") == "kerb":
+                    errs.append(f"context[{lid}]: feature {k} OSM barrier=kerb must use class kerb, not barrier")
+                if cls == "kerb":
+                    if gtype != "LineString":
+                        errs.append(f"context[{lid}]: feature {k} kerb must be a LineString")
+                    if props.get("overview") is not False:
+                        errs.append(f"context[{lid}]: feature {k} kerb must be detail-only (overview=false)")
                 if cls in ("pit_lane", "service_road", "access_road", "path", "alternate_track"):
                     ln = LineString([proj.xy(lon, lat) for lon, lat in coords])
                     pts = list(ln.coords)
