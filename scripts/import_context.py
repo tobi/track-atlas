@@ -140,26 +140,44 @@ def _way_interesting(tags: dict) -> bool:
     return False
 
 
+def _osm_map(bounds: list[float], depth: int = 0):
+    """Yield OSM map responses covering bounds, splitting when the API refuses the size.
+
+    The map call rejects more than 50,000 nodes (dense city circuits) with HTTP 400.
+    """
+    w, s, e, n = bounds
+    q = urllib.parse.urlencode({"bbox": f"{w:.7f},{s:.7f},{e:.7f},{n:.7f}"})
+    try:
+        body, _headers = _fetch(f"{OSM_API}?{q}", timeout=180)
+    except urllib.error.HTTPError as err:
+        if err.code != 400 or depth >= 4:
+            raise
+        mx, my = (w + e) / 2, (s + n) / 2
+        for quad in ([w, s, mx, my], [mx, s, e, my], [w, my, mx, n], [mx, my, e, n]):
+            yield from _osm_map(quad, depth + 1)
+        return
+    yield ET.fromstring(body)
+
+
 def import_surroundings(raw: Path, slug: str, bounds: list[float]) -> None:
     w, s, e, n = bounds
     if (e - w) * (n - s) > 0.25:
         raise ValueError(f"OSM API bbox too large ({e - w:.3f} x {n - s:.3f} deg); narrow margin_m")
-    q = urllib.parse.urlencode({"bbox": f"{w},{s},{e},{n}"})
-    url = f"{OSM_API}?{q}"
-    body, _headers = _fetch(url, timeout=180)
-    root = ET.fromstring(body)
+    url = f"{OSM_API}?" + urllib.parse.urlencode({"bbox": f"{w},{s},{e},{n}"})
     nodes: dict[str, tuple[float, float]] = {}
+    elements: dict[str, ET.Element] = {}
     max_ts = ""
-    for el in root.findall("node"):
-        lat, lon = el.get("lat"), el.get("lon")
-        if lat is None or lon is None:
-            continue
-        nodes[el.get("id")] = (float(lon), float(lat))
-        ts = el.get("timestamp") or ""
-        if ts > max_ts:
-            max_ts = ts
+    for root in _osm_map(bounds):
+        for el in root.findall("node"):
+            lat, lon = el.get("lat"), el.get("lon")
+            if lat is None or lon is None:
+                continue
+            nodes[el.get("id")] = (float(lon), float(lat))
+            max_ts = max(max_ts, el.get("timestamp") or "")
+        for el in root.findall("way"):
+            elements[el.get("id")] = el
     ways: list[dict] = []
-    for el in root.findall("way"):
+    for el in elements.values():
         tags = {t.get("k"): t.get("v") for t in el.findall("tag") if t.get("k") is not None}
         if not _way_interesting(tags):
             continue

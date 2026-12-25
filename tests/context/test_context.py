@@ -188,6 +188,30 @@ class ContextBuilderTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 ctxlib.build_context(slug="test", raw=raw, layouts=["gp"], cfg=cfg, write=False, check=True)
 
+    def test_street_circuit_road_not_duplicated(self):
+        with tempfile.TemporaryDirectory() as td:
+            raw = Path(td) / "raw"
+            bounds = [5.0, 50.0, 5.02, 50.02]
+            _write_layout(raw, "gp", bounds)
+            _write_synthetic_osm(raw, bounds)
+            src = raw / "context-sources" / "osm-surroundings.json"
+            doc = json.loads(src.read_text())
+            cx, cy, dx, dy = 5.01, 50.01, 0.003, 0.003
+            doc["ways"] += [
+                # a public street the lap runs along, continuing past the corner
+                {"id": "6", "tags": {"highway": "primary"}, "coords": [[cx - dx, cy - dy], [cx + dx * 1.8, cy - dy]]},
+                # a road that only crosses the lap stays whole
+                {"id": "7", "tags": {"highway": "residential"}, "coords": [[cx, cy + dy * 0.8], [cx, cy + dy * 1.2]]},
+            ]
+            src.write_text(json.dumps(doc))
+            cfg = {"margin_m": 100, "surroundings": dict(source="osm", simplify_m=0)}
+            ctxlib.build_context(slug="test", raw=raw, layouts=["gp"], cfg=cfg, write=True)
+            sur = json.loads((raw / "context" / "surroundings.geojson").read_text())
+            roads = {f["properties"]["osm_id"]: f["geometry"]["coordinates"]
+                     for f in sur["features"] if f["properties"]["class"] == "access_road"}
+            self.assertGreater(min(lon for lon, _ in roads[6]), cx + dx)  # only the part off the lap
+            self.assertEqual(len(roads[7]), 2)
+
     def test_missing_tile_refused(self):
         with tempfile.TemporaryDirectory() as td:
             raw = Path(td) / "raw"

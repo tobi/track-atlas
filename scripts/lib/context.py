@@ -24,6 +24,7 @@ from typing import Any
 
 import numpy as np
 from shapely.geometry import LineString, MultiLineString, MultiPolygon, Point, Polygon, box
+from shapely.ops import unary_union
 from shapely.ops import transform as shp_transform
 
 LAYER_SCHEMA = "track-atlas.context.layer.v1"
@@ -36,6 +37,8 @@ SURROUNDINGS_DEFAULTS = dict(simplify_m=0.75)
 
 OVERVIEW_BUILDING_AREA_M2 = 800.0
 RUNOFF_NEAR_TRACK_M = 80.0
+ON_TRACK_ROAD_M = 6.0       # roads this close to a layout outline are the track itself
+ON_TRACK_ROAD_MIN_M = 30.0  # shorter shared stretches are crossings, not duplicates
 
 # Stable feature classes (do not rename; clients filter on properties.class).
 SURROUNDINGS_CLASSES = {
@@ -478,6 +481,17 @@ def _way_near_active(coords: list[list[float]], active_lines: list, proj: LocalP
     return near / max(1, len(pts)) >= 0.5
 
 
+def _drop_track_shared(geom, active_zone):
+    """Cut the stretches of a road that run along the active lap (street circuits).
+
+    A road that only crosses the track stays whole: its shared length is below
+    ON_TRACK_ROAD_MIN_M. Returns (geometry, whether anything was removed).
+    """
+    if geom.intersection(active_zone).length < ON_TRACK_ROAD_MIN_M:
+        return geom, False
+    return geom.difference(active_zone), True
+
+
 def _surroundings_layer(raw: Path, slug: str, cfg: dict, bounds: list[float], layout_ids: list[str]):
     src_doc = load_osm_source(raw)
     simplify_m = float(cfg.get("simplify_m", SURROUNDINGS_DEFAULTS["simplify_m"]))
@@ -492,6 +506,8 @@ def _surroundings_layer(raw: Path, slug: str, cfg: dict, bounds: list[float], la
     for lid in layout_ids:
         coords = _outline_coords(raw, lid)
         active_lines.append(LineString([proj.xy(lon, lat) for lon, lat in coords]))
+
+    active_zone = unary_union([a.buffer(ON_TRACK_ROAD_M) for a in active_lines])
 
     feats: list[tuple] = []
     skipped: dict[str, int] = {}
@@ -583,6 +599,10 @@ def _surroundings_layer(raw: Path, slug: str, cfg: dict, bounds: list[float], la
         if not g_xy.intersects(clip_poly):
             continue
         clipped = g_xy.intersection(clip_poly)
+        if cls in ("service_road", "access_road", "path"):
+            clipped, removed = _drop_track_shared(clipped, active_zone)
+            if removed:
+                skipped["on_track_road"] = skipped.get("on_track_road", 0) + 1
         parts = _geom_parts(clipped)
         for part_idx, part in enumerate(parts):
             if part.is_empty:
