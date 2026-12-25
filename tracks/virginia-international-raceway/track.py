@@ -189,3 +189,10 @@ lap.summary(
     "Complexes layer drops kink/high_speed corners by design, so these fast multi-apex complexes cannot be "
     "members; complex= is curated on every member and the naming is right."
 )
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

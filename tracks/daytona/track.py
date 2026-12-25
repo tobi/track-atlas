@@ -123,3 +123,10 @@ lap.unnamed(
     "artefact",
     "isolated 13 deg left lobe over 25 m on the backstretch where the measured width narrows from 19.5 to 12 m; OSM centerline straight here (R>500 m)",
 )
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

@@ -77,3 +77,10 @@ lap.corner(
     error="scale 1 slightly harsh — Netz is a tight-medium left, not a true hairpin; scale 2 fits",
 )
 lap.corner(16, driver="Panasonic", official="Panasonic Corner", direction="right", scale=1)
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

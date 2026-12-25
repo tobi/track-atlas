@@ -1,0 +1,56 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    4.5321,
+    52.380327,
+    4.559681,
+    52.395878
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd) and the contributing DEMs",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 8398,
+      "y": 5382,
+      "file": "8398_5382.png",
+      "bytes": 43351,
+      "sha256": "1b99f5e0c6cffe6a6cc09074cba66a53c07fd8158901045f302027c3d16f26d0",
+      "imagery_sources": "eudem/eudem_dem_5deg_n50e000.tif, srtm/N52E004.tif, gmted/50N000E_20101117_gmted_mea075.tif, etopo1/ETOPO1_Bed_g.tif",
+      "last_modified": "Wed, 15 Nov 2017 18:29:46 GMT"
+    },
+    {
+      "x": 8399,
+      "y": 5382,
+      "file": "8399_5382.png",
+      "bytes": 58578,
+      "sha256": "c2faa5b9e33fe570560c4722384ad925459cf32dfdd4064cb014f8b511d01dc4",
+      "imagery_sources": "eudem/eudem_dem_5deg_n50e000.tif",
+      "last_modified": "Wed, 15 Nov 2017 18:29:45 GMT"
+    },
+    {
+      "x": 8398,
+      "y": 5383,
+      "file": "8398_5383.png",
+      "bytes": 54431,
+      "sha256": "7d87b4709042210302186a684365eccded4d1f0e3946740656bdcfe6704e6158",
+      "imagery_sources": "eudem/eudem_dem_5deg_n50e000.tif, srtm/N52E004.tif, gmted/50N000E_20101117_gmted_mea075.tif, etopo1/ETOPO1_Bed_g.tif",
+      "last_modified": "Wed, 15 Nov 2017 18:29:46 GMT"
+    },
+    {
+      "x": 8399,
+      "y": 5383,
+      "file": "8399_5383.png",
+      "bytes": 50010,
+      "sha256": "f9626b585dbed80dc043c8937916cee2ffaa3100cda3eedea5c54c5a03eec327",
+      "imagery_sources": "eudem/eudem_dem_5deg_n50e000.tif",
+      "last_modified": "Wed, 15 Nov 2017 18:29:46 GMT"
+    }
+  ],
+  "missing": []
+}

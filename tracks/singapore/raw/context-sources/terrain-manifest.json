@@ -1,0 +1,56 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    103.847407,
+    1.282528,
+    103.868504,
+    1.298882
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 12918,
+      "y": 8132,
+      "file": "12918_8132.png",
+      "bytes": 96378,
+      "sha256": "6ede2c1a98fd6f6b7a41a54ab368d2ceeadeb83dcd2ce176c191be3d942ceb94",
+      "imagery_sources": "srtm/N01E103.tif, gmted/10S090E_20101117_gmted_mea075.tif",
+      "last_modified": "Sun, 19 Nov 2017 16:03:27 GMT"
+    },
+    {
+      "x": 12919,
+      "y": 8132,
+      "file": "12919_8132.png",
+      "bytes": 88144,
+      "sha256": "b73e0caba8502be4d54525a204b75f44804b2ba068d3ce861c2703390382ea86",
+      "imagery_sources": "srtm/N01E103.tif, gmted/10S090E_20101117_gmted_mea075.tif",
+      "last_modified": "Sun, 19 Nov 2017 16:03:27 GMT"
+    },
+    {
+      "x": 12918,
+      "y": 8133,
+      "file": "12918_8133.png",
+      "bytes": 106976,
+      "sha256": "0b76d53d9debb1d9e84246f59a6bf5f0aae884c018adff92edd4ae7c4328867d",
+      "imagery_sources": "srtm/N01E103.tif, gmted/10S090E_20101117_gmted_mea075.tif",
+      "last_modified": "Sun, 19 Nov 2017 16:03:27 GMT"
+    },
+    {
+      "x": 12919,
+      "y": 8133,
+      "file": "12919_8133.png",
+      "bytes": 70612,
+      "sha256": "0890006efc4cc38ce746ef7974ad85639e76b6387a477740cebece012b107af5",
+      "imagery_sources": "srtm/N01E103.tif, gmted/10S090E_20101117_gmted_mea075.tif",
+      "last_modified": "Sun, 19 Nov 2017 16:03:27 GMT"
+    }
+  ],
+  "missing": []
+}

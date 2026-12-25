@@ -295,7 +295,7 @@ of `track.json` / `tracks.jsonl`:
 
 - **`terrain.geojson`** — real contour LineStrings (`elevation_m`,
   `class: major|minor`, `overview`) from open elevation data (Mapzen Terrain
-  Tiles / Terrarium on AWS Open Data; contributing EU-DEM / USGS 3DEP DEMs),
+  Tiles / Terrarium on AWS Open Data; the contributing DEM and its attribution are named per layer),
   with contour interval, resolution, vertical datum, accuracy limits, licence
   and attribution documented per layer.
 - **`surroundings.geojson`** — mapped facility surroundings from

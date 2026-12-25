@@ -145,6 +145,16 @@ members:
   NED project tile where present; **NAVD88** orthometric heights, NAD83(2011)
   horizontal; specification vertical RMSEz on the order of 1–2 m). Accessed
   2026-12-24.
+- **All circuits**: each layer names its own contributing DEM, vertical datum,
+  accuracy note and attribution; read them from the layer, not from this list.
+  Beyond the two above the atlas uses SRTM (~30 m surface model), GMTED2010,
+  ETOPO1, the UK Environment Agency LIDAR DTM, Austria's DGM and Canada's CDEM
+  (`DEM_FAMILIES` in `scripts/lib/context.py`, attribution wording from the
+  [Tilezen attribution list](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)).
+  An unknown source fails the build. Coarse sources on flat ground give noisy
+  contours; treat them as a sketch.
+- **Floor**: `terrain=dict(min_elevation_m=...)` in `track.py` leaves out
+  contours below that level (sea floor and water noise on coastal circuits).
 - **Tile grid**: Web-Mercator zoom 14 pixels are ≈6.8 m at 50°N and ≈8.0 m at
   34°N; that is not new source resolution — the underlying DEM resolution in
   `resolution_note` is authoritative. Contours are extracted on a ~8 m
@@ -192,8 +202,12 @@ members:
   Active-lap raceway ways are suppressed: raceway ways whose geometry matches
   the active layout outline (≥50 % of vertices within 8 m) are skipped so the
   active track is never duplicated as a road; remaining raceways become
-  `alternate_track` (kart track, alternate layout). Ways are clipped to the
-  bounds; simplification is 0.75 m.
+  `alternate_track` (kart track, alternate layout). On street circuits the lap
+  runs on public roads: stretches of 30 m or more of a road or path within 6 m
+  of a layout outline are cut out (crossings stay whole), and any road piece
+  with most of its vertices within 5 m is dropped. Ways are clipped to the
+  bounds; simplification is 0.75 m. Requests the OSM API refuses as too large
+  are split into quarters.
 
 ## Acquisition vs deterministic generation
 

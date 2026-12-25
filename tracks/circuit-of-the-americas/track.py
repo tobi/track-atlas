@@ -77,3 +77,10 @@ lap.summary(
     "T6, T17 and T18 each hold two apexes; the second is reviewed as part_of_corner. "
     "The earlier 'Esses' complex on T3-T10 is narrowed to the esses T4-T6: the esses are commonly T3-T6, T3 is tagged high_speed by the measured model (fast corners are not complex members), and T7-T10 are the slower run to the hairpin."
 )
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

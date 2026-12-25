@@ -43,3 +43,11 @@ lap.corner(11, driver="Turn 11", official="Turn 11", direction="right", scale=2)
 lap.corner(12, driver="Turn 12", official="Turn 12", direction="right", scale=2)
 lap.corner(13, driver="Turn 13", official="Turn 13", direction="left", scale=2)
 lap.corner(14, driver="Turn 14", official="Turn 14", direction="right", scale=2)
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    # floor: sea, lake and flat-ground noise
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25, min_elevation_m=1),
+    surroundings=dict(source="osm"),
+)

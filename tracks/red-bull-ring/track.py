@@ -54,3 +54,10 @@ lap.corner(
     direction="right",
     scale=2,
 )
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

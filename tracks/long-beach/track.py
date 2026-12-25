@@ -93,3 +93,11 @@ lap.unnamed(
     "artefact",
     "R75, -15 deg over 28 m on the Shoreline Drive straight after the hairpin; right edge unseen at the peak, OSM centerline straight",
 )
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    # floor: sea, lake and flat-ground noise
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25, min_elevation_m=1),
+    surroundings=dict(source="osm"),
+)

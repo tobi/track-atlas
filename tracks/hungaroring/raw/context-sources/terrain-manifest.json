@@ -1,0 +1,74 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    19.236281,
+    47.573521,
+    19.262564,
+    47.592471
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 9067,
+      "y": 5722,
+      "file": "9067_5722.png",
+      "bytes": 88517,
+      "sha256": "ce478984aa8ebd6ec91fbf2ded5865ec4a797de29aed2cdc5feeb8597c81129f",
+      "imagery_sources": "eudem/eudem_dem_5deg_n45e015.tif",
+      "last_modified": "Thu, 16 Nov 2017 07:36:19 GMT"
+    },
+    {
+      "x": 9068,
+      "y": 5722,
+      "file": "9068_5722.png",
+      "bytes": 90787,
+      "sha256": "a7a7fca07cc7f4fe23e3479eb1b44edcf75074e3426b38e7154f32d2d25342a9",
+      "imagery_sources": "eudem/eudem_dem_5deg_n45e015.tif",
+      "last_modified": "Thu, 16 Nov 2017 07:36:21 GMT"
+    },
+    {
+      "x": 9067,
+      "y": 5723,
+      "file": "9067_5723.png",
+      "bytes": 90545,
+      "sha256": "8f62e57c889ca1b7a6d462972961c8c8854391338eb70bfd78a17fc3005eb7ea",
+      "imagery_sources": "eudem/eudem_dem_5deg_n45e015.tif",
+      "last_modified": "Thu, 16 Nov 2017 07:36:19 GMT"
+    },
+    {
+      "x": 9068,
+      "y": 5723,
+      "file": "9068_5723.png",
+      "bytes": 88866,
+      "sha256": "13a4d7ad337eafe05871b8c8b82894258a5247bccf95cf52cb837d4e75df2894",
+      "imagery_sources": "eudem/eudem_dem_5deg_n45e015.tif",
+      "last_modified": "Thu, 16 Nov 2017 07:36:21 GMT"
+    },
+    {
+      "x": 9067,
+      "y": 5724,
+      "file": "9067_5724.png",
+      "bytes": 74632,
+      "sha256": "04d3da6eb0b7af9c9054bc07c340a680aa142df7eaa63007e01daa45187c0d45",
+      "imagery_sources": "eudem/eudem_dem_5deg_n45e015.tif",
+      "last_modified": "Thu, 16 Nov 2017 07:36:23 GMT"
+    },
+    {
+      "x": 9068,
+      "y": 5724,
+      "file": "9068_5724.png",
+      "bytes": 80769,
+      "sha256": "38fc68a0c82d2bc19ac001e73b6d69cfdbd0cf886d9c0d34cfffff5e0eb893fe",
+      "imagery_sources": "eudem/eudem_dem_5deg_n45e015.tif",
+      "last_modified": "Thu, 16 Nov 2017 07:36:21 GMT"
+    }
+  ],
+  "missing": []
+}

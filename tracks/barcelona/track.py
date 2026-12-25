@@ -103,3 +103,10 @@ lap.corner(
     error="Lovely's 'Catalunya' is wrong - the final corner (former T16, renumbered T14 after the 2023 "
     "chicane removal) is New Holland; it is also a fast right onto the main straight, scale 4 not 3",
 )
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

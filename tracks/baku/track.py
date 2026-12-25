@@ -48,3 +48,11 @@ lap.corner(17, driver=None, official=None, direction="right", scale=6)
 lap.corner(18, driver=None, official=None, direction="left", scale=5)
 lap.corner(19, driver=None, official=None, direction="right", scale=4)
 lap.corner(20, driver=None, official=None, direction="right", scale=5)
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    # floor: below the Caspian surface is sea floor
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25, min_elevation_m=-25),
+    surroundings=dict(source="osm"),
+)

@@ -55,3 +55,11 @@ lap.corner(11, driver="Hans Ernst", official="Hans Ernst Bocht", complex="Hans E
 lap.corner(12, driver="Hans Ernst", official="Hans Ernst Bocht", complex="Hans Ernst", direction="left", scale=1)
 lap.corner(13, driver=None, official=None, complex=None, direction="right", scale=3)
 lap.corner(14, driver="Arie Luyendyk", official="Arie Luyendykbocht", direction="right", scale=4)
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    # floor: sea, lake and flat-ground noise
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25, min_elevation_m=1),
+    surroundings=dict(source="osm"),
+)

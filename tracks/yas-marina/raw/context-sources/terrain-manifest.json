@@ -1,0 +1,56 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    54.597097,
+    24.459115,
+    54.61399,
+    24.482689
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 10676,
+      "y": 7042,
+      "file": "10676_7042.png",
+      "bytes": 68075,
+      "sha256": "e3bf6314bd1db5ff4bda79afd140e44557fefc8d13503ce6fb092c86c1a7d029",
+      "imagery_sources": "srtm/N24E054.tif, gmted/10N030E_20101117_gmted_mea075.tif",
+      "last_modified": "Fri, 17 Nov 2017 21:36:44 GMT"
+    },
+    {
+      "x": 10677,
+      "y": 7042,
+      "file": "10677_7042.png",
+      "bytes": 71881,
+      "sha256": "8e47729334ffe5e2829f9e3ce9d6cb1b55ae931859e80bf955a802afae2a4e4c",
+      "imagery_sources": "srtm/N24E054.tif",
+      "last_modified": "Fri, 17 Nov 2017 21:36:45 GMT"
+    },
+    {
+      "x": 10676,
+      "y": 7043,
+      "file": "10676_7043.png",
+      "bytes": 68284,
+      "sha256": "8d9294caa64d8baa5021937bb71b521d0863a8e94b0fa433e4d24228e7cc5517",
+      "imagery_sources": "srtm/N24E054.tif, gmted/10N030E_20101117_gmted_mea075.tif",
+      "last_modified": "Fri, 17 Nov 2017 21:36:45 GMT"
+    },
+    {
+      "x": 10677,
+      "y": 7043,
+      "file": "10677_7043.png",
+      "bytes": 74225,
+      "sha256": "4486eddf43bcd779be7ed281b68793e4fb5a99d74bc31e903adf2db84b7bd36f",
+      "imagery_sources": "srtm/N24E054.tif, gmted/10N030E_20101117_gmted_mea075.tif",
+      "last_modified": "Fri, 17 Nov 2017 21:36:45 GMT"
+    }
+  ],
+  "missing": []
+}

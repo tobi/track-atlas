@@ -130,3 +130,10 @@ lap.corner(
     scale=2,
 )
 lap.corner(18, driver="Last Curve", official="Last Curve", direction="right", scale=3)
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

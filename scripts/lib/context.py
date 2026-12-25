@@ -159,6 +159,58 @@ EU_DEM_ATTRIBUTION = ("Europe terrain data produced using Copernicus data and in
 US_3DEP_ATTRIBUTION = "United States 3DEP (formerly NED) terrain data courtesy of the U.S. Geological Survey."
 
 
+USGS = "courtesy of the U.S. Geological Survey."
+US_LAND = ("NAVD88 orthometric heights (USGS 3DEP, NAD83(2011) horizontal)",
+           "USGS 3DEP 10 m (1/3 arc-second) bare-earth DEM; 3DEP specification vertical RMSEz is on the order of "
+           "1-2 m. Contours are hills context, not survey elevations.",
+           "USGS 3DEP 1/3 arc-second (~10 m) bare-earth DEM", US_3DEP_ATTRIBUTION)
+# Keyed on the folder of each tile's x-amz-meta-x-imagery-sources entry:
+# (vertical datum, accuracy note, native product, required attribution)
+DEM_FAMILIES = {
+    "eudem": ("EVRS2000 orthometric heights (EU-DEM v1.1; ETRS89 horizontal, geoid EGG08)",
+              "EU-DEM v1.1 (25-30 m grid, surface model) has poor stated vertical accuracy (RMSE up to ~7 m) and is "
+              "a DSM: canopy and large roofs appear as relief. Contours are hills context, not survey elevations.",
+              "EU-DEM v1.1 ~30 m DSM", EU_DEM_ATTRIBUTION),
+    "ned": US_LAND,
+    "ned13": US_LAND,
+    "srtm": ("EGM96 orthometric heights (SRTM)",
+             "SRTM (~30 m grid, radar surface model) is accurate to several metres at best: canopy, roofs and noise "
+             "appear as relief, above all on flat ground. Contours are hills context, not survey elevations.",
+             "SRTM ~30 m DSM", "SRTM terrain data " + USGS),
+    "gmted": ("mean sea level (GMTED2010)",
+              "GMTED2010 (~230 m grid at best) only shows broad relief.",
+              "GMTED2010 global DEM", "GMTED2010 terrain data " + USGS),
+    "etopo1": ("mean sea level (ETOPO1)",
+               "ETOPO1 (~1.8 km grid, includes sea floor) only shows very broad relief.",
+               "ETOPO1 global relief", "Global ETOPO1 terrain data: U.S. National Oceanic and Atmospheric "
+               "Administration (DOC/NOAA/NESDIS/NCEI)."),
+    "uk_lidar": ("Ordnance Datum Newlyn (Environment Agency LIDAR)",
+                 "Environment Agency LIDAR composite terrain model (2 m source). Contours are context, not survey data.",
+                 "Environment Agency LIDAR DTM 2 m",
+                 "United Kingdom terrain data \u00a9 Environment Agency copyright and/or database right 2015. "
+                 "All rights reserved."),
+    "austria": ("Austrian national height datum, as delivered",
+                "Austrian national terrain model (10 m source). Contours are context, not survey elevations.",
+                "DGM Austria 10 m", "Austria terrain data \u00a9 offene Daten \u00d6sterreichs - Digitales "
+                "Gel\u00e4ndemodell (DGM) \u00d6sterreich (CC BY 3.0 AT)."),
+    "nrcan_cdem": ("Canadian Geodetic Vertical Datum, as delivered (CDEM)",
+                   "Canadian Digital Elevation Model (~20 m source); accuracy varies by area. Contours are context.",
+                   "NRCan CDEM", "Contains information licensed under the Open Government Licence - Canada."),
+}
+
+
+def _dem_family(source_name: str) -> str:
+    folder = source_name.split("/")[0]
+    if folder in DEM_FAMILIES:
+        return folder
+    name = source_name.split("/")[-1].lower()  # bare file names
+    for key, family in (("eudem", "eudem"), ("etopo1", "etopo1"), ("gmted", "gmted"), ("imgn", "ned13"),
+                        ("ned", "ned")):
+        if key in name:
+            return family
+    raise ValueError(f"unknown elevation source {source_name!r}: add its datum and attribution to DEM_FAMILIES")
+
+
 def _tile_pixel(lon: float, lat: float, z: int) -> tuple[float, float]:
     size = 256.0 * (2 ** z)
     px = (lon + 180.0) / 360.0 * size
@@ -373,6 +425,8 @@ def _terrain_layer(raw: Path, slug: str, cfg: dict, bounds: list[float]):
 
     feats: list[dict] = []
     for level in levels:
+        if cfg.get("min_elevation_m") is not None and level < cfg["min_elevation_m"]:
+            continue
         cls = "major" if level % major == 0 else "minor"
         segs = _contour_segments(z, float(level))
         chains = _chain_segments(segs)
@@ -391,31 +445,20 @@ def _terrain_layer(raw: Path, slug: str, cfg: dict, bounds: list[float]):
             })
 
     # contributing source names from the manifest tiles (deduplicated, sorted)
-    src_names: set[str] = set()
-    for t in manifest.get("tiles", []):
-        for s in (t.get("imagery_sources") or "").split(","):
-            s = s.strip()
-            if s:
-                src_names.add(s.split("/")[-1])
-    contrib = ", ".join(sorted(src_names)) or "unknown"
-    lower = contrib.lower()
-    if "eudem" in lower or "eu_dem" in lower:
-        attribution = EU_DEM_ATTRIBUTION + " " + TERRAIN_ATTRIBUTION_COMMON
-        vertical_datum = "EVRS2000 orthometric heights (EU-DEM v1.1; ETRS89 horizontal, geoid EGG08)"
-        v_acc = ("EU-DEM v1.1 (25-30 m grid, surface model) has poor stated vertical accuracy (RMSE up to ~7 m) and is "
-                 "a DSM: canopy and large roofs appear as relief. Contours are hills context, not survey elevations.")
-        native = "EU-DEM v1.1 ~30 m DSM"
-    elif "3dep" in lower or "ned" in lower:
-        attribution = US_3DEP_ATTRIBUTION + " " + TERRAIN_ATTRIBUTION_COMMON
-        vertical_datum = "NAVD88 orthometric heights (USGS 3DEP, NAD83(2011) horizontal)"
-        v_acc = ("USGS 3DEP 10 m (1/3 arc-second) bare-earth DEM; 3DEP specification vertical RMSEz is on the order of "
-                 "1-2 m. Contours are hills context, not survey elevations.")
-        native = "USGS 3DEP 1/3 arc-second (~10 m) bare-earth DEM"
-    else:
-        attribution = TERRAIN_ATTRIBUTION_COMMON
-        vertical_datum = "orthometric heights as delivered by the contributing DEM (mixed source)"
-        v_acc = "Vertical accuracy follows the contributing DEM; see the contributing source names."
-        native = "contributing DEM"
+    paths = sorted({x.strip() for t in manifest.get("tiles", [])
+                    for x in (t.get("imagery_sources") or "").split(",") if x.strip()})
+    if not paths:
+        raise ValueError(f"[{slug}] terrain manifest records no contributing elevation source")
+    contrib = ", ".join(sorted({x.split("/")[-1] for x in paths}))
+    families = [DEM_FAMILIES[k] for k in sorted({_dem_family(x) for x in paths})]
+
+    def joined(i: int, sep: str) -> str:
+        return sep.join(dict.fromkeys(f[i] for f in families))
+
+    vertical_datum = joined(0, "; mixed with ")
+    v_acc = joined(1, " ")
+    native = joined(2, " + ")
+    attribution = joined(3, " ") + " " + TERRAIN_ATTRIBUTION_COMMON
     sample_m = float(cfg.get("sample_m", TERRAIN_DEFAULTS["sample_m"]))
     resolution_note = (f"Terrarium PNG tiles at zoom {manifest.get('zoom')} "
                        f"(~6.8-8.5 m Web-Mercator pixel grid at these latitudes), resampled from: {native} "
@@ -442,10 +485,10 @@ def _terrain_layer(raw: Path, slug: str, cfg: dict, bounds: list[float]):
             "url": "https://registry.opendata.aws/terrain-tiles/",
             "accessed": manifest.get("fetched_at"),
             "version": manifest.get("version_note") or f"tiles as served at access date (zoom {manifest.get('zoom')})",
-            "license": manifest.get("license") or "open, attribution required (see attribution); contributing DEMs are open",
+            "license": "Open elevation data, attribution required; terms follow the contributing DEMs named in attribution",
             "attribution": attribution,
             "redistribution": ("Derived contour geometry may be redistributed with the required attribution. "
-                               "This layer is derived from open elevation data (Copernicus EU-DEM / USGS 3DEP), not from "
+                               f"This layer is derived from open elevation data ({native}), not from "
                                "OpenStreetMap, and is not subject to OSM's ODbL share-alike."),
         },
     }
@@ -490,6 +533,15 @@ def _drop_track_shared(geom, active_zone):
     if geom.intersection(active_zone).length < ON_TRACK_ROAD_MIN_M:
         return geom, False
     return geom.difference(active_zone), True
+
+
+ROAD_CLASSES = ("pit_lane", "service_road", "access_road", "path", "alternate_track")
+
+
+def _mostly_on_track(line: list, active_lines: list, proj: LocalProjector) -> bool:
+    """The same duplicate rule check_context enforces: most vertices within 5 m of the lap."""
+    near = sum(1 for lon, lat in line if any(a.distance(Point(*proj.xy(lon, lat))) <= 5.0 for a in active_lines))
+    return near / len(line) > 0.5
 
 
 def _surroundings_layer(raw: Path, slug: str, cfg: dict, bounds: list[float], layout_ids: list[str]):
@@ -643,10 +695,16 @@ def _surroundings_layer(raw: Path, slug: str, cfg: dict, bounds: list[float], la
                 ring = _clean_coords(list(ll.exterior.coords))
                 if len(ring) < 4 or ring[0] != ring[-1]:
                     continue
+                if not Polygon(ring).is_valid:  # rounding can fold a sliver; drop it, never repair by hand
+                    skipped["invalid_area"] = skipped.get("invalid_area", 0) + 1
+                    continue
                 geometry = {"type": "Polygon", "coordinates": [ring]}
             else:
                 line = _clean_coords(list(ll.coords))
                 if len(line) < 2:
+                    continue
+                if cls in ROAD_CLASSES and _mostly_on_track(line, active_lines, proj):
+                    skipped["on_track_road"] = skipped.get("on_track_road", 0) + 1
                     continue
                 geometry = {"type": "LineString", "coordinates": line}
             feat = {"type": "Feature", "properties": props, "geometry": geometry}

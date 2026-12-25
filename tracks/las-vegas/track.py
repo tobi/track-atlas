@@ -84,3 +84,10 @@ lap.corner(
     scale=5,
     error="scale 3 looks too severe — like T15 this is a flat kink onto the Harmon Avenue straight, scale ~5",
 )
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

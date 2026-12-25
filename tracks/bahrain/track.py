@@ -95,3 +95,11 @@ lap.corner(
     error="Lovely scale 3 too fast - T14 is a slow ~90 deg right before the final kink, scale 2",
 )
 lap.corner(15, number=15, direction="right", scale=6)
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    # floor: sea, lake and flat-ground noise
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25, min_elevation_m=1),
+    surroundings=dict(source="osm"),
+)

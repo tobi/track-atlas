@@ -1,0 +1,56 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    -81.362825,
+    27.444244,
+    -81.341599,
+    27.461287
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 4489,
+      "y": 6891,
+      "file": "4489_6891.png",
+      "bytes": 62496,
+      "sha256": "b183536d6cd31254eb746e21d0bcb088ed88904c0143b20a821c2c8cb9775105",
+      "imagery_sources": "ned/ned19_n27x50_w081x50_fl_kissimmeeriver_2011.tif, ned13/imgn28w082_13.tif",
+      "last_modified": "Sun, 12 Nov 2017 20:08:32 GMT"
+    },
+    {
+      "x": 4490,
+      "y": 6891,
+      "file": "4490_6891.png",
+      "bytes": 61349,
+      "sha256": "2274d7941d068817b5a835f53f96fe3fb09cb9f79ed5a5c7b6d7b8857d4fc5ca",
+      "imagery_sources": "ned/ned19_n27x50_w081x50_fl_kissimmeeriver_2011.tif, ned13/imgn28w082_13.tif",
+      "last_modified": "Sun, 12 Nov 2017 20:08:32 GMT"
+    },
+    {
+      "x": 4489,
+      "y": 6892,
+      "file": "4489_6892.png",
+      "bytes": 45748,
+      "sha256": "83c61c593594f1ab7b958a3063dbe45bfda164bd977bc761a1db05048d3cf035",
+      "imagery_sources": "ned13/imgn28w082_13.tif",
+      "last_modified": "Sun, 12 Nov 2017 20:08:36 GMT"
+    },
+    {
+      "x": 4490,
+      "y": 6892,
+      "file": "4490_6892.png",
+      "bytes": 45532,
+      "sha256": "36814e60718e110297e2d81b2fc57b243667317a85187b87f27350b7e3c05643",
+      "imagery_sources": "ned13/imgn28w082_13.tif",
+      "last_modified": "Sun, 12 Nov 2017 20:08:36 GMT"
+    }
+  ],
+  "missing": []
+}

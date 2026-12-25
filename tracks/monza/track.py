@@ -31,3 +31,10 @@ lap.corner(8, driver="Ascari", official="Variante Ascari", complex="Variante Asc
 lap.corner(9, driver="Ascari", official="Variante Ascari", complex="Variante Ascari", direction="right", scale=3, marker=0.6818)
 lap.corner(10, driver="Ascari", official="Variante Ascari", complex="Variante Ascari", direction="left", scale=3, marker=0.6984)
 lap.corner(11, driver="Parabolica", official="Curva Alboreto", direction="right", scale=3, marker=0.8979)
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

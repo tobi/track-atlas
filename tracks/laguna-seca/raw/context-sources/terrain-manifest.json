@@ -1,0 +1,56 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    -121.762816,
+    36.575841,
+    -121.743956,
+    36.59272
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 2650,
+      "y": 6400,
+      "file": "2650_6400.png",
+      "bytes": 105270,
+      "sha256": "f8eae5f61e38e5f2ee17370691ff10af4f1209afec119d1e25a6fe96fa3a7ae8",
+      "imagery_sources": "ned/ned19_n36x75_w122x00_ca_centralcoast_2010.tif",
+      "last_modified": "Sat, 11 Nov 2017 11:00:27 GMT"
+    },
+    {
+      "x": 2651,
+      "y": 6400,
+      "file": "2651_6400.png",
+      "bytes": 110743,
+      "sha256": "83ba66975b56f4ee785495a088131fe704c4abeb9aaee62e62ac63258cc583bf",
+      "imagery_sources": "ned/ned19_n36x75_w122x00_ca_centralcoast_2010.tif, ned/ned19_n36x75_w121x75_ca_centralcoast_2010.tif",
+      "last_modified": "Sat, 11 Nov 2017 11:00:27 GMT"
+    },
+    {
+      "x": 2650,
+      "y": 6401,
+      "file": "2650_6401.png",
+      "bytes": 109274,
+      "sha256": "e28c25ffc01c48b3ebd54c59327cdf00a42a765872d02a30d1eea845c6bc8b1d",
+      "imagery_sources": "ned/ned19_n36x75_w122x00_ca_centralcoast_2010.tif",
+      "last_modified": "Sat, 11 Nov 2017 11:00:27 GMT"
+    },
+    {
+      "x": 2651,
+      "y": 6401,
+      "file": "2651_6401.png",
+      "bytes": 108748,
+      "sha256": "7e23de08e93b43c217dc5c51930270c0fcc9fb99f074eb6fd5553d5de787a62b",
+      "imagery_sources": "ned/ned19_n36x75_w122x00_ca_centralcoast_2010.tif, ned/ned19_n36x75_w121x75_ca_centralcoast_2010.tif",
+      "last_modified": "Sat, 11 Nov 2017 11:00:27 GMT"
+    }
+  ],
+  "missing": []
+}

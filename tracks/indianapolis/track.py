@@ -60,3 +60,10 @@ lap.summary(
     "entry (0.10-0.167) is bridged on both edges (pit-exit merge on the right, the oval continuing past "
     "T1 on the left), which is the whole of the 75 % edge visibility; no unnamed curvature peaks remain."
 )
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

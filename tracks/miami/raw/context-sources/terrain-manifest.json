@@ -1,0 +1,56 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    -80.249274,
+    25.951187,
+    -80.225274,
+    25.964622
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 4539,
+      "y": 6967,
+      "file": "4539_6967.png",
+      "bytes": 75007,
+      "sha256": "5be83f8ac6d15b705997c1303913d54b2749d66295d117c9abac47debeb20d3e",
+      "imagery_sources": "ned/ned19_n26x00_w080x25_fl_broward_east_2007.tif, ned/ned19_n26x00_w080x50_fl_broward_east_2007.tif, ned/ned19_n26x00_w080x25_fl_miamidadecoast_2008.tif, ned/ned19_n26x00_w080x50_fl_miamidadecoast_2008.tif, ned13/imgn26w081_13.tif, srtm/N25W081.tif",
+      "last_modified": "Sun, 12 Nov 2017 19:52:13 GMT"
+    },
+    {
+      "x": 4540,
+      "y": 6967,
+      "file": "4540_6967.png",
+      "bytes": 79725,
+      "sha256": "693bfc908c7836480124be43b2b24a0e967991e9fdf71949f8bf262f0d090c82",
+      "imagery_sources": "ned/ned19_n26x00_w080x25_fl_broward_east_2007.tif, ned/ned19_n26x00_w080x25_fl_miamidadecoast_2008.tif, ned13/imgn26w081_13.tif, srtm/N25W081.tif",
+      "last_modified": "Sun, 12 Nov 2017 19:52:12 GMT"
+    },
+    {
+      "x": 4539,
+      "y": 6968,
+      "file": "4539_6968.png",
+      "bytes": 71607,
+      "sha256": "83c43c716d8a748bfe9adae7b85567ba82fa939039cde11fa9c30e8975e4a88b",
+      "imagery_sources": "ned/ned19_n26x00_w080x25_fl_broward_east_2007.tif, ned/ned19_n26x00_w080x50_fl_broward_east_2007.tif, ned/ned19_n26x00_w080x25_fl_miamidadecoast_2008.tif, ned/ned19_n26x00_w080x50_fl_miamidadecoast_2008.tif, ned13/imgn26w081_13.tif, srtm/N25W081.tif",
+      "last_modified": "Sun, 12 Nov 2017 19:52:15 GMT"
+    },
+    {
+      "x": 4540,
+      "y": 6968,
+      "file": "4540_6968.png",
+      "bytes": 73516,
+      "sha256": "da4dd51d2e9e3735f6c86f99a8f73879e9f91725e006bfcaffb2c4f8583d4b75",
+      "imagery_sources": "ned/ned19_n26x00_w080x25_fl_broward_east_2007.tif, ned/ned19_n26x00_w080x25_fl_miamidadecoast_2008.tif, ned13/imgn26w081_13.tif",
+      "last_modified": "Sun, 12 Nov 2017 19:52:16 GMT"
+    }
+  ],
+  "missing": []
+}

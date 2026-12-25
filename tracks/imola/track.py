@@ -47,3 +47,10 @@ lap.corner(16, direction="right", scale=6, marker=0.8165)
 lap.corner(17, driver="Rivazza 1", official="Rivazza", complex="Rivazza", direction="left", scale=3, marker=0.8548)
 lap.corner(18, driver="Rivazza 2", official="Rivazza", complex="Rivazza", direction="left", scale=3, marker=0.8801)
 lap.corner(19, direction="right", scale=6, marker=0.9535)
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

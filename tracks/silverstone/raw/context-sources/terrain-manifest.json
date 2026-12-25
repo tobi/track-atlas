@@ -1,0 +1,74 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    -1.030906,
+    52.059474,
+    -1.002712,
+    52.082982
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 8145,
+      "y": 5405,
+      "file": "8145_5405.png",
+      "bytes": 71720,
+      "sha256": "09522b0ae199bf72114af6c1d0314f8014f2136683ab3015e5ceaa8257feeba2",
+      "imagery_sources": "uk_lidar/LIDAR-DTM-2M-SP64.tif, eudem/eudem_dem_5deg_n50w005.tif",
+      "last_modified": "Wed, 15 Nov 2017 13:26:12 GMT"
+    },
+    {
+      "x": 8146,
+      "y": 5405,
+      "file": "8146_5405.png",
+      "bytes": 74825,
+      "sha256": "a1506ce03a4add92344d18659407a3f67d1e689d4b16fee28902716c627d39ea",
+      "imagery_sources": "uk_lidar/LIDAR-DTM-2M-SP64.tif, eudem/eudem_dem_5deg_n50w005.tif",
+      "last_modified": "Wed, 15 Nov 2017 13:26:12 GMT"
+    },
+    {
+      "x": 8145,
+      "y": 5406,
+      "file": "8145_5406.png",
+      "bytes": 54689,
+      "sha256": "9dc618f75a0df785812eba89fbaa4bb8c84c93aca6a6b8c361af6f6f9f11ce37",
+      "imagery_sources": "uk_lidar/LIDAR-DTM-2M-SP64.tif, eudem/eudem_dem_5deg_n50w005.tif",
+      "last_modified": "Wed, 15 Nov 2017 13:26:13 GMT"
+    },
+    {
+      "x": 8146,
+      "y": 5406,
+      "file": "8146_5406.png",
+      "bytes": 68402,
+      "sha256": "9aae771f3912fd28f616c762fff36e96a80eaa9b4894a09dba81d131190977bd",
+      "imagery_sources": "uk_lidar/LIDAR-DTM-2M-SP64.tif, eudem/eudem_dem_5deg_n50w005.tif",
+      "last_modified": "Wed, 15 Nov 2017 13:26:12 GMT"
+    },
+    {
+      "x": 8145,
+      "y": 5407,
+      "file": "8145_5407.png",
+      "bytes": 65846,
+      "sha256": "7e7e922c7b18dc9b69605af6266c48ebd8a56548ad0556d2cd850072bad29c1e",
+      "imagery_sources": "uk_lidar/LIDAR-DTM-2M-SP64.tif, uk_lidar/LIDAR-DTM-2M-SP63.tif, eudem/eudem_dem_5deg_n50w005.tif",
+      "last_modified": "Wed, 15 Nov 2017 13:26:13 GMT"
+    },
+    {
+      "x": 8146,
+      "y": 5407,
+      "file": "8146_5407.png",
+      "bytes": 80886,
+      "sha256": "621754244b36cd1a7c5f852e02e03b6d57c715e712d29e1f71a7a3235062d68a",
+      "imagery_sources": "uk_lidar/LIDAR-DTM-2M-SP64.tif, uk_lidar/LIDAR-DTM-2M-SP63.tif, eudem/eudem_dem_5deg_n50w005.tif",
+      "last_modified": "Wed, 15 Nov 2017 13:26:13 GMT"
+    }
+  ],
+  "missing": []
+}

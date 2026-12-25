@@ -1,0 +1,74 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    -97.648114,
+    30.126006,
+    -97.619797,
+    30.143475
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 3747,
+      "y": 6752,
+      "file": "3747_6752.png",
+      "bytes": 83006,
+      "sha256": "4842a026d8426589c011251335557ab767f9aeb70b5ed8e4e8cab90b14e19810",
+      "imagery_sources": "ned13/imgn31w098_13.tif",
+      "last_modified": "Sun, 12 Nov 2017 07:55:47 GMT"
+    },
+    {
+      "x": 3748,
+      "y": 6752,
+      "file": "3748_6752.png",
+      "bytes": 88826,
+      "sha256": "66737dd49dda8bceb3d7c36689795c135862888436efa0a014b68d1d0f2be666",
+      "imagery_sources": "ned13/imgn31w098_13.tif",
+      "last_modified": "Sun, 12 Nov 2017 07:55:48 GMT"
+    },
+    {
+      "x": 3749,
+      "y": 6752,
+      "file": "3749_6752.png",
+      "bytes": 83794,
+      "sha256": "72cfebf594d5fffc7b825e32c6689254e73ed6c398af6c62b52f57dc2e9c2423",
+      "imagery_sources": "ned13/imgn31w098_13.tif",
+      "last_modified": "Sun, 12 Nov 2017 07:55:48 GMT"
+    },
+    {
+      "x": 3747,
+      "y": 6753,
+      "file": "3747_6753.png",
+      "bytes": 84293,
+      "sha256": "6615635045fa8a368179a0c963ae426950edaf5f60aadd2cfe1085923abfc2c0",
+      "imagery_sources": "ned13/imgn31w098_13.tif",
+      "last_modified": "Sun, 12 Nov 2017 07:55:47 GMT"
+    },
+    {
+      "x": 3748,
+      "y": 6753,
+      "file": "3748_6753.png",
+      "bytes": 79015,
+      "sha256": "e9de78c2a4359036f0e9527a10ce34189be5eecc53ee14cb55cca7d9a92ca37d",
+      "imagery_sources": "ned13/imgn31w098_13.tif",
+      "last_modified": "Sun, 12 Nov 2017 07:55:48 GMT"
+    },
+    {
+      "x": 3749,
+      "y": 6753,
+      "file": "3749_6753.png",
+      "bytes": 72663,
+      "sha256": "1caff000cdb7f786c189c43bc9588fbb65e5363ff72e210bbfd6944eb0f6b444",
+      "imagery_sources": "ned13/imgn31w098_13.tif",
+      "last_modified": "Sun, 12 Nov 2017 07:55:48 GMT"
+    }
+  ],
+  "missing": []
+}

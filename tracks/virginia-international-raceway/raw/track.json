@@ -4538,5 +4538,102 @@
         "selected_score": 0.184
       }
     ]
+  },
+  "context": {
+    "frame": "EPSG:4326",
+    "margin_m": 450.0,
+    "bounds": [
+      -79.217859,
+      36.547869,
+      -79.197151,
+      36.572902
+    ],
+    "layers": [
+      {
+        "id": "terrain",
+        "kind": "terrain_contours",
+        "file": "context/terrain.geojson",
+        "version": 1,
+        "bounds": [
+          -79.217859,
+          36.547869,
+          -79.197151,
+          36.572902
+        ],
+        "feature_count": 59,
+        "feature_classes": {
+          "major": "Index contour every major interval, overview scale (properties.overview = true).",
+          "minor": "Intermediate contour every minor interval, corner-scale detail (properties.overview = false)."
+        },
+        "units": {
+          "elevation_m": "m",
+          "coordinates": "degrees [lon, lat] (EPSG:4326)"
+        },
+        "coverage": "Full bounds rectangle covered by cached zoom-14 terrarium tiles; no sample outside the tiles and no gap filled.",
+        "overview_rule": "overview=true on class=major contours (every 25 m) for whole-lap scale; class=minor (every 5 m) are corner-scale detail.",
+        "source": {
+          "name": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+          "product": "Terrarium PNG tiles zoom 14; contributing DEM: imgn37w080_13.tif",
+          "url": "https://registry.opendata.aws/terrain-tiles/",
+          "accessed": "2026-12-24",
+          "version": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+          "license": "Open elevation data, attribution required; terms follow the contributing DEMs named in attribution",
+          "attribution": "United States 3DEP (formerly NED) terrain data courtesy of the U.S. Geological Survey. Terrain Tiles by Mapzen/Tilezen on AWS Open Data (https://registry.opendata.aws/terrain-tiles/).",
+          "redistribution": "Derived contour geometry may be redistributed with the required attribution. This layer is derived from open elevation data (USGS 3DEP 1/3 arc-second (~10 m) bare-earth DEM), not from OpenStreetMap, and is not subject to OSM's ODbL share-alike."
+        },
+        "contour_interval_m": {
+          "minor": 5,
+          "major": 25
+        },
+        "vertical_datum": "NAVD88 orthometric heights (USGS 3DEP, NAD83(2011) horizontal)",
+        "horizontal_datum": "WGS 84 (atlas frame, EPSG:4326)",
+        "resolution_note": "Terrarium PNG tiles at zoom 14 (~6.8-8.5 m Web-Mercator pixel grid at these latitudes), resampled from: USGS 3DEP 1/3 arc-second (~10 m) bare-earth DEM [imgn37w080_13.tif]. Contours extracted on a ~8 m lon/lat sample grid, simplified to 1.5 m.",
+        "vertical_accuracy_note": "USGS 3DEP 10 m (1/3 arc-second) bare-earth DEM; 3DEP specification vertical RMSEz is on the order of 1-2 m. Contours are hills context, not survey elevations.",
+        "simplification_m": 1.5
+      },
+      {
+        "id": "surroundings",
+        "kind": "surroundings",
+        "file": "context/surroundings.geojson",
+        "version": 1,
+        "bounds": [
+          -79.217859,
+          36.547869,
+          -79.197151,
+          36.572902
+        ],
+        "feature_count": 184,
+        "feature_classes": {
+          "pit_lane": "Mapped pit lane, pit exit or support pit lane (LineString).",
+          "service_road": "Venue service and paddock road, highway=service (LineString).",
+          "access_road": "Public or venue access road, highway=motorway..residential (LineString).",
+          "path": "Mapped track, path, footway, steps or cycleway (LineString).",
+          "alternate_track": "Other mapped raceway (kart track, alternate layout) not part of the active layouts (LineString).",
+          "barrier": "Mapped wall, fence, hedge, guard rail, gate or retaining wall (LineString).",
+          "kerb": "Mapped kerb (barrier=kerb); detail-only, never a barrier (LineString; properties.overview = false).",
+          "building": "Mapped building footprint (Polygon); properties.subtype = OSM building value.",
+          "grandstand": "Mapped grandstand or bleachers footprint (Polygon).",
+          "runoff": "Mapped sand/gravel area within 80 m of the active lap (Polygon); runoff only where mapped.",
+          "parking": "Mapped parking area (Polygon)."
+        },
+        "units": {
+          "area_m2": "m2",
+          "coordinates": "degrees [lon, lat] (EPSG:4326)"
+        },
+        "coverage": "OpenStreetMap ways intersecting the bounds, clipped to bounds; relations/multipolygons are not assembled; features exist only where mapped in OSM; no invented geometry and no gaps filled. Active-lap raceway duplication suppressed (18 active way(s) skipped).",
+        "overview_rule": "overview=true for access_road, pit_lane, alternate_track, grandstand and buildings with area_m2 >= 800; everything else (including class kerb) is corner-scale detail (overview=false).",
+        "source": {
+          "name": "OpenStreetMap",
+          "product": "OSM ways from the OpenStreetMap API 0.6 map call over the bounds rectangle",
+          "url": "https://www.openstreetmap.org",
+          "accessed": "2026-12-24",
+          "version": "OSM snapshot at access date (2026-10-21T02:29:32Z)",
+          "license": "ODbL 1.0 (Open Database License)",
+          "attribution": "© OpenStreetMap contributors",
+          "redistribution": "Derived database is ODbL 1.0: share-alike, attribution to OpenStreetMap contributors required. Separate from the terrain layer."
+        },
+        "simplification_m": 0.75
+      }
+    ]
   }
 }

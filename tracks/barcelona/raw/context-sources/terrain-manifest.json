@@ -1,0 +1,56 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    2.246734,
+    41.560144,
+    2.269076,
+    41.578697
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 8294,
+      "y": 6107,
+      "file": "8294_6107.png",
+      "bytes": 83993,
+      "sha256": "914509db1fa6307e7142247e992a97d5b8e1169d50f26c799f92e73df564de0f",
+      "imagery_sources": "eudem/eudem_dem_5deg_n40e000.tif",
+      "last_modified": "Wed, 15 Nov 2017 16:14:43 GMT"
+    },
+    {
+      "x": 8295,
+      "y": 6107,
+      "file": "8295_6107.png",
+      "bytes": 78676,
+      "sha256": "d96869551ab94a86164beffd84203a3e561acc50a5b54adbf23a442249ebd4f7",
+      "imagery_sources": "eudem/eudem_dem_5deg_n40e000.tif",
+      "last_modified": "Wed, 15 Nov 2017 16:14:43 GMT"
+    },
+    {
+      "x": 8294,
+      "y": 6108,
+      "file": "8294_6108.png",
+      "bytes": 86958,
+      "sha256": "9283eeecc996dd959e0a346a072ff8432d75c4fa1af8ca6d470fc6792ab31b12",
+      "imagery_sources": "eudem/eudem_dem_5deg_n40e000.tif",
+      "last_modified": "Wed, 15 Nov 2017 16:14:44 GMT"
+    },
+    {
+      "x": 8295,
+      "y": 6108,
+      "file": "8295_6108.png",
+      "bytes": 85744,
+      "sha256": "ead30d252791b339745b2c281f7a1854873698f8521a780079d87cb0dc37f4dc",
+      "imagery_sources": "eudem/eudem_dem_5deg_n40e000.tif",
+      "last_modified": "Wed, 15 Nov 2017 16:14:44 GMT"
+    }
+  ],
+  "missing": []
+}

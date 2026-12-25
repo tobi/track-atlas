@@ -1,0 +1,56 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    14.748094,
+    47.21521,
+    14.776572,
+    47.230409
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 8863,
+      "y": 5747,
+      "file": "8863_5747.png",
+      "bytes": 107734,
+      "sha256": "b45d606299d6636eeb64221cfaaf42c3ad84cb8f719e7e09a836ac42dff004b1",
+      "imagery_sources": "austria/ogd-10m-at.tif",
+      "last_modified": "Thu, 16 Nov 2017 05:08:18 GMT"
+    },
+    {
+      "x": 8864,
+      "y": 5747,
+      "file": "8864_5747.png",
+      "bytes": 97868,
+      "sha256": "5a75f7b402ee6aca8017343a44f9f46d108477f34fb88fbeb827ac1d7ebcae44",
+      "imagery_sources": "austria/ogd-10m-at.tif",
+      "last_modified": "Thu, 16 Nov 2017 05:06:54 GMT"
+    },
+    {
+      "x": 8863,
+      "y": 5748,
+      "file": "8863_5748.png",
+      "bytes": 72886,
+      "sha256": "6c0b6a61a8e1e2831cbbf0b52953eb2c8df76658831e3aeac9a3742c0681d779",
+      "imagery_sources": "austria/ogd-10m-at.tif",
+      "last_modified": "Thu, 16 Nov 2017 05:08:19 GMT"
+    },
+    {
+      "x": 8864,
+      "y": 5748,
+      "file": "8864_5748.png",
+      "bytes": 80877,
+      "sha256": "f34ca4554d01385d57c01016bed49ad9943e1547a8742335b0d26032526cc453",
+      "imagery_sources": "austria/ogd-10m-at.tif",
+      "last_modified": "Thu, 16 Nov 2017 05:06:57 GMT"
+    }
+  ],
+  "missing": []
+}

@@ -123,3 +123,10 @@ lap.summary(
     "(about 2,371 m unmeasured) nor the stitched candidate (2,411 m, takes the West Chicane) matches it -- "
     "fixing it needs a centerline built from the Climbing Turn way and the surface re-measured on it."
 )
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

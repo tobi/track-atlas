@@ -45,3 +45,10 @@ lap.corner(12, official="Curva 12", direction="left", scale=5)
 lap.corner(13, official="Curva 13", direction="left", scale=1)
 lap.corner(14, driver="Sagres", official="Curva Sagres", direction="right", scale=2)
 lap.corner(15, driver="Galp", official="Curva Galp", direction="right", scale=5)
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

@@ -1,0 +1,56 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    -81.079553,
+    29.174637,
+    -81.05796,
+    29.195518
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 4501,
+      "y": 6801,
+      "file": "4501_6801.png",
+      "bytes": 80979,
+      "sha256": "e6f991d4da1fc4196924057d972632cbced554cb2579bc691e43245338a380c5",
+      "imagery_sources": "ned/ned19_n29x25_w081x25_fl_volusiaco_2006.tif",
+      "last_modified": "Sun, 12 Nov 2017 19:49:20 GMT"
+    },
+    {
+      "x": 4502,
+      "y": 6801,
+      "file": "4502_6801.png",
+      "bytes": 81128,
+      "sha256": "49e36aaa4c5031034cd8dee9173e455ceba250e84aa1ead25072bab893353f6a",
+      "imagery_sources": "ned/ned19_n29x25_w081x25_fl_volusiaco_2006.tif",
+      "last_modified": "Sun, 12 Nov 2017 19:49:21 GMT"
+    },
+    {
+      "x": 4501,
+      "y": 6802,
+      "file": "4501_6802.png",
+      "bytes": 82623,
+      "sha256": "41058ac6cab71741a1d32e2e3457a20b9dc7c97dc97f29e65f7c703312968f86",
+      "imagery_sources": "ned/ned19_n29x25_w081x25_fl_volusiaco_2006.tif",
+      "last_modified": "Sun, 12 Nov 2017 19:49:21 GMT"
+    },
+    {
+      "x": 4502,
+      "y": 6802,
+      "file": "4502_6802.png",
+      "bytes": 79529,
+      "sha256": "15be717b38718e874d3463ea53244058bf9678b21c1844fa28c60ba6b2f08a35",
+      "imagery_sources": "ned/ned19_n29x25_w081x25_fl_volusiaco_2006.tif",
+      "last_modified": "Sun, 12 Nov 2017 19:49:21 GMT"
+    }
+  ],
+  "missing": []
+}

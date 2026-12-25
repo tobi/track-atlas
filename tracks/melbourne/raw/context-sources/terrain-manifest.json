@@ -1,0 +1,74 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    144.957013,
+    -37.857939,
+    144.983776,
+    -37.833875
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 14789,
+      "y": 10054,
+      "file": "14789_10054.png",
+      "bytes": 73474,
+      "sha256": "2ed416f6da00e57093fc3ccfbc37f86b40567628de690eb31a4bba0e4841d9b3",
+      "imagery_sources": "srtm/S38E144.tif, gmted/50S120E_20101117_gmted_mea075.tif",
+      "last_modified": "Tue, 21 Nov 2017 03:35:11 GMT"
+    },
+    {
+      "x": 14790,
+      "y": 10054,
+      "file": "14790_10054.png",
+      "bytes": 74335,
+      "sha256": "5107ec9a5465a613ff64cfb7e56725b3defa33319b42c6f4bf2fa07295571489",
+      "imagery_sources": "srtm/S38E144.tif",
+      "last_modified": "Tue, 21 Nov 2017 03:35:11 GMT"
+    },
+    {
+      "x": 14789,
+      "y": 10055,
+      "file": "14789_10055.png",
+      "bytes": 66094,
+      "sha256": "7a758960a2be1e62a1c0bb205292f618fad89ada45efee849893339704842c9a",
+      "imagery_sources": "srtm/S38E144.tif, gmted/50S120E_20101117_gmted_mea075.tif",
+      "last_modified": "Tue, 21 Nov 2017 03:35:11 GMT"
+    },
+    {
+      "x": 14790,
+      "y": 10055,
+      "file": "14790_10055.png",
+      "bytes": 67472,
+      "sha256": "2e450f461e7dd5d10aa296470cd7a90d4658e3c8f32887d7f17b82bb4ed5f805",
+      "imagery_sources": "srtm/S38E144.tif, gmted/50S120E_20101117_gmted_mea075.tif",
+      "last_modified": "Tue, 21 Nov 2017 03:35:11 GMT"
+    },
+    {
+      "x": 14789,
+      "y": 10056,
+      "file": "14789_10056.png",
+      "bytes": 27318,
+      "sha256": "c83aa80f62a6a6e29a26a4be0f80143d29a775d53ee95294a382757eecdd0e78",
+      "imagery_sources": "srtm/S38E144.tif, gmted/50S120E_20101117_gmted_mea075.tif",
+      "last_modified": "Tue, 21 Nov 2017 03:35:25 GMT"
+    },
+    {
+      "x": 14790,
+      "y": 10056,
+      "file": "14790_10056.png",
+      "bytes": 56380,
+      "sha256": "c32bbc6fdeaf5adb92112852225ebe9ef3750264a383d644cb57cfd4328a4af2",
+      "imagery_sources": "srtm/S38E144.tif",
+      "last_modified": "Tue, 21 Nov 2017 03:35:26 GMT"
+    }
+  ],
+  "missing": []
+}

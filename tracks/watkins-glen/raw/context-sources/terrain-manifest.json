@@ -1,0 +1,74 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    -76.934567,
+    42.324424,
+    -76.91484,
+    42.348314
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd) and the contributing DEMs",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 4690,
+      "y": 6060,
+      "file": "4690_6060.png",
+      "bytes": 97163,
+      "sha256": "64f3143186f49bdb5772284c13b31695e9362031763bc9e1de6c81789434bdf9",
+      "imagery_sources": "ned13/USGS_NED_13_n43w077_IMG.tif",
+      "last_modified": "Sun, 12 Nov 2017 21:51:56 GMT"
+    },
+    {
+      "x": 4691,
+      "y": 6060,
+      "file": "4691_6060.png",
+      "bytes": 99102,
+      "sha256": "4df1e64d0e744d13ae83c7ac58506c7b504d1373b00efe3562bbe94baef9f9b3",
+      "imagery_sources": "ned13/USGS_NED_13_n43w077_IMG.tif",
+      "last_modified": "Sun, 12 Nov 2017 21:51:56 GMT"
+    },
+    {
+      "x": 4690,
+      "y": 6061,
+      "file": "4690_6061.png",
+      "bytes": 96497,
+      "sha256": "3cbcb498ed18ef26ff8fd7f9ff3ff528bd436203a29f1376895fe1e4fb512ad3",
+      "imagery_sources": "ned13/USGS_NED_13_n43w077_IMG.tif",
+      "last_modified": "Sun, 12 Nov 2017 21:51:56 GMT"
+    },
+    {
+      "x": 4691,
+      "y": 6061,
+      "file": "4691_6061.png",
+      "bytes": 95245,
+      "sha256": "e12d82883ab197b03af16a88ede9a4bbd604cc2d6d26022a19f87733028a1bfa",
+      "imagery_sources": "ned13/USGS_NED_13_n43w077_IMG.tif",
+      "last_modified": "Sun, 12 Nov 2017 21:51:56 GMT"
+    },
+    {
+      "x": 4690,
+      "y": 6062,
+      "file": "4690_6062.png",
+      "bytes": 101043,
+      "sha256": "383b28c65f481ce22e4bd43328a53d87988de809e67f70ec2b46105427658bc7",
+      "imagery_sources": "ned13/USGS_NED_13_n43w077_IMG.tif",
+      "last_modified": "Sun, 12 Nov 2017 21:51:56 GMT"
+    },
+    {
+      "x": 4691,
+      "y": 6062,
+      "file": "4691_6062.png",
+      "bytes": 98860,
+      "sha256": "c1e25cb876243d79d6257dc8338b0b999da6a580834124f1160aa91d3d96dec4",
+      "imagery_sources": "ned13/USGS_NED_13_n43w077_IMG.tif",
+      "last_modified": "Sun, 12 Nov 2017 21:51:56 GMT"
+    }
+  ],
+  "missing": []
+}

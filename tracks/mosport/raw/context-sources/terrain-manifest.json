@@ -1,0 +1,74 @@
+{
+  "schema": "track-atlas.context.source.terrain.v1",
+  "source": "Mapzen Terrain Tiles (Tilezen/joerd) on AWS Open Data",
+  "tile_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{x}/{y}.png",
+  "format": "terrarium",
+  "zoom": 14,
+  "bounds": [
+    -78.686237,
+    44.038057,
+    -78.663282,
+    44.058876
+  ],
+  "fetched_at": "2026-12-24",
+  "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)",
+  "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "version_note": "Terrarium PNG tiles served by elevation-tiles-prod; accessed 2026-12-24",
+  "tiles": [
+    {
+      "x": 4610,
+      "y": 5953,
+      "file": "4610_5953.png",
+      "bytes": 81911,
+      "sha256": "e2d4725f4eb48594ea01b207d64695481aaeac02cf92efddd9475d81acc1c16a",
+      "imagery_sources": "nrcan_cdem/cdem_dem_031D.tif",
+      "last_modified": "Sun, 12 Nov 2017 21:53:08 GMT"
+    },
+    {
+      "x": 4611,
+      "y": 5953,
+      "file": "4611_5953.png",
+      "bytes": 85621,
+      "sha256": "6494eff94d0ee9e14e389d9b7591830d1768a409a323f86b24ae9b6888a7e510",
+      "imagery_sources": "nrcan_cdem/cdem_dem_031D.tif",
+      "last_modified": "Sun, 12 Nov 2017 21:53:08 GMT"
+    },
+    {
+      "x": 4610,
+      "y": 5954,
+      "file": "4610_5954.png",
+      "bytes": 89365,
+      "sha256": "a4ce1e311aaa6538cc370108c7810e71ae4f8680e538770a02f4a2b7a062dc92",
+      "imagery_sources": "nrcan_cdem/cdem_dem_031D.tif",
+      "last_modified": "Sun, 12 Nov 2017 21:53:08 GMT"
+    },
+    {
+      "x": 4611,
+      "y": 5954,
+      "file": "4611_5954.png",
+      "bytes": 94307,
+      "sha256": "3e0407c2382d11fd7c9f6c102d182bc423667049c0e280672dce970f34931edb",
+      "imagery_sources": "nrcan_cdem/cdem_dem_031D.tif",
+      "last_modified": "Sun, 12 Nov 2017 21:53:08 GMT"
+    },
+    {
+      "x": 4610,
+      "y": 5955,
+      "file": "4610_5955.png",
+      "bytes": 93124,
+      "sha256": "7f29cd3ec89b1f45cf95ff71d2d04e7aeaff7de28029c636484cf8286f0ca357",
+      "imagery_sources": "nrcan_cdem/cdem_dem_031D.tif",
+      "last_modified": "Sun, 12 Nov 2017 21:53:08 GMT"
+    },
+    {
+      "x": 4611,
+      "y": 5955,
+      "file": "4611_5955.png",
+      "bytes": 89751,
+      "sha256": "3e0dc3d004cf8df38c9d9c74ab75fbb29d945d16345e434d74644a8f7c59937a",
+      "imagery_sources": "nrcan_cdem/cdem_dem_031D.tif",
+      "last_modified": "Sun, 12 Nov 2017 21:53:08 GMT"
+    }
+  ],
+  "missing": []
+}

@@ -97,3 +97,10 @@ lap.corner(14, driver="Turn 14", direction="right", scale=2)
 lap.corner(15, driver="Turn 15", direction="left", scale=6)
 lap.corner(16, driver="Turn 16", direction="right", scale=2)
 lap.corner(17, driver="Peraltada", official="Peraltada", direction="right", scale=5)
+
+# Facility context sidecars (docs/CONTEXT.md): terrain contours + mapped surroundings.
+t.context(
+    margin_m=450,
+    terrain=dict(zoom=14, interval_m=5, major_interval_m=25),
+    surroundings=dict(source="osm"),
+)

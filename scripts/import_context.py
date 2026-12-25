@@ -106,8 +106,7 @@ def import_terrain(raw: Path, slug: str, bounds: list[float], cfg: dict | None) 
         "zoom": z,
         "bounds": bounds,
         "fetched_at": _today(),
-        "license": ("Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd); contributing DEMs "
-                    "include EU-DEM (Copernicus, © European Union) and USGS 3DEP (public domain)"),
+        "license": "Open data with attribution: Mapzen Terrain Tiles (Tilezen/joerd) and the contributing DEMs",
         "attribution_doc": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
         "version_note": f"Terrarium PNG tiles served by elevation-tiles-prod; accessed {_today()}",
         "tiles": tiles,
